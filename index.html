@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dreng · Jotun Heir — parcours indicatif</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">PATH OF VALHEIMAN · GUIDE INDICATIF</p>
+      <h1>Dreng <span> / </span> Jotun Heir</h1>
+      <p>Épée à deux mains · mêlée · vol de vie · zone</p>
+    </div>
+    <a href="https://povdb.wiki/en/passives/tree/">Arbre du wiki ↗</a>
+  </header>
+
+  <main>
+    <aside>
+      <div class="notice">
+        <strong>Avant de commencer</strong>
+        <p>Ce parcours est une proposition, pas un build testé en jeu. Le départ « Armour » est marqué non implémenté par le wiki et n'est pas relié à Awakening dans ses données : vérifiez votre départ en jeu avant de suivre ce trajet.</p>
+        <p>Choisissez <b>Ground Strike</b> sur Old Fighter's Sweep : l'attaque alternative devient un slam. Celui-ci ne conserve que 50 % des dégâts tranchants et perforants, convertis en contondant.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="Arbre à afficher">
+        <button id="passive-tab" class="selected" type="button" aria-pressed="true">Passifs</button>
+        <button id="asc-tab" type="button" aria-pressed="false">Ascendance</button>
+      </div>
+      <section class="progress" aria-labelledby="progress-title">
+        <p class="eyebrow" id="progress-title">PROGRESSION</p>
+        <h2 id="step-title">Chargement…</h2>
+        <p id="step-description" aria-live="polite"></p>
+        <label for="step">Étape <span id="step-count">—</span></label>
+        <input id="step" type="range" min="0" max="0" value="0" disabled>
+        <div class="actions">
+          <button type="button" id="previous" disabled>← Précédent</button>
+          <button type="button" id="next" disabled>Suivant →</button>
+        </div>
+        <div class="view-actions">
+          <button type="button" id="current-node" disabled>Voir le nœud actuel</button>
+          <button type="button" id="focus" disabled>Voir le parcours</button>
+          <button type="button" id="all-tree" disabled>Voir tout l'arbre</button>
+        </div>
+        <div class="actions file-actions">
+          <button type="button" id="import-button" disabled>Importer JSON</button>
+          <button type="button" id="export-button" disabled>Exporter JSON</button>
+        </div>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+        <p id="file-status" role="status"></p>
+      </section>
+      <section class="notes">
+        <h2>Comment lire l'arbre</h2>
+        <p>Les positions et connexions sont celles du wiki. Les nœuds dorés sont atteints à l'étape choisie. Survolez ou touchez un nœud pour voir ses effets ; déplacez l'arbre et utilisez la molette pour zoomer.</p>
+        <p>Les points d'ascendance sont séparés : ils viennent des Halls of Oaths, deux par palier, jusqu'à huit. La numérotation indique des nœuds, pas un niveau de personnage.</p>
+        <p id="status" role="status">Chargement des données du wiki…</p>
+      </section>
+    </aside>
+    <section class="tree-panel" aria-label="Visualisation de l’arbre">
+      <div class="tree-top"><span id="tree-label">ARBRE PASSIF</span><span>Déplacer · Molette pour zoomer</span></div>
+      <div id="viewport">
+        <canvas id="tree" aria-label="Arbre des passifs interactif"></canvas>
+        <div id="tooltip" class="tooltip" hidden></div>
+        <div class="zoom">
+          <button id="zoom-in" type="button" aria-label="Zoom avant">+</button>
+          <button id="zoom-out" type="button" aria-label="Zoom arrière">−</button>
+        </div>
+      </div>
+      <div class="legend"><span><i class="gold"></i> Parcours atteint</span><span><i class="future"></i> Parcours à venir</span><span><i></i> Autre nœud</span></div>
+    </section>
+  </main>
+  <footer>Données : <a href="https://povdb.wiki/en/passives/tree/">PoVDB</a> · Guide établi sur la version du jeu 6.0.14, extraite le 16/11/2026. Données et images chargées depuis le wiki.</footer>
+</body>
+</html>
