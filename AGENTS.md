@@ -70,6 +70,123 @@ ne pas présenter le parcours comme un build vérifié en jeu.
   liaison avec Awakening n'est pas établie dans les données : conserver cet
   avertissement tant qu'il n'a pas été vérifié en jeu.
 
+## Créer ou modifier un preset avec une IA
+
+### Définir l'intention
+
+- Avant de choisir les nœuds, relever les souhaits du joueur : classe et
+  départ, ascendance, arme et attaques, style de jeu, objectif (dégâts,
+  survie, groupes, boss, etc.), contraintes de points et ordre des priorités.
+  Demander les précisions qui changent réellement le parcours ; signaler les
+  hypothèses restantes plutôt que les présenter comme des faits.
+- L'interface actuelle ne prend en charge que Jotun Heir pour l'ascendance.
+  Si une autre est demandée, expliquer cette limite plutôt que produire un
+  preset incompatible ou remplacer silencieusement l'ascendance demandée.
+- Étudier les effets dans `resources/tree-data.json`, leurs conditions,
+  contreparties et options de maîtrise. Distinguer les effets directs des
+  choix de maîtrise à effectuer en jeu. Utiliser le dump daté comme source,
+  sans inventer d'effet ni prétendre que le build a été testé en jeu.
+- Choisir des cibles et justifier leur ordre : progression précoce, synergies,
+  coûts et compromis. Le guide textuel en anglais résume le point de départ,
+  l'objectif et le gameplay voulus, les principales décisions et incertitudes.
+  Les descriptions des étapes expliquent l'intérêt des nœuds ou des cibles.
+  Garder les avertissements sur les départs non vérifiés.
+- Pour modifier un preset, lire son parcours et son guide, conserver ce qui
+  reste pertinent et synchroniser le texte avec les changements demandés.
+  Ne pas modifier les autres presets ni supposer que les anciens exports
+  locaux seront mis à jour.
+
+### Construire le parcours et le JSON
+
+1. Construire depuis le dump un index `nodes[i][0]` → `i` et une liste
+   d'adjacence bidirectionnelle à partir des deux premiers indices de chaque
+   entrée de `links`. Les liaisons utilisent des indices ; le JSON contient
+   uniquement les identifiants stables, jamais ces indices.
+2. Partir d'un nœud `g0` à `g5` pour les passifs et de
+   `cls:jotun_heir:heart` pour l'ascendance. Relier chaque cible au réseau
+   déjà sélectionné, pas nécessairement au dernier nœud, puis ajouter les
+   nœuds intermédiaires dans un ordre où chacun touche un nœud précédent.
+   Éviter les doublons, les autres départs ou ascendances, les nœuds masqués
+   (`nodes[i][7] & 2`) et ceux marqués « Unimplemented » ; le départ choisi
+   reste l'exception signalée à l'utilisateur. L'ascendance contient au plus
+   neuf entrées, départ compris, soit huit points.
+3. Ajouter ou modifier une entrée dans le tableau `PRESETS` de
+   `presets/catalog.js` : `id` unique, `label` et `description` en anglais,
+   puis `paths` au format JSON version 1 documenté dans `README.md`. Les deux
+   listes sont non vides et chaque curseur est un entier dans sa liste.
+   Pour une progression depuis le début, mettre les deux curseurs à zéro.
+   Le catalogue est du JavaScript contenant un tableau de données JSON ; ne
+   pas ajouter un second fichier de preset qui ferait double emploi.
+4. Pour un profil JSON autonome importable, utiliser le contenu de `paths`
+   comme objet racine, et ajouter éventuellement `guide: { "title": "...",
+   "description": "..." }`. À la sélection d'un preset, son `label` et sa
+   `description` deviennent respectivement ces deux champs du guide exporté.
+   Les descriptions sont du texte brut, pas du HTML.
+5. Valider les identifiants, les types, les départs, les doublons, chaque
+   connexion à un nœud précédent, les curseurs et la limite d'ascendance avec
+   les données locales et `deserializePaths()`. Contrôler aussi les nœuds
+   non implémentés, les effets cités et les choix de maîtrise : la validation
+   du format ne prouve pas qu'un build est jouable ou optimal.
+
+Exemple minimal de **structure de catalogue**, non un build complet :
+
+```json
+{
+  "id": "example-dreng",
+  "label": "Example Dreng",
+  "description": "Starting point: Dreng. Goal: survival. Gameplay: melee.",
+  "paths": {
+    "format": "pov-path",
+    "version": 1,
+    "passive": [
+      { "id": "g2", "description": "Suggested start; verify in game." },
+      { "id": "g2_x0", "description": "Armour." }
+    ],
+    "asc": [
+      { "id": "cls:jotun_heir:heart", "description": "Ascendancy start." }
+    ],
+    "steps": { "passive": 0, "asc": 0 },
+    "mode": "passive"
+  }
+}
+```
+
+Le départ de cet exemple reste non vérifié. Pour un profil importable,
+extraire l'objet `paths` et y ajouter le guide si souhaité ; ne pas importer
+l'enveloppe du catalogue elle-même.
+
+### Comparer les chemins
+
+Choisir le critère avec le joueur et le rendre explicite dans le guide. Ces
+exemples sont des pistes de calcul pour concevoir un preset, pas des modes
+supplémentaires déjà présents dans l'interface :
+
+- **Moins de points jusqu'à une cible** : recherche en largeur (BFS) depuis
+  tous les nœuds déjà connectés, en comptant les nœuds à ajouter. Cela
+  accélère l'accès en nombre de points, pas nécessairement en temps de jeu.
+- **Plus gros chiffre** : comparer la somme des bonus numériques positifs
+  sur des trajets bornés. C'est l'heuristique simple de `nodeBonus()` pour
+  les effets directs, avec un détour d'au plus trois nœuds dans l'interface.
+  Elle mélange notamment valeurs plates et pourcentages, ignore les nombres
+  négatifs et peut compter un coût augmenté comme un bonus ; elle ne mesure
+  donc ni dégâts réels ni qualité globale du build.
+- **Vitesse d'attaque ou survie** : isoler les effets pertinents pour l'arme
+  et les conditions du joueur, tenir compte des malus, puis comparer leur
+  gain ou leur score par point. Ne pas additionner des unités incompatibles
+  ni supposer une formule de cumul, une durée ou une condition non vérifiée.
+- **Compromis** : attribuer des poids explicites aux critères demandés ou
+  comparer plusieurs trajets non dominés en points, dégâts et survie. On peut
+  limiter les détours à deux ou trois nœuds et favoriser des branches
+  réutilisées pour plusieurs cibles ; expliquer les poids, hypothèses et
+  choix, et ne pas qualifier le résultat d'optimum prouvé sans preuve.
+
+Comparer la progression intermédiaire autant que le résultat final :
+privilégier par exemple un bonus utile tôt plutôt qu'une cible lointaine si
+c'est l'objectif. Pour plusieurs cibles, relier chacune au réseau existant
+par BFS est une heuristique : cela ne garantit pas le minimum global de
+points. Respecter les budgets et signaler toute cible inaccessible au lieu
+de contourner la validation ou d'ajouter un nœud interdit.
+
 ## Import et export
 
 - Le format JSON version 1 est décrit dans `README.md`. `deserializePaths()`
