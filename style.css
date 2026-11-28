@@ -15,6 +15,8 @@ main { display: grid; grid-template-columns: minmax(290px, 360px) minmax(0, 1fr)
 aside { padding: 24px; border-right: 1px solid #34312c; }
 .notice { border-left: 3px solid #b68b49; background: #27231d; padding: 14px; font-size: .85rem; }
 .notice p { margin-top: 8px; color: #cfc5b2; }
+.notice summary { cursor: pointer; font-weight: bold; }
+#build-guide-description { white-space: pre-line; overflow-wrap: anywhere; }
 .tabs { display: flex; gap: 8px; margin: 24px 0; }
 button { font: inherit; color: #e8dfcd; cursor: pointer; border: 1px solid #514a3e; background: #232426; border-radius: 4px; padding: 9px 12px; }
 button:hover:not(:disabled), button.selected { background: #57482e; border-color: #b99b63; }
@@ -36,17 +38,22 @@ input[type=range] { width: 100%; accent-color: #d3ae69; margin: 14px 0; }
 .tree-panel { min-width: 0; display: flex; flex-direction: column; background: radial-gradient(ellipse at center, #242323, #101215 75%); }
 .tree-top, .legend { display: flex; justify-content: space-between; gap: 12px; padding: 16px 20px; }
 .tree-top span:last-child { color: #858079; letter-spacing: normal; text-transform: none; }
-#viewport { position: relative; flex: 1; height: 70vh; min-height: 480px; overflow: hidden; touch-action: none; }
-canvas { position: absolute; width: 100%; height: 100%; cursor: grab; }
+#viewport { position: relative; flex: 1; height: 70vh; min-height: 480px; overflow: hidden; }
+canvas { position: absolute; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 canvas:active { cursor: grabbing; }
 .tooltip { position: absolute; z-index: 1; max-width: min(320px, 80%); max-height: 60%; overflow: auto; padding: 12px; background: #181817; border: 1px solid #aa8b52; box-shadow: 0 8px 30px #000b; font-size: .82rem; pointer-events: none; white-space: pre-line; }
 .tooltip strong { display: block; color: #edcc8c; margin-bottom: 6px; }
+.disconnected { position: absolute; z-index: 2; top: 16px; right: 16px; width: min(320px, 85%); max-height: 55%; overflow: auto; padding: 12px; background: #651e22; border: 1px solid #e46969; box-shadow: 0 8px 30px #000b; font-size: .82rem; }
+.disconnected p { margin: 8px 0; color: #ffd9d9; }
+.disconnected h3 { margin: 10px 0 5px; font-size: .8rem; }
+.disconnected button { display: block; width: 100%; margin-top: 4px; padding: 5px 8px; text-align: left; background: #4a191c; border-color: #b05b5e; }
 .zoom { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 5px; }
 .zoom button { font-size: 1.1rem; width: 38px; padding: 6px; }
 .legend { justify-content: flex-start; flex-wrap: wrap; font-size: .75rem; }
 .legend i { display: inline-block; border-radius: 50%; width: 9px; height: 9px; background: #676a6a; margin-right: 6px; }
 .legend i.gold { background: #edc475; }
 .legend i.future { background: #a4733e; }
+.legend i.broken { background: #f06c6c; }
 footer { border-top: 1px solid #34312c; padding: 16px 4vw; font-size: .75rem; }
 @media (max-width: 800px) {
   header { align-items: flex-start; flex-direction: column; }

@@ -23,9 +23,12 @@
   <main>
     <aside>
       <div class="notice">
-        <strong>Before you begin</strong>
+        <details id="build-guide">
+          <summary id="build-guide-title">Default guide</summary>
+          <p id="build-guide-description">Choose a preset or a starting node to begin. Click nodes to add or remove them; hover for their effects. After exporting, add or edit the guide object in the JSON file, then import it again.</p>
+          <p id="build-guide-reference" hidden>This guide describes the original path; edits may differ.</p>
+        </details>
         <p>Paths are suggestions, not builds tested in game. Class names are matched to starting branches by attribute, not verified in game. The wiki marks the starting nodes as unimplemented and does not connect them to Awakening.</p>
-        <p>For the Dreng preset, choose <b>Ground Strike</b> on Old Fighter's Sweep. The alternative attack becomes a slam, converting only 50% of slash and pierce damage to blunt.</p>
       </div>
       <div class="tabs" role="group" aria-label="Tree to display">
         <button id="passive-tab" class="selected" type="button" aria-pressed="true">Passives</button>
@@ -58,7 +61,6 @@
         <div class="view-actions">
           <button type="button" id="current-node" disabled>Show current node</button>
           <button type="button" id="focus" disabled>Show path</button>
-          <button type="button" id="all-tree" disabled>Show full tree</button>
         </div>
         <div class="actions file-actions">
           <button type="button" id="import-button" disabled>Import JSON</button>
@@ -69,8 +71,8 @@
       </section>
       <section class="notes">
         <h2>How to use the tree</h2>
-        <p>Choose your starting node, then click nodes to add or remove them. Removal is blocked if a later node would lose its connection. Hover for effects; drag and scroll to navigate.</p>
-        <p>Routing uses the complete path, including future steps. The beneficial route sums numeric bonuses and allows up to three extra nodes; it is not a build optimizer.</p>
+        <p>Choose your starting node, then click nodes to add or remove them. Disconnected nodes remain in your path and are listed on the right so you can reconnect them. Hover for effects; drag and scroll to navigate.</p>
+        <p>Routing starts from connected nodes, including future steps. The beneficial route sums numeric bonuses and allows up to three extra nodes; it is not a build optimizer.</p>
         <p>Ascendancy points are separate: two per Halls of Oaths tier, up to eight. Steps count nodes, not character levels.</p>
         <p id="status" role="status">Loading local tree data…</p>
       </section>
@@ -80,12 +82,17 @@
       <div id="viewport">
         <canvas id="tree" aria-label="Interactive passive tree"></canvas>
         <div id="tooltip" class="tooltip" hidden></div>
+        <section id="disconnected" class="disconnected" aria-label="Disconnected nodes" hidden>
+          <strong>Following nodes are disconnected, reconnect them:</strong>
+          <p>Click a listed node to reconnect it, or click it on the tree to remove it.</p>
+          <div id="disconnected-list" aria-live="polite"></div>
+        </section>
         <div class="zoom">
           <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
           <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
         </div>
       </div>
-      <div class="legend"><span><i class="gold"></i> Reached</span><span><i class="future"></i> Planned</span><span><i></i> Other node</span></div>
+      <div class="legend"><span><i class="gold"></i> Reached</span><span><i class="future"></i> Planned</span><span><i class="broken"></i> Disconnected</span><span><i></i> Other node</span></div>
     </section>
   </main>
   <footer>Data: <a href="https://povdb.wiki/en/passives/tree/">PoVDB</a> · Local snapshot downloaded 2026-11-28. Guide based on game version 6.0.14, extracted 2026-11-16.</footer>

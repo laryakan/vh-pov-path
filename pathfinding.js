@@ -13,9 +13,12 @@ function nodeBonus(node) {
   return total;
 }
 
-function findRoute(nodes, links, allocated, target, kind, strategy, pointLimit) {
+function findRoute(nodes, links, allocated, target, kind, strategy, pointLimit, retained, newPointLimit) {
   var selected = Object.create(null);
   for (var i = 0; i < allocated.length; i++) selected[allocated[i]] = true;
+  var alreadyPlanned = Object.create(null);
+  for (i = 0; i < (retained || []).length; i++) alreadyPlanned[retained[i]] = true;
+  if (newPointLimit === undefined) newPointLimit = pointLimit;
   function eligible(index) {
     var node = nodes[index];
     if (selected[index]) return true;
@@ -44,9 +47,10 @@ function findRoute(nodes, links, allocated, target, kind, strategy, pointLimit) 
   }
   if (!isFinite(shortest) || shortest > pointLimit) return null;
 
-  var maxLength = Math.min(pointLimit, shortest + (strategy === "beneficial" ? 3 : 0));
-  var best = null, bestScore = -1, path = [], visited = Object.create(null);
-  function visit(index, score) {
+  var maxLength, best = null, bestScore = -1, path = [], visited = Object.create(null);
+  var stopAtFirst = true;
+  function visit(index, score, newPoints) {
+    if (newPoints > newPointLimit) return;
     if (path.length + distance[index] > maxLength) return;
     if (index === target) {
       if (score > bestScore || (score === bestScore && (!best || path.length < best.length))) {
@@ -60,35 +64,54 @@ function findRoute(nodes, links, allocated, target, kind, strategy, pointLimit) 
       if (selected[next] || visited[next] || !eligible(next) || distance[next] === undefined) continue;
       visited[next] = true;
       path.push(next);
-      visit(next, score + (strategy === "beneficial" ? nodeBonus(nodes[next]) : 0));
+      visit(next, score + (stopAtFirst ? 0 : nodeBonus(nodes[next])),
+        newPoints + (alreadyPlanned[next] ? 0 : 1));
       path.pop();
       delete visited[next];
-      if (strategy === "shortest" && best) return;
+      if (stopAtFirst && best) return;
     }
   }
-  for (i = 0; i < allocated.length; i++) {
-    if (distance[allocated[i]] === undefined || distance[allocated[i]] > maxLength) continue;
-    visit(allocated[i], 0);
-    if (strategy === "shortest" && best) break;
+  function search() {
+    for (var k = 0; k < allocated.length; k++) {
+      if (distance[allocated[k]] === undefined || distance[allocated[k]] > maxLength) continue;
+      visit(allocated[k], 0, 0);
+      if (stopAtFirst && best) break;
+    }
+  }
+  for (maxLength = shortest; maxLength <= pointLimit && !best; maxLength++) search();
+  if (!best) return null;
+  if (strategy === "beneficial") {
+    maxLength = Math.min(pointLimit, maxLength - 1 + 3);
+    best = null;
+    bestScore = -1;
+    stopAtFirst = false;
+    search();
   }
   return best;
 }
 
-function canRemoveNode(plan, links, index) {
+function partitionPlan(plan, links) {
+  if (!plan.length) return { connected: [], disconnected: [] };
+  var connected = [plan[0]];
+  var pending = plan.slice(1);
   var seen = Object.create(null);
-  for (var i = 0; i < plan.length; i++) {
-    var node = plan[i].index;
-    if (node === index) continue;
-    if (!i) {
-      seen[node] = true;
-      continue;
+  seen[plan[0].index] = true;
+  while (pending.length) {
+    var remaining = [];
+    for (var i = 0; i < pending.length; i++) {
+      var item = pending[i], reachable = false;
+      for (var j = 0; j < links[item.index].length; j++) {
+        if (seen[links[item.index][j]]) { reachable = true; break; }
+      }
+      if (reachable) {
+        connected.push(item);
+        seen[item.index] = true;
+      } else {
+        remaining.push(item);
+      }
     }
-    var connected = false;
-    for (var j = 0; j < links[node].length; j++) {
-      if (seen[links[node][j]]) { connected = true; break; }
-    }
-    if (!connected) return false;
-    seen[node] = true;
+    if (remaining.length === pending.length) break;
+    pending = remaining;
   }
-  return true;
+  return { connected: connected, disconnected: pending };
 }

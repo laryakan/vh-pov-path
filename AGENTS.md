@@ -31,7 +31,7 @@ ne pas présenter le parcours comme un build vérifié en jeu.
 - `index.html` contient l'interface et charge directement `style.css` et
   `app.js`. L'interface est en anglais. `app.js` utilise un canvas pour dessiner
   l'arbre, ses connexions et les ascendants ; il gère aussi les interactions et
-  les curseurs. `pathfinding.js` calcule les ajouts et vérifie les retraits.
+  les curseurs. `pathfinding.js` calcule les ajouts et les nœuds déconnectés.
 - `resources/tree-data.json` est le dump brut de PoVDB ; la page charge sa
   copie `resources/tree-data.js` pour fonctionner en `file://`. Les images
   référencées sont dans `resources/assets/icons/`. Préserver l'identité des
@@ -42,18 +42,25 @@ ne pas présenter le parcours comme un build vérifié en jeu.
 - L'arbre s'ouvre sans parcours. Le sélecteur charge les presets de
   `presets/catalog.js` sans `fetch` local, pour rester utilisable en `file://`.
   Le catalogue est la source unique des presets, exportables en JSON ; valider
-  leurs données via `deserializePaths()`.
+  leurs données via `deserializePaths()`. Le champ `description` de chaque
+  preset est affiché comme texte dans un guide repliable ; il décrit le parcours
+  d'origine même après édition, notamment son point de départ, l'objectif du
+  joueur et le gameplay recherché. Le guide est conservé dans le champ facultatif
+  `guide` du JSON exporté ; les anciens fichiers sans ce champ restent valides.
+  Réinitialiser ou importer un fichier sans guide affiche le guide par défaut.
   Le parcours Dreng part de `g2`, l'ascendance de
   `cls:jotun_heir:heart`. Réinitialiser efface les deux parcours en mémoire.
 - L'utilisateur choisit un des six départs du wiki pour créer un parcours.
-  L'ascendance éditable reste Jotun Heir. Les ajouts partent de tout le
-  parcours, étapes futures comprises ; ils évitent les nœuds non implémentés
-  et respectent les huit points d'ascendance. Le mode bénéfique additionne les
+  L'ascendance éditable reste Jotun Heir. Les ajouts partent des nœuds reliés
+  au départ, étapes futures comprises ; ils peuvent réutiliser des nœuds
+  déconnectés, évitent les nœuds non implémentés et respectent les huit points
+  d'ascendance. Le mode bénéfique additionne les
   valeurs numériques positives des effets directs et accepte au plus trois
   nœuds de détour : c'est une heuristique, pas une évaluation du build.
-- Un retrait est refusé s'il prive une étape ultérieure d'une connexion à une
-  étape précédente. Les départs restent protégés ; conserver la validité et
-  l'ordre des exports lors de toute modification de l'éditeur.
+- Un retrait peut déconnecter d'autres nœuds : les conserver en mémoire, les
+  signaler et permettre leur reconnexion. Les départs restent protégés. Tant
+  qu'un nœud est déconnecté, empêcher l'export ; après reconnexion, ordonner
+  les nœuds pour que chacun soit relié à un nœud précédent dans l'export.
 - `PoV-passive-tree.png` est une capture de référence, pas une ressource
   nécessaire au rendu. Préserver les fichiers fournis par le propriétaire.
 - Le dump est daté et le wiki peut évoluer indépendamment. Le guide indique

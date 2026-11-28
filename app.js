@@ -17,7 +17,9 @@ let steps = { passive: 0, asc: 0 };
 let camera = { x: 0, y: 0, scale: 1 };
 let drag = null;
 let selectedPreset = "";
+let currentGuide = null;
 let importSequence = 0;
+let disconnectedByMode = { passive: [], asc: [] };
 const images = new Map();
 let redrawPending = false;
 
@@ -68,7 +70,14 @@ function deserializePaths(payload, nodes, links, getIndex) {
   if (payload.mode !== "passive" && payload.mode !== "asc") {
     throw new Error("invalid selected tree");
   }
-  var result = { plans: {}, steps: {}, mode: payload.mode };
+  if (payload.guide !== undefined &&
+      (!payload.guide || typeof payload.guide !== "object" || Array.isArray(payload.guide) ||
+       typeof payload.guide.title !== "string" || typeof payload.guide.description !== "string")) {
+    throw new Error("invalid build guide");
+  }
+  var result = { plans: {}, steps: {}, mode: payload.mode, guide: payload.guide === undefined ? null : {
+    title: payload.guide.title, description: payload.guide.description
+  } };
   var kinds = ["passive", "asc"];
   for (var k = 0; k < kinds.length; k++) {
     var kind = kinds[k];
@@ -117,6 +126,10 @@ function deserializePaths(payload, nodes, links, getIndex) {
 }
 
 function exportPaths() {
+  if (disconnectedByMode.passive.length || disconnectedByMode.asc.length) {
+    $("file-status").textContent = "Reconnect or remove disconnected nodes before exporting.";
+    return;
+  }
   const entries = kind => plans[kind].map(item => ({
     id: data.nodes[item.index][0],
     description: item.description
@@ -129,6 +142,7 @@ function exportPaths() {
     steps: { ...steps },
     mode
   };
+  if (currentGuide) payload.guide = currentGuide;
   const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -144,7 +158,18 @@ function applyPaths(payload) {
   plans = imported.plans;
   steps = imported.steps;
   $("start-node").value = data.nodes[plans.passive[0].index][0];
+  showGuide(imported.guide);
   setMode(imported.mode);
+}
+
+function showGuide(guide) {
+  currentGuide = guide;
+  const hasDescription = !!guide && !!guide.description.trim();
+  $("build-guide").open = false;
+  $("build-guide-title").textContent = hasDescription ? `Build guide: ${guide.title}` : "Default guide";
+  $("build-guide-description").textContent = hasDescription ? guide.description :
+    "Choose a preset or a starting node to begin. Click nodes to add or remove them; hover for their effects. After exporting, add or edit the guide object in the JSON file, then import it again.";
+  $("build-guide-reference").hidden = !hasDescription;
 }
 
 function resetPaths() {
@@ -153,6 +178,7 @@ function resetPaths() {
   steps = { passive: 0, asc: 0 };
   selectedPreset = "";
   $("preset").value = "";
+  showGuide(null);
   $("start-node").value = "";
   $("file-status").textContent = "";
   setMode("passive");
@@ -189,11 +215,12 @@ function startPath(id) {
   steps = { passive: 0, asc: 0 };
   selectedPreset = "";
   $("preset").value = "";
+  showGuide(null);
   $("file-status").textContent = "Starting node selected. Click a node to build a path.";
   setMode("passive");
 }
 
-function editNode(index) {
+function editNode(index, reconnect = false) {
   if (index === null) return;
   if (!plans.passive.length) {
     $("file-status").textContent = "Choose a starting node for your class first.";
@@ -201,33 +228,71 @@ function editNode(index) {
   }
   const plan = plans[mode];
   const position = plan.findIndex(item => item.index === index);
-  if (position !== -1) {
-    if (position === 0 || !canRemoveNode(plan, adjacency, index)) {
-      $("file-status").textContent = "Cannot remove this node: it is a starting node or a later step depends on it.";
+  let current = plan[steps[mode]];
+  if (position !== -1 && !reconnect) {
+    if (position === 0) {
+      $("file-status").textContent = "Cannot remove the starting node. Reset the tree to change it.";
       return;
     }
+    if (current === plan[position]) current = plan[position - 1];
     plan.splice(position, 1);
-    if (position <= steps[mode]) steps[mode]--;
     $("file-status").textContent = "Node removed.";
   } else {
-    const limit = mode === "asc" ? 9 - plan.length : data.nodes.length;
-    const route = findRoute(data.nodes, adjacency, plan.map(item => item.index), index, mode, $("route-strategy").value, limit);
+    const connected = partitionPlan(plan, adjacency).connected;
+    const limit = mode === "asc" ? 8 : data.nodes.length;
+    const planned = plan.map(item => item.index);
+    const remaining = mode === "asc" ? 9 - plan.length : data.nodes.length;
+    const route = findRoute(data.nodes, adjacency, connected.map(item => item.index), index,
+      mode, $("route-strategy").value, limit, planned, remaining);
     if (!route) {
       $("file-status").textContent = mode === "asc"
         ? "No valid path to this node within the eight-point ascendancy limit."
         : "No valid path to this node. Unimplemented nodes and other ascendancies cannot be allocated.";
       return;
     }
-    for (const nodeIndex of route) {
+    const existing = new Set(plan.map(item => item.index));
+    const newNodes = route.filter(nodeIndex => !existing.has(nodeIndex));
+    if (mode === "asc" && plan.length + newNodes.length > 9) {
+      $("file-status").textContent = "Cannot reconnect this path without exceeding the eight-point ascendancy limit.";
+      return;
+    }
+    for (const nodeIndex of newNodes) {
       plan.push({ index: nodeIndex, description: "Added to your path. Hover over the node to see its effects." });
     }
-    steps[mode] = plan.length - 1;
-    $("file-status").textContent = `${route.length} node${route.length === 1 ? "" : "s"} added.`;
+    current = plan.find(item => item.index === index);
+    $("file-status").textContent = `${newNodes.length} node${newNodes.length === 1 ? "" : "s"} added.`;
   }
+  const partition = partitionPlan(plan, adjacency);
+  plans[mode] = partition.connected.concat(partition.disconnected);
+  steps[mode] = Math.max(0, plans[mode].indexOf(current));
   importSequence++;
   selectedPreset = "";
   $("preset").value = "";
   update();
+}
+
+function updateDisconnected() {
+  const list = $("disconnected-list");
+  list.replaceChildren();
+  for (const kind of ["passive", "asc"]) {
+    disconnectedByMode[kind] = partitionPlan(plans[kind], adjacency).disconnected;
+    if (!disconnectedByMode[kind].length) continue;
+    const heading = document.createElement("h3");
+    heading.textContent = kind === "passive" ? "Passives" : "Ascendancy";
+    list.append(heading);
+    for (const item of disconnectedByMode[kind]) {
+      const node = data.nodes[item.index];
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = `${node[5] || data.sizes[node[3]].name} (${node[0]})`;
+      button.addEventListener("click", () => {
+        if (mode !== kind) setMode(kind);
+        editNode(item.index, true);
+      });
+      list.append(button);
+    }
+  }
+  $("disconnected").hidden = !disconnectedByMode.passive.length && !disconnectedByMode.asc.length;
 }
 
 function setMode(nextMode) {
@@ -247,6 +312,7 @@ function setMode(nextMode) {
 }
 
 function update() {
+  updateDisconnected();
   const plan = plans[mode];
   const step = steps[mode];
   const item = plan[step];
@@ -260,7 +326,8 @@ function update() {
   $("next").disabled = !item || step === plan.length - 1;
   $("current-node").disabled = !item;
   $("focus").disabled = !item;
-  $("export-button").disabled = !plans.passive.length || !plans.asc.length;
+  $("export-button").disabled = !plans.passive.length || !plans.asc.length ||
+    !!disconnectedByMode.passive.length || !!disconnectedByMode.asc.length;
   $("start-node").disabled = !!plans.passive.length;
   draw();
 }
@@ -295,7 +362,8 @@ function draw() {
   ctx.scale(camera.scale, camera.scale);
   const plan = plans[mode];
   const all = new Set(plan.map(item => item.index));
-  const done = new Set(plan.slice(0, steps[mode] + 1).map(item => item.index));
+  const broken = new Set(disconnectedByMode[mode].map(item => item.index));
+  const done = new Set(plan.slice(0, steps[mode] + 1).map(item => item.index).filter(index => !broken.has(index)));
   for (const ring of data.classes || []) {
     if (mode === "asc" && ring.name !== "Jotun Heir") continue;
     ctx.save();
@@ -325,7 +393,8 @@ function draw() {
     if (!visible.has(a) || !visible.has(b)) continue;
     const na = data.nodes[a], nb = data.nodes[b];
     const highlighted = done.has(a) && done.has(b);
-    ctx.strokeStyle = highlighted ? "#d8af69" : all.has(a) && all.has(b) ? "#88613f" : "#46494a";
+    ctx.strokeStyle = all.has(a) && all.has(b) && (broken.has(a) || broken.has(b)) ? "#e45b5b" :
+      highlighted ? "#d8af69" : all.has(a) && all.has(b) ? "#88613f" : "#46494a";
     ctx.lineWidth = Math.max(5, (highlighted ? 2.5 : 1.2) / camera.scale);
     ctx.beginPath();
     ctx.moveTo(na[1], -na[2]);
@@ -341,7 +410,7 @@ function draw() {
     if (screenX < -80 || screenY < -80 || screenX > width + 80 || screenY > height + 80) continue;
     ctx.beginPath();
     ctx.arc(node[1], -node[2], radius, 0, Math.PI * 2);
-    ctx.fillStyle = done.has(index) ? "#edc475" : all.has(index) ? "#986b41" : (data.branches[node[4]]?.color || "#777");
+    ctx.fillStyle = broken.has(index) ? "#e45b5b" : done.has(index) ? "#edc475" : all.has(index) ? "#986b41" : (data.branches[node[4]]?.color || "#777");
     ctx.globalAlpha = 1;
     ctx.fill();
     ctx.globalAlpha = 1;
@@ -369,6 +438,13 @@ function draw() {
       ctx.textAlign = "center";
       ctx.fillStyle = done.has(index) ? "#ffe0a0" : "#c5b19a";
       ctx.fillText(node[5], node[1], -node[2] + radius + 20 / camera.scale);
+    }
+    if (broken.has(index)) {
+      ctx.beginPath();
+      ctx.arc(node[1], -node[2], radius + 3 / camera.scale, 0, Math.PI * 2);
+      ctx.strokeStyle = "#ff6666";
+      ctx.lineWidth = 2 / camera.scale;
+      ctx.stroke();
     }
     if (plan[steps[mode]] && index === plan[steps[mode]].index) {
       ctx.beginPath();
@@ -438,6 +514,7 @@ $("preset").addEventListener("change", event => {
     if (!preset) throw new Error("preset not found");
     applyPaths(preset.paths);
     selectedPreset = id;
+    showGuide(typeof preset.description === "string" ? { title: preset.label, description: preset.description } : null);
     $("file-status").textContent = "Preset loaded.";
   } catch (error) {
     event.target.value = selectedPreset;
@@ -455,7 +532,6 @@ $("step").addEventListener("input", event => { steps[mode] = Number(event.target
 $("previous").addEventListener("click", () => { steps[mode]--; update(); });
 $("next").addEventListener("click", () => { steps[mode]++; update(); });
 $("focus").addEventListener("click", () => { fit(); draw(); });
-$("all-tree").addEventListener("click", () => { fit(true); draw(); });
 $("current-node").addEventListener("click", () => {
   const node = data.nodes[plans[mode][steps[mode]].index];
   camera.scale = 1;
@@ -510,7 +586,6 @@ new ResizeObserver(() => { if (plans) draw(); }).observe(viewport);
 try {
   if (typeof TREE_DATA === "undefined") throw new Error("resources/tree-data.js is missing");
   prepare(TREE_DATA);
-  $("all-tree").disabled = false;
   $("import-button").disabled = false;
   for (const preset of PRESETS) {
     const option = document.createElement("option");
