@@ -15,37 +15,50 @@ ne pas présenter le parcours comme un build vérifié en jeu.
   ciblés sur la demande.
 - Conserver une page HTML avec JavaScript et CSS utilisable directement depuis
   un fichier local, sans serveur, installation ni étape de compilation.
-- L'ouverture de la page nécessite néanmoins Internet : le navigateur charge
-  les données et les images depuis PoVDB. Ne pas supposer que le fonctionnement
-  hors ligne est assuré ; documenter toute modification de ces échanges.
-- Documenter dans `README.md` les données et images chargées depuis le wiki,
-  les limites du parcours et les effets de l'import/export local.
-- Conserver les presets JSON dans `presets/` et leur compatibilité avec le
-  format d'import documenté ; vérifier les identifiants et les connexions des
-  parcours avec les données disponibles.
+- L'ouverture de la page utilise les données et images locales dans `resources/`
+  et ne doit pas nécessiter Internet. Le lien vers le wiki reste externe ;
+  documenter toute modification des échanges réseau.
+- Documenter dans `README.md` l'origine et la date du dump du wiki, les limites
+  du parcours et les effets de l'import/export local.
+- Conserver les presets dans `presets/catalog.js` et leur compatibilité avec
+  le format d'import/export JSON documenté ; vérifier les identifiants et les
+  connexions des parcours avec les données disponibles.
 - Privilégier les vérifications locales ; ne pas imposer de navigateur ou
   d'installation d'outils pour les effectuer.
 
 ## Structure et fonctionnement
 
 - `index.html` contient l'interface et charge directement `style.css` et
-  `app.js`. `app.js` utilise un canvas pour dessiner l'arbre, ses connexions
-  et les ascendants ; il gère aussi les interactions et les curseurs.
-- `app.js` charge `tree-data.json` depuis PoVDB à l'ouverture. `prepare()`
-  construit l'index des identifiants et les listes d'adjacence. Les liens du
-  wiki utilisent des indices dans `nodes` ; les parcours exportés utilisent
-  des identifiants stables de nœuds. Le dessin inverse l'axe Y du wiki.
-- Le parcours initial est calculé dans `prepare()` depuis `g2` vers les cibles
-  `passiveTargets`, en évitant les nœuds non implémentés. L'ascendance utilise
-  `ascendancyTargets` depuis `cls:jotun_heir:heart`. Le preset
-  `presets/dreng-jotun-heir.json` est un fichier séparé : il n'est pas chargé
-  automatiquement. Si le parcours initial change, vérifier explicitement si
-  le preset et sa description doivent être mis à jour.
+  `app.js`. L'interface est en anglais. `app.js` utilise un canvas pour dessiner
+  l'arbre, ses connexions et les ascendants ; il gère aussi les interactions et
+  les curseurs. `pathfinding.js` calcule les ajouts et vérifie les retraits.
+- `resources/tree-data.json` est le dump brut de PoVDB ; la page charge sa
+  copie `resources/tree-data.js` pour fonctionner en `file://`. Les images
+  référencées sont dans `resources/assets/icons/`. Préserver l'identité des
+  données entre JSON et JavaScript lors d'une actualisation.
+- `prepare()` construit l'index des identifiants et les listes d'adjacence.
+  Les liens du wiki utilisent des indices dans `nodes` ; les parcours exportés
+  utilisent des identifiants stables de nœuds. Le dessin inverse l'axe Y du wiki.
+- L'arbre s'ouvre sans parcours. Le sélecteur charge les presets de
+  `presets/catalog.js` sans `fetch` local, pour rester utilisable en `file://`.
+  Le catalogue est la source unique des presets, exportables en JSON ; valider
+  leurs données via `deserializePaths()`.
+  Le parcours Dreng part de `g2`, l'ascendance de
+  `cls:jotun_heir:heart`. Réinitialiser efface les deux parcours en mémoire.
+- L'utilisateur choisit un des six départs du wiki pour créer un parcours.
+  L'ascendance éditable reste Jotun Heir. Les ajouts partent de tout le
+  parcours, étapes futures comprises ; ils évitent les nœuds non implémentés
+  et respectent les huit points d'ascendance. Le mode bénéfique additionne les
+  valeurs numériques positives des effets directs et accepte au plus trois
+  nœuds de détour : c'est une heuristique, pas une évaluation du build.
+- Un retrait est refusé s'il prive une étape ultérieure d'une connexion à une
+  étape précédente. Les départs restent protégés ; conserver la validité et
+  l'ordre des exports lors de toute modification de l'éditeur.
 - `PoV-passive-tree.png` est une capture de référence, pas une ressource
   nécessaire au rendu. Préserver les fichiers fournis par le propriétaire.
-- Les données du wiki peuvent évoluer indépendamment du code. Le guide indique
+- Le dump est daté et le wiki peut évoluer indépendamment. Le guide indique
   la version du jeu et la date d'extraction utilisées pour sa conception ;
-  ne pas les présenter comme la version garantie des données téléchargées.
+  ne pas les présenter comme une garantie sur les données futures.
   Le départ `g2` (« Armour ») est signalé non implémenté par le wiki et sa
   liaison avec Awakening n'est pas établie dans les données : conserver cet
   avertissement tant qu'il n'a pas été vérifié en jeu.
@@ -69,10 +82,9 @@ ne pas présenter le parcours comme un build vérifié en jeu.
 - Aucun framework ni suite de tests n'est requis actuellement. Effectuer des
   contrôles adaptés au changement avec les outils déjà disponibles, sans
   installation imposée ni accès réseau non autorisé.
-- Pour les presets, vérifier la syntaxe JSON et, si une copie locale des
-  données du wiki est disponible, les identifiants, l'ordre et les connexions.
-  En l'absence de données locales, signaler que ces vérifications n'ont pas
-  pu être effectuées plutôt que de télécharger les données sans accord.
+- Pour les presets, vérifier le format des données, les identifiants, l'ordre et
+  les connexions avec `resources/tree-data.json`. Ne pas télécharger de
+  nouvelles données sans accord.
 - Pour l'import/export, vérifier notamment un aller-retour, les curseurs et
   descriptions, ainsi que le rejet d'un JSON invalide, d'un nœud inconnu,
   répété ou déconnecté, sans remplacement du parcours courant.

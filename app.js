@@ -1,25 +1,13 @@
 "use strict";
 
-const DATA_URL = "https://povdb.wiki/en/passives/tree-data.json";
-const passiveTargets = [
-  ["own11421", "Sip of Life : vie à l'élimination et vol de vie contre les ennemis à faible vie."],
-  ["own10185", "Old Fighter's Sweep : choisissez la maîtrise Ground Strike en jeu pour obtenir un slam à l'épée à deux mains."],
-  ["own10221", "Giant's Grip : dégâts et vitesse avec une arme à deux mains."],
-  ["own11835", "Battle Hunger : vol de vie sur les dégâts physiques d'attaque, sans condition de vie basse."],
-  ["own12080", "Loyalty to the Sword : dégâts d'épée et réduction du coût en endurance."],
-  ["own10729", "Two Steady Hands : force et réduction du coût en endurance des attaques à deux mains."]
-];
-const ascendancyTargets = [
-  ["cls:jotun_heir:crack_s", "Commencez par élargir vos slams."],
-  ["cls:jotun_heir:crack_n", "La fissure aide à toucher les groupes avec des slams successifs."],
-  ["cls:jotun_heir:rhythm_s", "Réduisez le coût en endurance de vos slams."],
-  ["cls:jotun_heir:rhythm_n", "Un slam sur deux compte comme chargé."],
-  ["cls:jotun_heir:second_s", "Augmentez encore la zone de vos slams."],
-  ["cls:jotun_heir:second_n", "Les slams chargés gagnent 100 % de chance d'aftershock."],
-  ["cls:jotun_heir:stance_s", "Résistez mieux au stagger pendant les slams."],
-  ["cls:jotun_heir:stance_n", "Gagnez de l'armure et de la résistance au stagger pendant les slams, au prix d'un recul accru."]
-];
-
+const CLASS_BY_BRANCH = {
+  "Intelligence": "Seidman",
+  "Intelligence and Strength": "Warden",
+  "Strength": "Dreng",
+  "Strength and Dexterity": "Armsman",
+  "Dexterity": "Wanderer",
+  "Dexterity and Intelligence": "Trickster"
+};
 const $ = id => document.getElementById(id);
 const canvas = $("tree");
 const viewport = $("viewport");
@@ -28,7 +16,8 @@ let data, adjacency, byId, plans, visible, mode = "passive";
 let steps = { passive: 0, asc: 0 };
 let camera = { x: 0, y: 0, scale: 1 };
 let drag = null;
-let hover = null;
+let selectedPreset = "";
+let importSequence = 0;
 const images = new Map();
 let redrawPending = false;
 
@@ -49,75 +38,35 @@ function image(url) {
 }
 
 function asset(path) {
-  return new URL(path, "https://povdb.wiki/en/passives/tree/").href;
+  const url = new URL(path, "https://povdb.wiki/en/passives/tree/");
+  if (url.origin !== "https://povdb.wiki" || !url.pathname.startsWith("/en/assets/icons/")) {
+    throw new Error("invalid image path in local tree data");
+  }
+  return new URL(`resources/${url.pathname.slice(4)}`, document.baseURI).href;
 }
 
 function prepare(raw) {
   if (!Array.isArray(raw.nodes) || !Array.isArray(raw.links) || !Array.isArray(raw.sizes)) {
-    throw new Error("format de données inconnu");
+    throw new Error("unknown data format");
   }
   data = raw;
   byId = new Map(data.nodes.map((node, index) => [node[0], index]));
   adjacency = data.nodes.map(() => []);
   for (const link of data.links) {
     const [a, b] = link;
-    if (!adjacency[a] || !adjacency[b]) throw new Error("liaison invalide");
+    if (!adjacency[a] || !adjacency[b]) throw new Error("invalid link");
     adjacency[a].push(b);
     adjacency[b].push(a);
   }
-  const indexOf = id => {
-    const index = byId.get(id);
-    if (index === undefined) throw new Error(`nœud introuvable : ${id}`);
-    return index;
-  };
-  const start = indexOf("g2");
-  const ascStart = indexOf("cls:jotun_heir:heart");
-  const passive = [{ index: start, description: "Départ indicatif côté Armour. Vérifiez ce point de départ dans votre jeu : le wiki le marque comme non implémenté." }];
-  const allocated = new Set([start]);
-
-  for (const [id, description] of passiveTargets) {
-    const target = indexOf(id);
-    const queue = [...allocated];
-    const parent = new Map(queue.map(index => [index, null]));
-    for (let cursor = 0; cursor < queue.length && !parent.has(target); cursor++) {
-      for (const neighbor of adjacency[queue[cursor]]) {
-        const node = data.nodes[neighbor];
-        const unimplemented = (node[7] & 2) || /class="pov-badge">Unimplemented<\/span>/i.test(node[6]);
-        if (!parent.has(neighbor) && node[4] !== -1 && !unimplemented) {
-          parent.set(neighbor, queue[cursor]);
-          queue.push(neighbor);
-        }
-      }
-    }
-    if (!parent.has(target)) throw new Error(`aucun chemin vers ${id}`);
-    const path = [];
-    for (let node = target; parent.get(node) !== null; node = parent.get(node)) path.push(node);
-    path.reverse().forEach(index => {
-      allocated.add(index);
-      const choice = data.nodes[index][5] === "Path" ? " Pour les attributs, privilégiez Strength, sous réserve des exigences de votre équipement." : "";
-      passive.push({ index, description: index === target ? description : `Avancez vers ${data.nodes[target][5]}.${choice} Survolez ce nœud pour voir ses effets et ses éventuelles options.` });
-    });
-  }
-
-  const asc = [{ index: ascStart, description: "Départ de Jotun Heir. Les points d'ascendance sont distincts des points passifs." }];
-  const ascAllocated = new Set([ascStart]);
-  for (const [id, description] of ascendancyTargets) {
-    const index = indexOf(id);
-    if (!adjacency[index].some(neighbor => ascAllocated.has(neighbor))) {
-      throw new Error(`ascendance non connectée : ${id}`);
-    }
-    asc.push({ index, description });
-    ascAllocated.add(index);
-  }
-  plans = { passive, asc };
+  plans = { passive: [], asc: [] };
 }
 
 function deserializePaths(payload, nodes, links, getIndex) {
   if (!payload || payload.format !== "pov-path" || payload.version !== 1) {
-    throw new Error("format ou version JSON non reconnu");
+    throw new Error("unknown JSON format or version");
   }
   if (payload.mode !== "passive" && payload.mode !== "asc") {
-    throw new Error("arbre sélectionné invalide");
+    throw new Error("invalid selected tree");
   }
   var result = { plans: {}, steps: {}, mode: payload.mode };
   var kinds = ["passive", "asc"];
@@ -126,12 +75,12 @@ function deserializePaths(payload, nodes, links, getIndex) {
     var entries = payload[kind];
     if (!Array.isArray(entries) || !entries.length || entries.length > nodes.length ||
         (kind === "asc" && entries.length > 9)) {
-      throw new Error("liste de nœuds invalide : " + kind);
+      throw new Error("invalid node list: " + kind);
     }
     if (!payload.steps || typeof payload.steps[kind] !== "number" ||
         Math.floor(payload.steps[kind]) !== payload.steps[kind] ||
         payload.steps[kind] < 0 || payload.steps[kind] >= entries.length) {
-      throw new Error("étape invalide : " + kind);
+      throw new Error("invalid step: " + kind);
     }
     var seen = Object.create(null);
     var plan = [];
@@ -139,27 +88,27 @@ function deserializePaths(payload, nodes, links, getIndex) {
       var entry = entries[i];
       if (!entry || typeof entry.id !== "string" ||
           (entry.description !== undefined && typeof entry.description !== "string")) {
-        throw new Error("nœud invalide : " + kind + ", étape " + i);
+        throw new Error("invalid node: " + kind + ", step " + i);
       }
       var index = getIndex(entry.id);
-      if (index === undefined || !nodes[index]) throw new Error("nœud inconnu : " + entry.id);
-      if (seen[entry.id]) throw new Error("nœud répété : " + entry.id);
+      if (index === undefined || !nodes[index]) throw new Error("unknown node: " + entry.id);
+      if (seen[entry.id]) throw new Error("duplicate node: " + entry.id);
       if (kind === "asc" ? entry.id.indexOf("cls:jotun_heir:") !== 0 : nodes[index][4] === -1) {
-        throw new Error("nœud dans le mauvais arbre : " + entry.id);
+        throw new Error("node belongs to the wrong tree: " + entry.id);
       }
       if (i === 0) {
         if (kind === "asc" ? entry.id !== "cls:jotun_heir:heart" : !/^g[0-5]$/.test(entry.id)) {
-          throw new Error("départ invalide : " + entry.id);
+          throw new Error("invalid starting node: " + entry.id);
         }
       } else {
         var connected = false;
         for (var j = 0; j < links[index].length; j++) {
           if (seen[nodes[links[index][j]][0]]) { connected = true; break; }
         }
-        if (!connected) throw new Error("nœud non connecté aux étapes précédentes : " + entry.id);
+        if (!connected) throw new Error("node is not connected to an earlier step: " + entry.id);
       }
       seen[entry.id] = true;
-      plan.push({ index: index, description: entry.description === undefined ? "Parcours importé : survolez le nœud pour voir ses effets." : entry.description });
+      plan.push({ index: index, description: entry.description === undefined ? "Imported path: hover over the node to see its effects." : entry.description });
     }
     result.plans[kind] = plan;
     result.steps[kind] = payload.steps[kind];
@@ -184,23 +133,101 @@ function exportPaths() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "parcours-pov.json";
+  link.download = "pov-path.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  $("file-status").textContent = "Export JSON demandé.";
+  $("file-status").textContent = "JSON export requested.";
+}
+
+function applyPaths(payload) {
+  const imported = deserializePaths(payload, data.nodes, adjacency, id => byId.get(id));
+  plans = imported.plans;
+  steps = imported.steps;
+  $("start-node").value = data.nodes[plans.passive[0].index][0];
+  setMode(imported.mode);
+}
+
+function resetPaths() {
+  importSequence++;
+  plans = { passive: [], asc: [] };
+  steps = { passive: 0, asc: 0 };
+  selectedPreset = "";
+  $("preset").value = "";
+  $("start-node").value = "";
+  $("file-status").textContent = "";
+  setMode("passive");
 }
 
 async function importPaths(file) {
+  const sequence = ++importSequence;
   try {
     const payload = JSON.parse(await file.text());
-    const imported = deserializePaths(payload, data.nodes, adjacency, id => byId.get(id));
-    plans = imported.plans;
-    steps = imported.steps;
-    setMode(imported.mode);
-    $("file-status").textContent = "Parcours et étapes importés.";
+    if (sequence !== importSequence) return;
+    applyPaths(payload);
+    selectedPreset = "";
+    $("preset").value = "";
+    $("file-status").textContent = "Path and steps imported.";
   } catch (error) {
-    $("file-status").textContent = `Import impossible : ${error.message}. Le parcours affiché n'a pas été modifié.`;
+    if (sequence !== importSequence) return;
+    $("file-status").textContent = `Import failed: ${error.message}. The current path was not changed.`;
   }
+}
+
+function startPath(id) {
+  const start = byId.get(id);
+  const asc = byId.get("cls:jotun_heir:heart");
+  if (start === undefined || asc === undefined) {
+    $("file-status").textContent = "Starting node is not available in the wiki data.";
+    $("start-node").value = "";
+    return;
+  }
+  importSequence++;
+  plans = {
+    passive: [{ index: start, description: "Starting node. Verify it in game: the wiki marks it as unimplemented." }],
+    asc: [{ index: asc, description: "Jotun Heir starting node. Ascendancy points are separate." }]
+  };
+  steps = { passive: 0, asc: 0 };
+  selectedPreset = "";
+  $("preset").value = "";
+  $("file-status").textContent = "Starting node selected. Click a node to build a path.";
+  setMode("passive");
+}
+
+function editNode(index) {
+  if (index === null) return;
+  if (!plans.passive.length) {
+    $("file-status").textContent = "Choose a starting node for your class first.";
+    return;
+  }
+  const plan = plans[mode];
+  const position = plan.findIndex(item => item.index === index);
+  if (position !== -1) {
+    if (position === 0 || !canRemoveNode(plan, adjacency, index)) {
+      $("file-status").textContent = "Cannot remove this node: it is a starting node or a later step depends on it.";
+      return;
+    }
+    plan.splice(position, 1);
+    if (position <= steps[mode]) steps[mode]--;
+    $("file-status").textContent = "Node removed.";
+  } else {
+    const limit = mode === "asc" ? 9 - plan.length : data.nodes.length;
+    const route = findRoute(data.nodes, adjacency, plan.map(item => item.index), index, mode, $("route-strategy").value, limit);
+    if (!route) {
+      $("file-status").textContent = mode === "asc"
+        ? "No valid path to this node within the eight-point ascendancy limit."
+        : "No valid path to this node. Unimplemented nodes and other ascendancies cannot be allocated.";
+      return;
+    }
+    for (const nodeIndex of route) {
+      plan.push({ index: nodeIndex, description: "Added to your path. Hover over the node to see its effects." });
+    }
+    steps[mode] = plan.length - 1;
+    $("file-status").textContent = `${route.length} node${route.length === 1 ? "" : "s"} added.`;
+  }
+  importSequence++;
+  selectedPreset = "";
+  $("preset").value = "";
+  update();
 }
 
 function setMode(nextMode) {
@@ -209,14 +236,13 @@ function setMode(nextMode) {
   $("asc-tab").classList.toggle("selected", mode === "asc");
   $("passive-tab").setAttribute("aria-pressed", String(mode === "passive"));
   $("asc-tab").setAttribute("aria-pressed", String(mode === "asc"));
-  $("tree-label").textContent = mode === "passive" ? "ARBRE PASSIF" : "ASCENDANCE · JOTUN HEIR";
+  $("tree-label").textContent = mode === "passive" ? "PASSIVE TREE" : "ASCENDANCY · JOTUN HEIR";
   visible = new Set(data.nodes.map((node, index) => {
     if (mode === "asc") return node[0].startsWith("cls:jotun_heir:") ? index : -1;
     return index;
   }).filter(index => index !== -1));
-  hover = null;
   $("tooltip").hidden = true;
-  fit(mode === "passive");
+  fit(mode === "passive" || !plans[mode].length);
   update();
 }
 
@@ -224,13 +250,18 @@ function update() {
   const plan = plans[mode];
   const step = steps[mode];
   const item = plan[step];
-  $("step").max = plan.length - 1;
+  $("step").max = Math.max(0, plan.length - 1);
   $("step").value = step;
-  $("step-count").textContent = `${step} / ${plan.length - 1}`;
-  $("step-title").textContent = step === 0 ? "Point de départ" : data.nodes[item.index][5];
-  $("step-description").textContent = item.description;
-  $("previous").disabled = step === 0;
-  $("next").disabled = step === plan.length - 1;
+  $("step").disabled = !item;
+  $("step-count").textContent = item ? `${step} / ${plan.length - 1}` : "—";
+  $("step-title").textContent = item ? (step === 0 ? "Starting node" : data.nodes[item.index][5]) : "No path";
+  $("step-description").textContent = item ? item.description : "Choose a starting node, select a preset or import a JSON path.";
+  $("previous").disabled = !item || step === 0;
+  $("next").disabled = !item || step === plan.length - 1;
+  $("current-node").disabled = !item;
+  $("focus").disabled = !item;
+  $("export-button").disabled = !plans.passive.length || !plans.asc.length;
+  $("start-node").disabled = !!plans.passive.length;
   draw();
 }
 
@@ -339,7 +370,7 @@ function draw() {
       ctx.fillStyle = done.has(index) ? "#ffe0a0" : "#c5b19a";
       ctx.fillText(node[5], node[1], -node[2] + radius + 20 / camera.scale);
     }
-    if (index === plan[steps[mode]].index) {
+    if (plan[steps[mode]] && index === plan[steps[mode]].index) {
       ctx.beginPath();
       ctx.arc(node[1], -node[2], radius + 6 / camera.scale, 0, Math.PI * 2);
       ctx.strokeStyle = "#fff1bd";
@@ -377,7 +408,7 @@ function showTooltip(index, x, y) {
   tip.replaceChildren();
   const title = document.createElement("strong");
   title.textContent = node[5] || data.sizes[node[3]].name;
-  tip.append(title, document.createTextNode(text || "Aucun effet indiqué."));
+  tip.append(title, document.createTextNode(text || "No effect listed."));
   tip.hidden = false;
   tip.style.left = `${Math.max(0, Math.min(x + 14, viewport.clientWidth - tip.offsetWidth - 8))}px`;
   tip.style.top = `${Math.max(0, Math.min(y + 14, viewport.clientHeight - tip.offsetHeight - 8))}px`;
@@ -394,6 +425,25 @@ function zoom(factor, x = viewport.clientWidth / 2, y = viewport.clientHeight / 
 
 $("passive-tab").addEventListener("click", () => { if (plans) setMode("passive"); });
 $("asc-tab").addEventListener("click", () => { if (plans) setMode("asc"); });
+$("reset").addEventListener("click", resetPaths);
+$("start-node").addEventListener("change", event => {
+  if (event.target.value) startPath(event.target.value);
+});
+$("preset").addEventListener("change", event => {
+  importSequence++;
+  const id = event.target.value;
+  if (!id) { resetPaths(); return; }
+  try {
+    const preset = PRESETS.find(item => item.id === id);
+    if (!preset) throw new Error("preset not found");
+    applyPaths(preset.paths);
+    selectedPreset = id;
+    $("file-status").textContent = "Preset loaded.";
+  } catch (error) {
+    event.target.value = selectedPreset;
+    $("file-status").textContent = `Could not load preset: ${error.message}. The current path was not changed.`;
+  }
+});
 $("export-button").addEventListener("click", exportPaths);
 $("import-button").addEventListener("click", () => $("import-file").click());
 $("import-file").addEventListener("change", event => {
@@ -423,7 +473,7 @@ viewport.addEventListener("wheel", event => {
 }, { passive: false });
 canvas.addEventListener("pointerdown", event => {
   if (!plans) return;
-  drag = { x: event.clientX, y: event.clientY, moved: false };
+  drag = { x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY, moved: false };
   canvas.setPointerCapture(event.pointerId);
 });
 canvas.addEventListener("pointermove", event => {
@@ -431,15 +481,15 @@ canvas.addEventListener("pointermove", event => {
   const rect = viewport.getBoundingClientRect();
   const x = event.clientX - rect.left, y = event.clientY - rect.top;
   if (drag) {
-    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-    if (Math.abs(dx) + Math.abs(dy) > 0) drag.moved = true;
-    camera.x += dx; camera.y += dy;
-    drag.x = event.clientX; drag.y = event.clientY;
-    $("tooltip").hidden = true;
-    draw();
+    if (drag.moved || Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) > 5) {
+      drag.moved = true;
+      camera.x += event.clientX - drag.x; camera.y += event.clientY - drag.y;
+      drag.x = event.clientX; drag.y = event.clientY;
+      $("tooltip").hidden = true;
+      draw();
+    }
   } else {
-    hover = nodeAt(x, y);
-    showTooltip(hover, x, y);
+    showTooltip(nodeAt(x, y), x, y);
   }
 });
 canvas.addEventListener("pointerup", event => {
@@ -447,7 +497,9 @@ canvas.addEventListener("pointerup", event => {
   if (!drag.moved) {
     const rect = viewport.getBoundingClientRect();
     const x = event.clientX - rect.left, y = event.clientY - rect.top;
-    showTooltip(nodeAt(x, y), x, y);
+    const index = nodeAt(x, y);
+    editNode(index);
+    showTooltip(index, x, y);
   }
   drag = null;
 });
@@ -455,23 +507,32 @@ canvas.addEventListener("pointercancel", () => { drag = null; });
 canvas.addEventListener("pointerleave", () => { if (!drag) $("tooltip").hidden = true; });
 new ResizeObserver(() => { if (plans) draw(); }).observe(viewport);
 
-fetch(DATA_URL)
-  .then(response => {
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
-  })
-  .then(raw => {
-    prepare(raw);
-    $("step").disabled = false;
-    $("focus").disabled = false;
-    $("all-tree").disabled = false;
-    $("current-node").disabled = false;
-    $("export-button").disabled = false;
-    $("import-button").disabled = false;
-    $("status").textContent = "Données chargées depuis PoVDB. Parcours indicatif à vérifier en jeu.";
-    setMode("passive");
-  })
-  .catch(error => {
-    $("status").textContent = `Impossible de charger le parcours : ${error.message}. Vérifiez la connexion et les données du wiki.`;
-    $("step-title").textContent = "Arbre indisponible";
-  });
+try {
+  if (typeof TREE_DATA === "undefined") throw new Error("resources/tree-data.js is missing");
+  prepare(TREE_DATA);
+  $("all-tree").disabled = false;
+  $("import-button").disabled = false;
+  for (const preset of PRESETS) {
+    const option = document.createElement("option");
+    option.value = preset.id;
+    option.textContent = preset.label;
+    $("preset").append(option);
+  }
+  for (let i = 0; i < 6; i++) {
+    const id = `g${i}`;
+    const index = byId.get(id);
+    if (index === undefined) continue;
+    const option = document.createElement("option");
+    option.value = id;
+    const branch = data.branches[data.nodes[index][4]].name;
+    option.textContent = `${CLASS_BY_BRANCH[branch] || branch} / ${branch} — ${data.nodes[index][5]} (${id})`;
+    $("start-node").append(option);
+  }
+  $("preset").disabled = false;
+  $("reset").disabled = false;
+  $("status").textContent = "Local PoVDB snapshot loaded. Check paths in game.";
+  setMode("passive");
+} catch (error) {
+  $("status").textContent = `Could not load the tree: ${error.message}. Check the local resources.`;
+  $("step-title").textContent = "Tree unavailable";
+}

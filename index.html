@@ -1,75 +1,93 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dreng · Jotun Heir — parcours indicatif</title>
+  <title>Path of Valheiman — Passive Tree Planner</title>
   <link rel="stylesheet" href="style.css">
+  <script src="resources/tree-data.js" defer></script>
+  <script src="presets/catalog.js" defer></script>
+  <script src="pathfinding.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header>
     <div>
-      <p class="eyebrow">PATH OF VALHEIMAN · GUIDE INDICATIF</p>
-      <h1>Dreng <span> / </span> Jotun Heir</h1>
-      <p>Épée à deux mains · mêlée · vol de vie · zone</p>
+      <p class="eyebrow">PATH OF VALHEIMAN · PASSIVE TREE PLANNER</p>
+      <h1>Passive <span> / </span> Tree</h1>
+      <p>Explore the tree and plan your path</p>
     </div>
-    <a href="https://povdb.wiki/en/passives/tree/">Arbre du wiki ↗</a>
+    <a href="https://povdb.wiki/en/passives/tree/">Wiki tree ↗</a>
   </header>
 
   <main>
     <aside>
       <div class="notice">
-        <strong>Avant de commencer</strong>
-        <p>Ce parcours est une proposition, pas un build testé en jeu. Le départ « Armour » est marqué non implémenté par le wiki et n'est pas relié à Awakening dans ses données : vérifiez votre départ en jeu avant de suivre ce trajet.</p>
-        <p>Choisissez <b>Ground Strike</b> sur Old Fighter's Sweep : l'attaque alternative devient un slam. Celui-ci ne conserve que 50 % des dégâts tranchants et perforants, convertis en contondant.</p>
+        <strong>Before you begin</strong>
+        <p>Paths are suggestions, not builds tested in game. Class names are matched to starting branches by attribute, not verified in game. The wiki marks the starting nodes as unimplemented and does not connect them to Awakening.</p>
+        <p>For the Dreng preset, choose <b>Ground Strike</b> on Old Fighter's Sweep. The alternative attack becomes a slam, converting only 50% of slash and pierce damage to blunt.</p>
       </div>
-      <div class="tabs" role="group" aria-label="Arbre à afficher">
-        <button id="passive-tab" class="selected" type="button" aria-pressed="true">Passifs</button>
-        <button id="asc-tab" type="button" aria-pressed="false">Ascendance</button>
+      <div class="tabs" role="group" aria-label="Tree to display">
+        <button id="passive-tab" class="selected" type="button" aria-pressed="true">Passives</button>
+        <button id="asc-tab" type="button" aria-pressed="false">Ascendancy</button>
       </div>
       <section class="progress" aria-labelledby="progress-title">
-        <p class="eyebrow" id="progress-title">PROGRESSION</p>
-        <h2 id="step-title">Chargement…</h2>
+        <label for="preset">Preset</label>
+        <select id="preset" disabled>
+          <option value="">No preset selected</option>
+        </select>
+        <label for="start-node">Starting node for your class</label>
+        <select id="start-node" disabled>
+          <option value="">Choose your starting node</option>
+        </select>
+        <label for="route-strategy">Automatic routing</label>
+        <select id="route-strategy">
+          <option value="shortest">Shortest path</option>
+          <option value="beneficial">Most beneficial path</option>
+        </select>
+        <button type="button" id="reset" disabled>Reset tree</button>
+        <p class="eyebrow" id="progress-title">PROGRESS</p>
+        <h2 id="step-title">Loading…</h2>
         <p id="step-description" aria-live="polite"></p>
-        <label for="step">Étape <span id="step-count">—</span></label>
+        <label for="step">Step <span id="step-count">—</span></label>
         <input id="step" type="range" min="0" max="0" value="0" disabled>
         <div class="actions">
-          <button type="button" id="previous" disabled>← Précédent</button>
-          <button type="button" id="next" disabled>Suivant →</button>
+          <button type="button" id="previous" disabled>← Previous</button>
+          <button type="button" id="next" disabled>Next →</button>
         </div>
         <div class="view-actions">
-          <button type="button" id="current-node" disabled>Voir le nœud actuel</button>
-          <button type="button" id="focus" disabled>Voir le parcours</button>
-          <button type="button" id="all-tree" disabled>Voir tout l'arbre</button>
+          <button type="button" id="current-node" disabled>Show current node</button>
+          <button type="button" id="focus" disabled>Show path</button>
+          <button type="button" id="all-tree" disabled>Show full tree</button>
         </div>
         <div class="actions file-actions">
-          <button type="button" id="import-button" disabled>Importer JSON</button>
-          <button type="button" id="export-button" disabled>Exporter JSON</button>
+          <button type="button" id="import-button" disabled>Import JSON</button>
+          <button type="button" id="export-button" disabled>Export JSON</button>
         </div>
         <input id="import-file" type="file" accept=".json,application/json" hidden>
         <p id="file-status" role="status"></p>
       </section>
       <section class="notes">
-        <h2>Comment lire l'arbre</h2>
-        <p>Les positions et connexions sont celles du wiki. Les nœuds dorés sont atteints à l'étape choisie. Survolez ou touchez un nœud pour voir ses effets ; déplacez l'arbre et utilisez la molette pour zoomer.</p>
-        <p>Les points d'ascendance sont séparés : ils viennent des Halls of Oaths, deux par palier, jusqu'à huit. La numérotation indique des nœuds, pas un niveau de personnage.</p>
-        <p id="status" role="status">Chargement des données du wiki…</p>
+        <h2>How to use the tree</h2>
+        <p>Choose your starting node, then click nodes to add or remove them. Removal is blocked if a later node would lose its connection. Hover for effects; drag and scroll to navigate.</p>
+        <p>Routing uses the complete path, including future steps. The beneficial route sums numeric bonuses and allows up to three extra nodes; it is not a build optimizer.</p>
+        <p>Ascendancy points are separate: two per Halls of Oaths tier, up to eight. Steps count nodes, not character levels.</p>
+        <p id="status" role="status">Loading local tree data…</p>
       </section>
     </aside>
-    <section class="tree-panel" aria-label="Visualisation de l’arbre">
-      <div class="tree-top"><span id="tree-label">ARBRE PASSIF</span><span>Déplacer · Molette pour zoomer</span></div>
+    <section class="tree-panel" aria-label="Interactive passive tree">
+      <div class="tree-top"><span id="tree-label">PASSIVE TREE</span><span>Drag · Scroll to zoom</span></div>
       <div id="viewport">
-        <canvas id="tree" aria-label="Arbre des passifs interactif"></canvas>
+        <canvas id="tree" aria-label="Interactive passive tree"></canvas>
         <div id="tooltip" class="tooltip" hidden></div>
         <div class="zoom">
-          <button id="zoom-in" type="button" aria-label="Zoom avant">+</button>
-          <button id="zoom-out" type="button" aria-label="Zoom arrière">−</button>
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
         </div>
       </div>
-      <div class="legend"><span><i class="gold"></i> Parcours atteint</span><span><i class="future"></i> Parcours à venir</span><span><i></i> Autre nœud</span></div>
+      <div class="legend"><span><i class="gold"></i> Reached</span><span><i class="future"></i> Planned</span><span><i></i> Other node</span></div>
     </section>
   </main>
-  <footer>Données : <a href="https://povdb.wiki/en/passives/tree/">PoVDB</a> · Guide établi sur la version du jeu 6.0.14, extraite le 16/11/2026. Données et images chargées depuis le wiki.</footer>
+  <footer>Data: <a href="https://povdb.wiki/en/passives/tree/">PoVDB</a> · Local snapshot downloaded 2026-11-28. Guide based on game version 6.0.14, extracted 2026-11-16.</footer>
 </body>
 </html>
