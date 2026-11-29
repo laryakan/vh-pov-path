@@ -73,6 +73,10 @@ function masteryOptions(node) {
     .filter(Boolean);
 }
 
+function isJewelSocket(node) {
+  return data.sizes[node[3]].name === "Jewel socket";
+}
+
 function deserializePaths(payload, nodes, links, getIndex) {
   if (!payload || payload.format !== "pov-path" || payload.version !== 1) {
     throw new Error("unknown JSON format or version");
@@ -275,7 +279,7 @@ function editNode(index, reconnect = false) {
     if (!route) {
       $("file-status").textContent = mode === "asc"
         ? "No valid path to this node within the eight-point ascendancy limit."
-        : "No valid path to this node. Unimplemented nodes and other ascendancies cannot be allocated.";
+        : "No valid path to this node. Hidden nodes and other ascendancies cannot be allocated.";
       return;
     }
     const existing = new Set(plan.map(item => item.index));
@@ -285,7 +289,9 @@ function editNode(index, reconnect = false) {
       return;
     }
     for (const nodeIndex of newNodes) {
-      plan.push({ index: nodeIndex, description: "Added to your path. Hover over the node to see its effects." });
+      plan.push({ index: nodeIndex, description: isJewelSocket(data.nodes[nodeIndex])
+        ? "Jewel socket: insert a jewel in game. Its effects are not included in this planner."
+        : "Added to your path. Hover over the node to see its effects." });
     }
     current = plan.find(item => item.index === index);
     $("file-status").textContent = `${newNodes.length} node${newNodes.length === 1 ? "" : "s"} added.`;
@@ -348,7 +354,8 @@ function update() {
   $("step").value = step;
   $("step").disabled = !item;
   $("step-count").textContent = item ? `${step} / ${plan.length - 1}` : "—";
-  $("step-title").textContent = item ? (step === 0 ? "Starting node" : data.nodes[item.index][5]) : "No path";
+  $("step-title").textContent = item ? (step === 0 ? "Starting node" :
+    isJewelSocket(data.nodes[item.index]) ? `Jewel socket · ${data.nodes[item.index][5]}` : data.nodes[item.index][5]) : "No path";
   $("step-description").textContent = item ? item.description : "Choose a starting node, select a preset or import a JSON path.";
   if (mode === "passive" && item) {
     const disconnected = new Set(disconnectedByMode.passive.map(entry => entry.index));
@@ -476,6 +483,13 @@ function draw() {
           ctx.drawImage(frame, node[1] - r, -node[2] - r, r * 2, r * 2);
         }
       }
+      if (isJewelSocket(node)) {
+        ctx.beginPath();
+        ctx.arc(node[1], -node[2], radius + 1.5 / camera.scale, 0, Math.PI * 2);
+        ctx.strokeStyle = "#73cfdd";
+        ctx.lineWidth = 2 / camera.scale;
+        ctx.stroke();
+      }
     }
     if (all.has(index) && node[3] === 2 && camera.scale > .35) {
       ctx.font = `${Math.max(14, 11 / camera.scale)}px sans-serif`;
@@ -527,8 +541,11 @@ function showTooltip(index, x, y) {
   const text = html.body.textContent.replace(/[ \t]+/g, " ").replace(/\n\s*/g, "\n").trim();
   tip.replaceChildren();
   const title = document.createElement("strong");
-  title.textContent = node[5] || data.sizes[node[3]].name;
+  title.textContent = isJewelSocket(node) ? `Jewel socket · ${node[5] || "Socket"}` : node[5] || data.sizes[node[3]].name;
   tip.append(title);
+  if (isJewelSocket(node)) {
+    tip.append(document.createTextNode("Insert a jewel in game; its effects are not included in this planner.\n"));
+  }
   const item = plans.passive.find(entry => entry.index === index) || plans.asc.find(entry => entry.index === index);
   if (item?.mastery) {
     const mastery = document.createElement("strong");

@@ -68,10 +68,13 @@ les parcours comme des builds vérifiés en jeu.
 - L'utilisateur choisit un des six départs du wiki pour créer un parcours.
   L'ascendance éditable reste Jotun Heir. Les ajouts partent des nœuds reliés
   au départ, étapes futures comprises ; ils peuvent réutiliser des nœuds
-  déconnectés, évitent les nœuds non implémentés et respectent les huit points
+  déconnectés, évitent les nœuds masqués et respectent les huit points
   d'ascendance. Le mode bénéfique additionne les
   valeurs numériques positives des effets directs et accepte au plus trois
   nœuds de détour : c'est une heuristique, pas une évaluation du build.
+- Les nœuds de type `Jewel socket` peuvent recevoir une gemme en jeu, y
+  compris lorsqu'ils sont nommés `Path`. Les distinguer visuellement ; leurs
+  effets dépendent de la gemme et ne sont pas calculés par l'outil.
 - Un retrait peut déconnecter d'autres nœuds : les conserver en mémoire, les
   signaler et permettre leur reconnexion. Les départs restent protégés. Tant
   qu'un nœud est déconnecté, empêcher l'export ; après reconnexion, ordonner
@@ -121,9 +124,9 @@ les parcours comme des builds vérifiés en jeu.
    `cls:jotun_heir:heart` pour l'ascendance. Relier chaque cible au réseau
    déjà sélectionné, pas nécessairement au dernier nœud, puis ajouter les
    nœuds intermédiaires dans un ordre où chacun touche un nœud précédent.
-   Éviter les doublons, les autres départs ou ascendances, les nœuds masqués
-   (`nodes[i][7] & 2`) et les nœuds eux-mêmes marqués « Unimplemented » ; le
-   départ choisi reste l'exception signalée à l'utilisateur. Une option de
+   Éviter les doublons, les autres départs ou ascendances et les nœuds masqués
+   (`nodes[i][7] & 2`). Les nœuds marqués « Unimplemented » sont traversables
+   selon le retour du joueur, mais leur statut est à vérifier en jeu. Une option de
    maîtrise non implémentée ne rend pas pour autant son nœud indisponible : ne
    pas recommander cette option. L'ascendance contient au plus neuf entrées,
    départ compris, soit huit points.

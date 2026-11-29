@@ -75,7 +75,14 @@ sur un nœud : le trajet depuis les nœuds déjà prévus est ajouté automatiqu
 Le sélecteur associe les six classes aux branches selon leurs attributs ; ce
 n'est pas une correspondance des départs vérifiée en jeu. L'onglet d'ascendance
 reste limité à Jotun Heir, dont le départ est créé automatiquement. Les
-nœuds non implémentés sont évités, hormis le départ choisi.
+nœuds masqués sont évités. Ceux marqués « Unimplemented » par le dump peuvent
+être traversés, comme demandé d'après une observation en jeu ; leur statut
+réel reste à vérifier.
+
+Les nœuds de type « Jewel socket » du dump sont entourés de bleu et identifiés
+au survol, même lorsque leur nom est « Path ». Une gemme insérée en jeu peut
+ajouter des effets ou modifier l'arbre ; l'outil ne choisit pas les gemmes et
+ne calcule pas leurs effets.
 
 « Shortest path » minimise la longueur du trajet depuis les nœuds reliés au
 départ, en tenant compte de la limite d'ascendance. Les nœuds déjà prévus mais
@@ -144,8 +151,9 @@ Exemple de guide à intégrer dans un profil JSON :
 Les parcours sont indicatifs et non testés en jeu : contrôlez les prérequis,
 notamment le départ et les choix de maîtrise, qui ne sont pas alloués par
 l'outil. Les données du wiki ne relient pas Awakening au départ « Armour »,
-marqué non implémenté ; ce départ doit donc être vérifié en jeu. Les autres
-nœuds eux-mêmes marqués non implémentés sont évités. Une option de maîtrise
+marqué non implémenté ; ce départ doit donc être vérifié en jeu. Les nœuds
+marqués non implémentés restent traversables mais demandent aussi vérification.
+Une option de maîtrise
 non implémentée n'empêche pas de sélectionner son nœud : ne choisissez pas
 cette option en jeu. La numérotation compte les nœuds et non les niveaux.
 

@@ -2,8 +2,8 @@ const PRESETS = [
   {
     "id": "dreng-jotun-heir",
     "label": "Runic Blood Drengr",
-    "description": "Dreng with a two-handed sword, Jotun Heir and heavy armour: use Heavy Grip with a parry-capable shield. Focus on sword damage and criticals, with leech, regeneration, armour and rune shield for survival.\n\nProgression: Heavy Grip at step 32, Ground Strike at 40, Ready Answer at 47 and Quick riposte at 54. Sword and critical bonuses follow, including Iron Song at 80 and Jarl's Verdict at 96. Steps count nodes, not character levels or total points. The route uses 295 passive nodes and 5 mastery points, plus 8 separate ascendancy points.\n\nPlay: parry to charge a sword hit; use Ground Strike's slam against groups. A sword slam loses half its slashing damage. Heavy Grip costs x1.5 attack stamina with the other hand occupied; test its shield and slam interactions in game. Life leech comes from physical hits, not bleed; poison and spirit bypass rune shield.\n\nPoVDB: game 6.0.14, extracted 16 November 2026.",
-    "equipment": "Early: use your best available weapon; a one-handed sword and a parry-capable shield suit the eventual playstyle. One-handed weapons do not benefit from two-handed bonuses.\n\nStep 21: Giant's Grip rewards a two-handed weapon; try one when you have a suitable weapon and enough stamina.\n\nStep 32: Heavy Grip allows a two-handed sword with a shield, but multiplies attack stamina cost by 1.5 while the other hand is occupied. Test this combination in game. Parry recovery becomes more useful at steps 47–54; sword bonuses improve at steps 71–96.\n\nTwo axes can be a temporary alternative if you have a usable pair. Two separate one-handed weapons require Free Pair, which is not on this route and costs extra points. Dual-wielding does not benefit from two-handed bonuses; check how it affects your ability to parry.\n\nChoose armour that leaves enough stamina to attack, parry and dodge; semi-heavy armour may be more practical than heavy armour. These are node steps, not character levels: there is no verified level for switching equipment.",
+    "description": "Dreng with a two-handed sword, Jotun Heir and heavy armour: use Heavy Grip with a parry-capable shield. Focus on sword damage and criticals, with leech, regeneration, armour and rune shield for survival.\n\nProgression: Heavy Grip at step 32, Ground Strike at 40, Ready Answer at 47, Quick riposte at 54, Stored Fury at 56 and Rolling Charge at 67. Iron Song follows at 85, Jarl's Verdict at 101 and Bone Beneath Iron at 104. Steps count nodes, not character levels or total points. The route uses 294 passive nodes and 6 mastery points, plus 8 separate ascendancy points.\n\nPlay: parry or dodge to charge the next weapon attack; later, Second edge can charge it after an alternative attack hits. Charges do not stack and their sources have cooldowns. Use Ground Strike's slam against groups; a sword slam loses half its slashing damage. Heavy Grip costs x1.5 attack stamina with the other hand occupied; test its shield and slam interactions in game. Life leech comes from physical hits, not bleed; poison and spirit bypass rune shield.\n\nPoVDB: game 6.0.14, extracted 16 November 2026.",
+    "equipment": "Early: use your best available weapon; a one-handed sword and a parry-capable shield suit the eventual playstyle. One-handed weapons do not benefit from two-handed bonuses.\n\nStep 21: Giant's Grip rewards a two-handed weapon; try one when you have a suitable weapon and enough stamina.\n\nStep 32: Heavy Grip allows a two-handed sword with a shield, but multiplies attack stamina cost by 1.5 while the other hand is occupied. Test this combination in game. Parry recovery becomes more useful at steps 47–54; sword bonuses improve at steps 76–101.\n\nTwo axes can be a temporary alternative if you have a usable pair. Two separate one-handed weapons require Free Pair, which is not on this route and costs extra points. Dual-wielding does not benefit from two-handed bonuses; check how it affects your ability to parry.\n\nChoose armour that leaves enough stamina to attack, parry and dodge; semi-heavy armour may be more practical than heavy armour. These are node steps, not character levels: there is no verified level for switching equipment.",
     "ascendancy": "Try the first eligible Halls of Oaths tier (Black Forest or Swamp) once your party is ready to defeat its final boss; choose Jotun Heir at the altar. There is no verified character level for this.\n\nFor this route, the first two ascendancy points are especially useful after Ground Strike at passive step 40: Measured Slams reduces slam stamina cost, then Rhythm of the Colossus makes every second slam count as charged. You can ascend earlier if ready; step 40 is a node milestone, not a requirement or a proven optimum.\n\nAscendancy points are separate: earn two per tier, up to eight.",
     "paths": {
       "format": "pov-path",
@@ -233,6 +233,14 @@ const PRESETS = [
           "mastery": "Quick riposte"
         },
         {
+          "id": "own11482",
+          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
+        },
+        {
+          "id": "own11488",
+          "description": "Stored Fury: 30% increased charged attack damage and 80% increased stagger build-up, useful for a charged sword hit or compatible slam."
+        },
+        {
           "id": "g3_r_2",
           "description": "Travel toward Lot of Battle. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
         },
@@ -263,6 +271,19 @@ const PRESETS = [
         {
           "id": "sp1_3",
           "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own10074",
+          "description": "General Melee: 2% increased melee attack speed."
+        },
+        {
+          "id": "own10080",
+          "description": "General Melee: 2% increased melee attack speed."
+        },
+        {
+          "id": "own10086",
+          "description": "Swift Fray: melee attack speed and ailment build-up. Choose Rolling Charge to charge your next attack on dodge roll; cooldown 2 s, with perfect-dodge exceptions.",
+          "mastery": "Rolling Charge"
         },
         {
           "id": "own9956",
@@ -401,6 +422,18 @@ const PRESETS = [
           "description": "Jarl's Verdict: 30% increased sword critical strike chance +20% sword critical strike damage."
         },
         {
+          "id": "own10651",
+          "description": "Blunt Damage: 6% increased blunt damage."
+        },
+        {
+          "id": "own10699",
+          "description": "Blunt Damage: 16% increased armour break build-up."
+        },
+        {
+          "id": "own10705",
+          "description": "Bone Beneath Iron: 30% increased blunt damage and 80% increased armour break build-up after a recent block, useful for a slam."
+        },
+        {
           "id": "own9366",
           "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
         },
@@ -518,18 +551,6 @@ const PRESETS = [
           "description": "Rune Beneath Steel: 15% increased armour and +20 rune shield; a flat source makes shield modifiers useful without shield gear."
         },
         {
-          "id": "own10651",
-          "description": "Blunt Damage: 6% increased blunt damage."
-        },
-        {
-          "id": "own10699",
-          "description": "Blunt Damage: 16% increased armour break build-up."
-        },
-        {
-          "id": "own10705",
-          "description": "Bone Beneath Iron: 30% increased blunt damage on block recently 80% increased armour break build-up on block recently."
-        },
-        {
           "id": "own10693",
           "description": "Blunt Damage: 6% increased blunt damage."
         },
@@ -636,14 +657,6 @@ const PRESETS = [
         {
           "id": "own12866",
           "description": "Held Might: 60% increased charged attack damage after a recent block, including a successful parry."
-        },
-        {
-          "id": "own11482",
-          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
-        },
-        {
-          "id": "own11488",
-          "description": "Stored Fury: charged attack damage and stagger build-up; useful for a charged sword hit or compatible slam."
         },
         {
           "id": "c2_3_5",
@@ -1075,10 +1088,6 @@ const PRESETS = [
           "description": "Glancing blow: +2% glancing blow chance."
         },
         {
-          "id": "own12282",
-          "description": "Passing Blow: +5% glancing blow chance."
-        },
-        {
           "id": "own12857",
           "description": "Glancing blow: +2% glancing blow damage reduction."
         },
@@ -1151,18 +1160,6 @@ const PRESETS = [
           "description": "Food for a Long Life: 20% increased food nourishment health 15% increased food duration 18.75% increased health regeneration while fed."
         },
         {
-          "id": "own12593",
-          "description": "Rest and Vigour: 6% increased Rested duration."
-        },
-        {
-          "id": "own12587",
-          "description": "Rest and Vigour: 6% increased Rested duration."
-        },
-        {
-          "id": "own12581",
-          "description": "Evening by the Fireplace: 15% increased Rested duration 17.5% increased stamina regeneration while rested."
-        },
-        {
           "id": "own10588",
           "description": "General Melee: 12% increased melee critical strike chance."
         },
@@ -1172,7 +1169,7 @@ const PRESETS = [
         },
         {
           "id": "own10594",
-          "description": "Amid the Fray: melee critical chance and damage scaling with Strength. Rolling Charge is an optional additional source after a dodge."
+          "description": "Amid the Fray: melee critical chance and damage scaling with Strength. Rolling Charge is already selected on Swift Fray."
         },
         {
           "id": "c2_3_7",

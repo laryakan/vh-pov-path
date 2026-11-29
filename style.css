@@ -70,6 +70,7 @@ canvas:active { cursor: grabbing; }
 .legend i.gold { background: #edc475; }
 .legend i.future { background: #a4733e; }
 .legend i.broken { background: #f06c6c; }
+.legend i.socket { background: transparent; border: 2px solid #73cfdd; }
 footer { border-top: 1px solid #34312c; padding: 16px 4vw; font-size: .75rem; }
 @media (max-width: 800px) {
   header { align-items: flex-start; flex-direction: column; }
