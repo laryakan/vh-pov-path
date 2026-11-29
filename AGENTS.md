@@ -177,6 +177,25 @@ l'enveloppe du catalogue elle-même.
 
 ### Comparer les chemins
 
+Les outils suivants utilisent uniquement les données locales et Python 3 :
+
+- `python3 scripts/plan_route.py --start g2 ID1 ID2` construit un parcours
+  vers des cibles ; `--allow-unimplemented` autorise les nœuds ainsi marqués.
+- `python3 scripts/inspect_preset.py runic-fireblood-drengr --details` affiche
+  les étapes, effets directs, maîtrises, coûts estimés et nœuds non
+  implémentés. Sans `--details`, il affiche seulement les totaux.
+- `python3 scripts/inspect_preset.py runic-fireblood-drengr --at 15 --target
+  own13710` calcule par BFS le plus court chemin vers une cible depuis les
+  nœuds prévus jusqu'à l'étape indiquée, en utilisant uniquement les nœuds
+  du preset complet, y compris les étapes futures. Répéter `--target` pour
+  plusieurs cibles ; le nombre affiché compte les nœuds à ajouter, pas les
+  maîtrises ni les coûts vérifiés en jeu.
+
+L'inspection vérifie notamment identifiants, connexions, doublons, nœuds
+masqués, curseurs et limite d'ascendance, mais ne valide pas les options de
+maîtrise ni tous les champs du format. Elle ne remplace pas
+`deserializePaths()` ou les vérifications en jeu.
+
 Choisir le critère avec le joueur et le rendre explicite dans le guide. Ces
 exemples sont des pistes de calcul pour concevoir un preset, pas des modes
 supplémentaires déjà présents dans l'interface :
