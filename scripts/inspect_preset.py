@@ -94,12 +94,46 @@ def shortest_planned_path(entries, target, at, indexes, adjacency, nodes):
             "path": list(reversed(path))}
 
 
+def redundant_paths(entries, indexes, adjacency, nodes):
+    planned = {indexes[entry["id"]] for entry in entries}
+    start = indexes[entries[0]["id"]]
+    result = []
+    for step, entry in enumerate(entries[1:], 1):
+        index = indexes[entry["id"]]
+        if nodes[index][5] != "Path":
+            continue
+        remaining = planned - {index}
+        seen = {start}
+        queue = collections.deque([start])
+        while queue:
+            for neighbor in adjacency[queue.popleft()] & remaining:
+                if neighbor not in seen:
+                    seen.add(neighbor)
+                    queue.append(neighbor)
+        if seen != remaining:
+            continue
+        earlier = set()
+        first_broken = None
+        for later_step, item in enumerate(entries):
+            current = indexes[item["id"]]
+            if current == index:
+                continue
+            if earlier and not adjacency[current] & earlier:
+                first_broken = {"step": later_step, "id": item["id"]}
+                break
+            earlier.add(current)
+        result.append({"id": entry["id"], "step": step, "first_broken_step": first_broken})
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("preset", help="Preset ID in presets/catalog.js")
     parser.add_argument("--details", action="store_true", help="Include each step and its direct effects")
     parser.add_argument("--target", action="append", default=[], metavar="ID",
                         help="Find a shortest path to this planned passive node; repeatable")
+    parser.add_argument("--redundant", action="store_true",
+                        help="Find individually removable Path nodes in the completed passive graph")
     parser.add_argument("--at", type=int, default=0, metavar="STEP",
                         help="Use passive nodes through this step as BFS sources (default: 0)")
     args = parser.parse_args()
@@ -142,6 +176,8 @@ def main():
                 shortest_planned_path(paths["passive"], target, args.at, indexes, adjacency, nodes)
                 for target in args.target
             ]
+        if args.redundant:
+            result["redundant_paths"] = redundant_paths(paths["passive"], indexes, adjacency, nodes)
     except (ValueError, KeyError, TypeError, IndexError, OSError) as exc:
         print(exc, file=sys.stderr)
         return 1

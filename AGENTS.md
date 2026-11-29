@@ -180,7 +180,12 @@ l'enveloppe du catalogue elle-même.
 Les outils suivants utilisent uniquement les données locales et Python 3 :
 
 - `python3 scripts/plan_route.py --start g2 ID1 ID2` construit un parcours
-  vers des cibles ; `--allow-unimplemented` autorise les nœuds ainsi marqués.
+  vers des cibles ; `--allow-unimplemented` autorise les nœuds ainsi marqués,
+  y compris les sockets de taille Jewel socket.
+- `python3 scripts/plan_route.py --exclude club --exclude blunt --allow-node own10651 --allow-node own10699 --allow-node own10705 own13710 own10705`
+  exclut strictement des noms ou effets tout en autorisant
+  explicitement des exceptions nécessaires. Répéter `--exclude` et
+  `--allow-node` selon le besoin ; les cibles demandées restent autorisées.
 - `python3 scripts/inspect_preset.py runic-fireblood-drengr --details` affiche
   les étapes, effets directs, maîtrises, coûts estimés et nœuds non
   implémentés. Sans `--details`, il affiche seulement les totaux.
@@ -190,11 +195,22 @@ Les outils suivants utilisent uniquement les données locales et Python 3 :
   du preset complet, y compris les étapes futures. Répéter `--target` pour
   plusieurs cibles ; le nombre affiché compte les nœuds à ajouter, pas les
   maîtrises ni les coûts vérifiés en jeu.
+- `python3 scripts/inspect_preset.py runic-fireblood-drengr --redundant`
+  repère les nœuds nommés `Path` dont le retrait individuel conserve la
+  connexité du parcours complet et indique la première étape dont l'ordre
+  serait rompu. Deux suppressions ainsi signalées ne sont pas forcément
+  compatibles entre elles ; comparer aussi les effets et la progression.
 
 L'inspection vérifie notamment identifiants, connexions, doublons, nœuds
 masqués, curseurs et limite d'ascendance, mais ne valide pas les options de
 maîtrise ni tous les champs du format. Elle ne remplace pas
 `deserializePaths()` ou les vérifications en jeu.
+
+Les scripts de `scripts/` destinés à comparer, planifier ou inspecter les
+parcours doivent rester génériques, sans identifiants propres à un preset ni
+chemins absolus propres à une machine. Conserver les outils réutilisables dans
+ce dossier plutôt que de les remplacer par des scripts ponctuels temporaires,
+et documenter ici toute nouvelle option de ligne de commande.
 
 Choisir le critère avec le joueur et le rendre explicite dans le guide. Ces
 exemples sont des pistes de calcul pour concevoir un preset, pas des modes

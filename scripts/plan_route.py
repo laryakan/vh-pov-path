@@ -25,7 +25,8 @@ def direct_effect(node):
     )
 
 
-def plan_route(data, start, targets, prefer=(), avoid=(), allow_unimplemented=False):
+def plan_route(data, start, targets, prefer=(), avoid=(), allow_unimplemented=False,
+               exclude=(), allow_nodes=()):
     nodes = data["nodes"]
     indexes = {node[0]: i for i, node in enumerate(nodes)}
     if start not in indexes or not re.fullmatch(r"g[0-5]", start):
@@ -33,6 +34,11 @@ def plan_route(data, start, targets, prefer=(), avoid=(), allow_unimplemented=Fa
     unknown = [target for target in targets if target not in indexes]
     if unknown:
         raise ValueError(f"Unknown target: {unknown[0]}")
+    unknown_allowed = [node_id for node_id in allow_nodes if node_id not in indexes]
+    if unknown_allowed:
+        raise ValueError(f"Unknown allowed node: {unknown_allowed[0]}")
+    excluded_terms = [term.lower() for term in exclude]
+    allowed_indexes = {indexes[node_id] for node_id in allow_nodes}
 
     links = [[] for _ in nodes]
     for link in data["links"]:
@@ -49,14 +55,18 @@ def plan_route(data, start, targets, prefer=(), avoid=(), allow_unimplemented=Fa
 
         def eligible(index):
             node = nodes[index]
+            description = f"{node[5]} {direct_effect(node)}".lower()
+            permitted = index in allowed_indexes or index == target or index in selected
             return index in selected or (
                 node[4] != -1
                 and not node[7] & 2
                 and (allow_unimplemented or not UNIMPLEMENTED.search(node[6]))
                 and not re.fullmatch(r"g[0-5]", node[0])
                 and (node[3] != 3 or index == target)
-                and node[3] not in {4, 7, 8}
+                and node[3] not in {7, 8}
+                and (node[3] != 4 or allow_unimplemented)
                 and not node[0].startswith("cls:")
+                and (permitted or not any(term in description for term in excluded_terms))
             )
 
         if not eligible(target):
@@ -108,6 +118,10 @@ def main():
                         help="Prefer effects containing TEXT among equally short routes")
     parser.add_argument("--avoid", action="append", default=[], metavar="TEXT",
                         help="Deprioritize effects containing TEXT among equally short routes")
+    parser.add_argument("--exclude", action="append", default=[], metavar="TEXT",
+                        help="Reject nodes whose name or direct effect contains TEXT")
+    parser.add_argument("--allow-node", action="append", default=[], metavar="ID",
+                        help="Allow this node despite --exclude; repeatable")
     parser.add_argument("--allow-unimplemented", action="store_true",
                         help="Allow nodes marked Unimplemented, including jewel sockets")
     parser.add_argument("targets", nargs="+", help="Ordered target IDs")
@@ -115,7 +129,7 @@ def main():
     try:
         data = json.loads(TREE.read_text(encoding="utf-8"))
         route = plan_route(data, args.start, args.targets, args.prefer, args.avoid,
-                           args.allow_unimplemented)
+                           args.allow_unimplemented, args.exclude, args.allow_node)
     except (ValueError, OSError) as exc:
         print(exc, file=sys.stderr)
         return 1

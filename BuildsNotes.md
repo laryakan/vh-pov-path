@@ -1,0 +1,188 @@
+# Notes de conception — presets Drengr
+
+## Objet et limites
+
+Ce document garde les raisonnements, compromis, constats et questions encore
+à vérifier pour les deux presets Drengr. Il décrit des parcours indicatifs :
+ce n'est ni un résultat testé en jeu ni une garantie d'optimalité.
+
+Les deux presets partent de `g2` avec Jotun Heir. Le dump local signale ce
+départ comme non implémenté sans établir sa liaison avec Awakening. Les effets
+ci-dessous viennent de `resources/tree-data.json` et
+`resources/glossary.json`, correspondant au jeu 6.0.14 extrait le 16 novembre
+2026. Les exports JSON existants ne suivent pas automatiquement les futures
+modifications du catalogue.
+
+## Principes communs
+
+- Tenir en groupe sans devenir incapable de tuer seul : la progression alterne
+  dégâts conditionnels puissants, survie, récupération, vol de vie et coûts
+  d'endurance.
+- Le joueur préfère moins d'attaques mais plus fortes. Les branches consacrées
+  uniquement à la stamina maximale ont été retirées ; les réductions de coût,
+  la régénération et la gestion du rythme restent.
+- Heavy Grip permet une arme à deux mains avec un bouclier, mais multiplie son
+  coût d'endurance par 1,5 lorsque l'autre main est occupée. Tester la combinaison
+  exacte, notamment la parade.
+- Ready Answer et Rolling Charge chargent après parade ou esquive. Les charges
+  ne s'empilent pas et leurs sources ont des délais.
+- Fist's Release propage 30 % des dégâts du premier coup chargé aux ennemis
+  proches ; ce ne sont pas 30 % de dégâts supplémentaires sur la première
+  cible. Circle of the Heavy Blow augmente la zone et l'accumulation
+  d'altérations des attaques chargées, pas une chance plate.
+- Le vol de vie physique ne fonctionne que sur la partie physique des coups
+  admissibles. Feu, brûlure, saignement, épines et répliques ne volent pas de
+  vie ; les soins liés à la parade demandent une parade récente réussie.
+- Les départs et sockets marqués `Unimplemented` sont traversés seulement
+  comme hypothèse de planification. Vérifier disponibilité et coût en jeu.
+- Avant de retirer un `Path`, comparer la connexité avec sa date d'acquisition.
+  Un nœud peut sembler redondant sur le graphe final tout en raccourcir
+  fortement l'accès à une étape demandée plus tôt.
+- Les huit points d'ascendance sont séparés. Measured Slams, Rhythm of the
+  Colossus, la stance défensive, les répliques et la fortification conditionnelle
+  restent une progression indicative, pas un ordre optimal prouvé.
+
+## Portage et Shield Charge
+
+### Synergies locales
+
+- **Traveller's Megingjord** donne 2,5 % de coût d'attaque à deux mains en
+  moins par tranche de 100 de capacité maximale de portage.
+- **Porter's Shoulders** donne +10 % de capacité maximale. Les nœuds plats de
+  poids transporté, Stout Straps et les autres bonus de capacité peuvent
+  augmenter les paliers atteints par Megingjord.
+- **Shield Charge**, choisi sur Shield After the Blow, utilise le block power
+  pour ses dégâts et son recul. Le poids transporté limite les ennemis pouvant
+  être renversés : c'est de la mobilité et du stagger, pas une provocation
+  prouvée.
+- **Weight Behind the Shield**, disponible sur Stout Straps ou Giant's Burden,
+  ferait dépendre le recul de Shield Charge de la capacité maximale plutôt
+  que du block power. Il n'est pas choisi : il faut encore comparer son coût
+  d'une maîtrise aux autres gains offensifs.
+- **Giant's Belt** combine +30 de portage, +10 % de capacité et résistance
+  au recul par tranche de 100. Giant's Burden et Weight of the Old Mountain
+  ont aussi cette résistance.
+- Dans l'ascendance Jotun Heir, Strong Back / Shoulders of the Colossus
+  apportent +25 de portage puis +50 % de capacité. With All Your Weight fait
+  bénéficier le stagger du slam de chute de la capacité de portage, mais
+  cette branche n'entre pas actuellement dans les huit points choisis.
+
+### Limite sur l'arbre d'artisanat
+
+Le dépôt contient seulement un extrait du glossaire pour l'arbre craft, pas
+son graphe local. Il mentionne des notables de carry, Load-bearing Hull et
+Ore Hauler, mais leurs chemins et interactions exactes ne peuvent pas être
+calculés depuis les données actuelles sans demander une source ou un accès
+supplémentaire.
+
+## Drengr: Fireslamer
+
+Identifiant : `runic-fireblood-drengr`
+
+Build marteau/sledge à deux mains, bouclier, feu, rage, vol de vie physique
+et attaques de zone chargées, avec une arbalète de secours. Budget :
+290 nœuds passifs + 10 maîtrises = 300 points, plus 8 points d'ascendance.
+
+### Choix principaux
+
+- Heavy Grip étape 20, Ready Answer étape 23, Giant's Grip étape 26 et
+  Shield Charge étape 29.
+- Vie, vol de vie et fortification sur bloc sont pris avant les branches
+  offensives lointaines.
+- Stored Fury, Ember of the Maul, Breath of Embers et Molten Strike servent
+  les coups physiques chargés et le feu.
+- Berserker's Wrath avec Strikes Kindle Rage conserve la mécanique de rage ;
+  Held Wrath réduit sa perte.
+- Evening by the Fireplace est remplacé par Fist's Release et Circle of the
+  Heavy Blow. Leur trajet utilise le socket `c3_2_5`, marqué non implémenté.
+- Thorny Carapace reste choisi pour les contacts avec les ennemis. Ce n'est
+  pas une source de vol de vie.
+- La branche critique terminale est remplacée par `own10819` → Porter's
+  Shoulders → `own10795`, puis rejoint Traveller's Megingjord.
+- La branche Mountain Endurance et les petits gains de stamina maximale ont
+  été retirés pour financer de plus gros coups, la charge de bouclier et le
+  portage.
+- Stone Stance reste hors parcours : la fortification vient des blocs et,
+  conditionnellement, des slams de l'ascendance.
+- Ground Strike n'est pas choisi : les sledges nommés dans le dump ont déjà
+  des attaques de slam par défaut.
+
+### Questions à vérifier en jeu
+
+- Heavy Grip + Shield Charge + sledge + parade.
+- Propagation de Fist's Release avec slams et répliques.
+- Déclenchement de Strikes Kindle Rage pendant les blocs.
+- Intérêt réel de Weight Behind the Shield comparé à une maîtrise de dégât
+  ou de récupération.
+
+## Drengr: Runic Sword Lifestealer
+
+Identifiant : `dreng-jotun-heir`
+
+Adaptation du parcours Fireslamer à une épée à deux mains. Les spécialisations
+club/sledge sont retirées ; Ground Strike fournit le slam d'attaque
+alternative, avec feu, altérations, rage, Shield Charge, épines et vol de
+vie physique. Budget : 289 nœuds passifs + 11 maîtrises = 300 points, plus
+8 points d'ascendance.
+
+### Choix principaux
+
+- Heavy Grip étape 14, Shield Charge étape 19, Ready Answer étape 29 et
+  Ground Strike étape 39.
+- Quick riposte donne de la récupération après parade ; Blood for Blood,
+  Draught of Another's Life, Battle Hunger, Thirst to Survive et Blood Mead
+  soutiennent le vol de vie physique.
+- Ground Strike transforme l'alternative de l'épée en slam. La règle locale
+  convertit la moitié du tranchant et du perforant en contondant et perd
+  l'autre moitié ; le contondant, l'élémentaire et les autres dégâts restent
+  intacts.
+- Ce contondant créé par le slam permet à Ember of the Maul de fonctionner
+  après parade, sans perk séparé de conversion vers le contondant. L'attaque
+  primaire ordinaire sans contondant n'en profite pas. Ember multiplie le
+  stagger du coup par 0,55.
+- Iron Song choisit **Elemental Edge** : +60 % de dégâts élémentaires avec une
+  épée lors d'une attaque chargée. Breath of Embers, Molten Strike et le feu
+  conditionnel d'Ember peuvent alimenter ce bonus.
+- Blade's Furrow ajoute 40 % d'accumulation d'altérations avec les épées.
+  C'est utile pour le feu et le saignement, mais ne fournit pas de chance plate.
+- Split the Blow et les nœuds club/marteau ne sont pas retenus.
+- Thorny Carapace est pris sur l'épée : il remplace une partie des soins
+  conditionnels à basse vie et une petite branche de récupération de stamina.
+- La branche générique de dégâts/stamina à deux mains est remplacée par
+  Porter's Shoulders, Stout Straps, Traveller's Megingjord et les nœuds de
+  capacité voisins.
+- Les sockets `c3_3_5`, `c3_2_5`, `g3_r_3` et `c3_0_5` sont signalés non
+  implémentés. Leur utilisation reste une hypothèse à vérifier.
+
+### Questions à vérifier en jeu
+
+- Compatibilité exacte de la grande épée avec Ground Strike, Heavy Grip,
+  Shield Charge et le contrôleur d'attaque alternative.
+- Différence réelle entre un coup primaire d'épée et son slam : perte de
+  tranchant/perforant, zone, réplique et usage du contondant.
+- Interaction d'Ember et Elemental Edge sur le slam chargé.
+- Coût d'endurance effectif de Shield Charge et utilité du portage face à
+  Heavy Grip ×1,5.
+
+## Vérifications locales
+
+Utiliser les outils locaux sans réseau sauf autorisation explicite :
+
+```sh
+python3 scripts/inspect_preset.py runic-fireblood-drengr
+python3 scripts/inspect_preset.py dreng-jotun-heir --details
+python3 scripts/inspect_preset.py dreng-jotun-heir --redundant
+python3 scripts/inspect_preset.py dreng-jotun-heir --target own10023 --target own10789
+python3 scripts/plan_route.py --start g2 --allow-unimplemented own12309
+```
+
+Pour chaque modification :
+
+1. valider identifiants, connexions ordonnées, nœuds cachés et doublons ;
+2. valider les noms exacts de maîtrise ;
+3. vérifier les budgets passifs et d'ascendance ;
+4. tester un aller-retour import/export et le rejet sans remplacement ;
+5. mesurer les distances des cibles et la suppression proposée d'un `Path`.
+
+Ne pas présenter un résultat comme testé dans le navigateur ou en jeu sans
+avoir réellement exécuté ces vérifications.

@@ -1,113 +1,81 @@
 const PRESETS = [
   {
     "id": "dreng-jotun-heir",
-    "label": "Runic Blood Drengr",
-    "description": "Dreng with a two-handed sword, Jotun Heir and heavy armour: use Heavy Grip with a parry-capable shield. Focus on sword damage and criticals, with leech, regeneration, armour and rune shield for survival.\n\nProgression: Heavy Grip at step 32, Ground Strike at 40, Ready Answer at 47, Quick riposte at 54, Stored Fury at 56 and Rolling Charge at 67. Iron Song follows at 85, Jarl's Verdict at 101 and Bone Beneath Iron at 104. Steps count nodes, not character levels or total points. The route uses 294 passive nodes and 6 mastery points, plus 8 separate ascendancy points.\n\nPlay: parry or dodge to charge the next weapon attack; later, Second edge can charge it after an alternative attack hits. Charges do not stack and their sources have cooldowns. Use Ground Strike's slam against groups; a sword slam loses half its slashing damage. Heavy Grip costs x1.5 attack stamina with the other hand occupied; test its shield and slam interactions in game. Life leech comes from physical hits, not bleed; poison and spirit bypass rune shield.\n\nPoVDB: game 6.0.14, extracted 16 November 2026.",
-    "equipment": "Early: use your best available weapon; a one-handed sword and a parry-capable shield suit the eventual playstyle. One-handed weapons do not benefit from two-handed bonuses.\n\nStep 21: Giant's Grip rewards a two-handed weapon; try one when you have a suitable weapon and enough stamina.\n\nStep 32: Heavy Grip allows a two-handed sword with a shield, but multiplies attack stamina cost by 1.5 while the other hand is occupied. Test this combination in game. Parry recovery becomes more useful at steps 47–54; sword bonuses improve at steps 76–101.\n\nTwo axes can be a temporary alternative if you have a usable pair. Two separate one-handed weapons require Free Pair, which is not on this route and costs extra points. Dual-wielding does not benefit from two-handed bonuses; check how it affects your ability to parry.\n\nChoose armour that leaves enough stamina to attack, parry and dodge; semi-heavy armour may be more practical than heavy armour. These are node steps, not character levels: there is no verified level for switching equipment.",
-    "ascendancy": "Try the first eligible Halls of Oaths tier (Black Forest or Swamp) once your party is ready to defeat its final boss; choose Jotun Heir at the altar. There is no verified character level for this.\n\nFor this route, the first two ascendancy points are especially useful after Ground Strike at passive step 40: Measured Slams reduces slam stamina cost, then Rhythm of the Colossus makes every second slam count as charged. You can ascend earlier if ready; step 40 is a node milestone, not a requirement or a proven optimum.\n\nAscendancy points are separate: earn two per tier, up to eight.",
+    "label": "Drengr: Runic Sword Lifestealer",
+    "description": "Dreng with Jotun Heir, a two-handed sword and a parry-capable shield via Heavy Grip. This offensive variant follows the Fireslamer progression: charged slams, fire, burning, sword ailment build-up, rage and physical life leech alternate with health, armour, stamina and blocking. A crossbow remains a ranged backup.\n\nProgression: Heavy Grip at step 14, Shield Charge at 19, Ready Answer at 29 and Ground Strike at 39. Quick riposte follows at 43, Blood of the Long Road at 49, Blood for Blood at 54 and Tempered Guard at 58. Stored Fury arrives at 60, Ember of the Maul at 64, Breath of Embers at 67, Thorny Carapace at 74, Scarlet Flourish at 83, Loyalty to the Sword at 94 and Iron Song with Elemental Edge at 97. Rage, Rolling Charge and fire build-up lead to Fist's Release at 154, Circle of the Heavy Blow at 156 and Blade's Furrow at 201. The carry-capacity branch culminates in Porter's Shoulders and Traveller's Megingjord. Steps count nodes, not character levels: the route uses 289 passive nodes plus 11 mastery points, exactly 300 passive points, and 8 separate ascendancy points.\n\nGround Strike turns the sword's alternative attack into a ground slam. The dump's slam rules convert half of its slashing and piercing damage to blunt and lose the other half; blunt, elemental and other damage remain whole. This is the conversion that makes Ember of the Maul useful during the slam, even though there is no separate slash-to-blunt perk in the route. Ember grants extra fire from that blunt damage on the next hit after a parry and reduces its stagger build-up by 0.45; primary sword attacks without blunt damage do not receive this bonus. Ground Strike is therefore a mechanic choice, not an ordinary sword-damage perk: test its interaction with your exact two-handed sword and Heavy Grip.\n\nIron Song's Elemental Edge grants 60% increased elemental damage with swords with charged attacks. Breath of Embers, Molten Strike and Ember's conditional fire after parry can feed this bonus. Fire's Bite, Circle of the Heavy Blow and Blade's Furrow improve burning or sword ailment build-up; build-up is not a flat ignite, bleed or shock chance. Fist's Release spreads 30% of the first charged hit's damage to nearby enemies, not extra damage to the first target. Charges do not stack, and their sources have cooldowns. A ranged weapon consumes a stored charge, potentially leaving the next sword slam uncharged.\n\nSustain prioritises physical life leech, health on kill and regeneration after parry. Life leech only restores from the physical portion of weapon hits; fire, burning, bleed, thorns and echoed damage do not leech. Blood for Blood's extra leech and regeneration require a recent parry, while Quick riposte returns 15% of health lost recently. Porter's Shoulders adds 10% maximum carry capacity and Stout Straps and nearby carry nodes increase carry weight, improving the threshold reached by Traveller's Megingjord: 2.5% reduced two-handed attack stamina cost per 100 points of maximum carry capacity. Rage needs a gain source and does not benefit spells. Armour, stamina, block power, fortification and rune shield support defence; Heavy Grip multiplies attack stamina cost by 1.5 while the other hand is occupied.\n\nThe route also crosses jewel-socket steps c3_3_5, c3_2_5, g3_r_3 and c3_0_5 marked unimplemented in the dump; these are treated as traversable for planning only, and their availability and cost must be checked in game. The suggested g2 Armour start is marked unimplemented and its connection to Awakening is not established in the dump. This is a planning hypothesis, not a tested or optimal build. PoVDB: game 6.0.14, extracted 16 November 2026.",
+    "equipment": "Use a two-handed sword with a parry-capable shield once Heavy Grip is available at step 14. Heavy Grip allows the combination but multiplies attack stamina cost by 1.5 while the other hand is occupied. Prefer enough stamina, armour and food to attack, parry and dodge reliably; confirm the exact sword supports the desired two-handed and Ground Strike interactions in game.\n\nGround Strike at step 39 changes the alternative attack into a ground slam. On a sword, the slam converts half of slashing and piercing damage to blunt and loses the other half. Ember's extra fire therefore matters on that slam, not on a normal physical sword slash without blunt damage. A crossbow remains a fallback against flying or distant enemies; its damage and reload branch reaches Siege Crossbow at step 289, but melee, sword and Ground Strike bonuses do not improve crossbows.\n\nPhysical attack life leech, regeneration and conditional healing are the sustain plan. Traveller's Megingjord turns maximum carry capacity into reduced two-handed attack stamina cost; Porter's Shoulders and nearby carry nodes improve this threshold while also increasing inventory tolerance. Fire and burning do not leech, and parry-based recovery requires actual successful parries. Poison and spirit bypass rune shield.",
+    "ascendancy": "Try the first eligible Halls of Oaths tier when ready for its final boss; choose Jotun Heir at the altar. There is no verified character level for this.\n\nMeasured Slams and Rhythm of the Colossus support charged slams early. Rooted and Mountain Stance add protection while slamming, then Wide Slams and Second Tremor improve area and aftershocks before Deep Fortification and Fortress of the Blow add conditional fortification on stagger. Tempered Guard separately grants fortification on block. Mountain Stance also increases knockback taken while slamming.\n\nEarn two separate ascendancy points per tier, up to eight. This order follows the Fireslamer priorities but remains an indicative progression, not an in-game-verified optimum.",
     "paths": {
       "format": "pov-path",
       "version": 1,
       "passive": [
         {
           "id": "g2",
-          "description": "Suggested Armour start. The wiki marks it unimplemented and does not connect it to Awakening; verify in game."
+          "description": "Suggested Dreng Armour start. The dump marks it unimplemented and does not connect it to Awakening; verify in game."
         },
         {
-          "id": "g2_x1",
-          "description": "Melee Training: 6% increased melee damage."
+          "id": "g2_x0",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9543",
-          "description": "Melee damage: 6% increased melee damage."
+          "id": "br1_9",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9555",
-          "description": "Melee damage: 6% increased melee damage."
+          "id": "br1_8",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9567",
-          "description": "Melee damage: 6% increased melee damage."
+          "id": "sd1_a_1",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9465",
-          "description": "Hammerfall: 40% increased stagger build-up 15% increased melee damage +15 Strength."
+          "id": "own9317",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "sd2_b_1",
-          "description": "Travel toward Tempered Defence. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own9360",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "sd2_b_2",
-          "description": "Travel toward Tempered Defence. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "g2_r_1",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9681",
-          "description": "Armour Effectiveness: 2% increased armour effectiveness."
+          "id": "g2_r_2",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9693",
-          "description": "Tempered Defence: 5% increased armour effectiveness."
+          "id": "own9417",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9621",
-          "description": "Melee damage: 6% increased melee damage."
+          "id": "g2_r_3",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9633",
-          "description": "Giant-Toppler: 15% increased melee damage 30% increased melee damage against staggered targets."
+          "id": "c2_2_2",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9669",
-          "description": "Armour Effectiveness: 2% increased armour effectiveness."
+          "id": "own9423",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9657",
-          "description": "Armour Effectiveness: 2% increased armour effectiveness."
+          "id": "c2_2_3",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own13710",
+          "description": "Heavy Grip: You can hold two-handed weapons in one hand ×1.5 attack stamina cost while your other hand is occupied."
+        },
+        {
+          "id": "own9353",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
           "id": "own9336",
-          "description": "Travel toward Giant's Grip. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9365",
-          "description": "Travel toward Giant's Grip. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp2_3",
-          "description": "Travel toward Giant's Grip. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9951",
-          "description": "Travel toward Giant's Grip. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp2_4",
-          "description": "Travel toward Giant's Grip. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own10203",
-          "description": "Two-Handed Melee Weapons: 6% increased two-handed damage in melee 2% increased two-handed attack speed in melee."
-        },
-        {
-          "id": "own10215",
-          "description": "Two-Handed Melee Weapons: 6% increased two-handed damage in melee 2% increased two-handed attack speed in melee."
-        },
-        {
-          "id": "own10221",
-          "description": "Giant's Grip: 15% increased two-handed damage 5% increased two-handed attack speed."
-        },
-        {
-          "id": "own11632",
-          "description": "Stamina: 5% increased maximum stamina 4% increased stamina regeneration."
-        },
-        {
-          "id": "own11680",
-          "description": "Stamina: 5% increased maximum stamina 4% increased stamina regeneration."
-        },
-        {
-          "id": "own11686",
-          "description": "Mountain Endurance: 12.5% increased maximum stamina 10% increased stamina regeneration."
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
           "id": "own10029",
@@ -119,39 +87,69 @@ const PRESETS = [
         },
         {
           "id": "own10023",
-          "description": "Shield After the Blow: 15% increased block power 5% reduced block stamina cost +5 health on block."
+          "description": "Shield After the Blow improves block power, block stamina cost and health on block. Choose Shield Charge: sprint while blocking to push enemies with the shield. Carry weight raises the size of enemies that can be rolled; damage and knockback still scale from block power.",
+          "mastery": "Shield Charge"
         },
         {
-          "id": "c2_2_6",
-          "description": "Travel toward Heavy Grip. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own10017",
+          "description": "Blocking: 6% increased block power 2% reduced block stamina cost."
         },
         {
-          "id": "c2_2_5",
-          "description": "Travel toward Heavy Grip. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own9365",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9435",
-          "description": "Travel toward Heavy Grip. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "sp2_3",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "c2_2_3",
-          "description": "Travel toward Heavy Grip. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own9373",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own13710",
-          "description": "Heavy Grip allows a two-handed weapon in one hand. Attacks cost x1.5 stamina while the other hand is occupied; test the sword, shield and Ground Strike together."
+          "id": "own9330",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9353",
-          "description": "Travel toward Old Fighter's Sweep. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own9361",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "g2_r_1",
-          "description": "Travel toward Old Fighter's Sweep. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "g3_r_1",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "g2_r_2",
-          "description": "Travel toward Old Fighter's Sweep. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own11455",
+          "description": "Parry and Buckler: 5% increased parry bonus."
+        },
+        {
+          "id": "own11437",
+          "description": "Parry and Buckler: 5% increased parry bonus."
+        },
+        {
+          "id": "own11449",
+          "description": "Duelist's Rim improves parry bonus. Choose Ready Answer to charge the next weapon attack after a successful parry; cooldown 2 s.",
+          "mastery": "Ready Answer"
+        },
+        {
+          "id": "own9951",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "sp2_4",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own10203",
+          "description": "Two-Handed Melee Weapons: 6% increased two-handed damage in melee 2% increased two-handed attack speed in melee."
+        },
+        {
+          "id": "own10209",
+          "description": "Two-Handed Melee Weapons: 6% increased two-handed damage in melee."
+        },
+        {
+          "id": "own10221",
+          "description": "Giant's Grip: 15% increased two-handed damage 5% increased two-handed attack speed."
         },
         {
           "id": "own10155",
@@ -171,336 +169,33 @@ const PRESETS = [
         },
         {
           "id": "own10185",
-          "description": "Old Fighter's Sweep: choose Ground Strike in game to replace a compatible heavy melee weapon's alternative attack with a ground slam.",
+          "description": "Old Fighter's Sweep offers Ground Strike: replace a heavy weapon's alternative attack with a ground slam. Sledges already create slams on primary attacks, but the sword needs this mastery.",
           "mastery": "Ground Strike"
         },
         {
-          "id": "own9373",
-          "description": "Travel toward Duelist's Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "c2_2_6",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9330",
-          "description": "Travel toward Duelist's Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own11770",
+          "description": "Parry and Buckler: +3 health on parry."
         },
         {
-          "id": "own9361",
-          "description": "Travel toward Duelist's Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own11782",
+          "description": "Parry and Buckler: +7.5 eitr on parry."
         },
         {
-          "id": "g3_r_1",
-          "description": "Travel toward Duelist's Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own11455",
-          "description": "Parry and Buckler: 5% increased parry bonus."
-        },
-        {
-          "id": "own11437",
-          "description": "Parry and Buckler: 5% increased parry bonus."
-        },
-        {
-          "id": "own11449",
-          "description": "Duelist's Rim: parry bonus, plus an extra buckler-specific bonus. Choose Ready Answer to charge the next attack after a successful parry; cooldown 2 s.",
-          "mastery": "Ready Answer"
-        },
-        {
-          "id": "own9354",
-          "description": "Travel toward Blood for Blood. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9337",
-          "description": "Travel toward Blood for Blood. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own11407",
-          "description": "Life Leech: +0.3 health regeneration +0.2% life leech from physical attack damage."
-        },
-        {
-          "id": "own11413",
-          "description": "Life Leech: +0.3 health regeneration +0.2% life leech from physical attack damage."
-        },
-        {
-          "id": "own11419",
-          "description": "Blood for Blood: +1.5% physical attack life leech and +2.25 health regeneration after a recent parry. Leech is gradual and bleed does not leech."
-        },
-        {
-          "id": "own11467",
-          "description": "Parry and Buckler: +4% stagger recovery."
-        },
-        {
-          "id": "own11461",
-          "description": "Brief Reply: stagger recovery after a recent dodge. Select Quick riposte here to recover 15% of health lost recently after a parry, separately from Ready Answer.",
+          "id": "own11794",
+          "description": "Rune of the Counterblow restores 18.75 eitr on parry. Choose Quick riposte to recover 15% of health lost recently after a parry.",
           "mastery": "Quick riposte"
         },
         {
-          "id": "own11482",
-          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
-        },
-        {
-          "id": "own11488",
-          "description": "Stored Fury: 30% increased charged attack damage and 80% increased stagger build-up, useful for a charged sword hit or compatible slam."
-        },
-        {
-          "id": "g3_r_2",
-          "description": "Travel toward Lot of Battle. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9418",
-          "description": "Travel toward Lot of Battle. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own11850",
-          "description": "Critical strikes: 12% increased critical strike chance +6% critical strike damage."
-        },
-        {
-          "id": "own11844",
-          "description": "Lot of Battle: 30% increased critical strike chance +15% critical strike damage."
-        },
-        {
-          "id": "own9360",
-          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9329",
-          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9372",
-          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp1_3",
-          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own10074",
-          "description": "General Melee: 2% increased melee attack speed."
-        },
-        {
-          "id": "own10080",
-          "description": "General Melee: 2% increased melee attack speed."
-        },
-        {
-          "id": "own10086",
-          "description": "Swift Fray: melee attack speed and ailment build-up. Choose Rolling Charge to charge your next attack on dodge roll; cooldown 2 s, with perfect-dodge exceptions.",
-          "mastery": "Rolling Charge"
-        },
-        {
-          "id": "own9956",
-          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp1_4",
-          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c2_1_6",
-          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp1_5",
-          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp1_6",
-          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own12230",
-          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own12236",
-          "description": "Swords: 8% increased sword damage."
-        },
-        {
-          "id": "own12242",
-          "description": "Swords: 8% increased sword damage."
-        },
-        {
-          "id": "own12248",
-          "description": "Scarlet Flourish: 60% increased sword damage after a recent parry; its bleed damage bonus needs a separate bleed source."
-        },
-        {
-          "id": "c3_1_4",
-          "description": "Travel toward Iron Song. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own11918",
-          "description": "Rune shield: +8 rune shield."
-        },
-        {
-          "id": "own11930",
-          "description": "Rune shield: +8 rune shield."
-        },
-        {
-          "id": "own11936",
-          "description": "Rune shield: +8 rune shield."
-        },
-        {
-          "id": "own11942",
-          "description": "Caster's Weave: +20 rune shield and more shield from body armour. Between Wound and Rune adds shield at a health cost; compare it with retaining health and armour."
-        },
-        {
-          "id": "own12098",
-          "description": "Swords: 8% increased sword damage."
-        },
-        {
-          "id": "own12104",
-          "description": "Swords: 8% increased sword damage."
-        },
-        {
-          "id": "own12110",
-          "description": "Swords: 8% increased sword damage."
-        },
-        {
-          "id": "own12116",
-          "description": "Iron Song: sword damage and critical damage, plus sword attack speed after a recent parry. Elemental conversion is optional and can reduce physical leech."
-        },
-        {
-          "id": "own12092",
-          "description": "Swords: 4% reduced sword stamina cost with attacks."
-        },
-        {
-          "id": "own12086",
-          "description": "Swords: 4% reduced sword stamina cost with attacks."
-        },
-        {
-          "id": "own12056",
-          "description": "Swords: 8% increased sword damage 4% reduced sword stamina cost with attacks."
-        },
-        {
-          "id": "own12080",
-          "description": "Loyalty to the Sword: 20% increased sword damage 10% reduced sword stamina cost with attacks."
-        },
-        {
-          "id": "c3_1_3",
-          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c3_1_2",
-          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c3_1_1",
-          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "g1_r_6",
-          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c3_0_9",
-          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c3_0_8",
-          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c3_0_7",
-          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c3_0_6",
-          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own13373",
-          "description": "Swords: 2% increased sword attack speed 12% increased sword critical strike chance."
-        },
-        {
-          "id": "own13385",
-          "description": "Swords: 2% increased sword attack speed 12% increased sword critical strike chance."
-        },
-        {
-          "id": "own13421",
-          "description": "Swords: 12% increased sword critical strike chance."
-        },
-        {
-          "id": "own13415",
-          "description": "Jarl's Verdict: 30% increased sword critical strike chance +20% sword critical strike damage."
-        },
-        {
-          "id": "own10651",
-          "description": "Blunt Damage: 6% increased blunt damage."
-        },
-        {
-          "id": "own10699",
-          "description": "Blunt Damage: 16% increased armour break build-up."
-        },
-        {
-          "id": "own10705",
-          "description": "Bone Beneath Iron: 30% increased blunt damage and 80% increased armour break build-up after a recent block, useful for a slam."
-        },
-        {
-          "id": "own9366",
-          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp3_3",
-          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9952",
-          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp3_4",
-          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c2_3_6",
-          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp3_5",
-          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own12192",
-          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
-        },
-        {
-          "id": "own12198",
-          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
-        },
-        {
-          "id": "own12204",
-          "description": "Charged Attacks: 12% increased charged attack damage."
-        },
-        {
-          "id": "own12216",
-          "description": "Decisive Swing: 30% increased charged attack damage and 60% increased charged attack critical strike chance. Increased chance scales the weapon's base chance."
-        },
-        {
-          "id": "own10299",
-          "description": "Armour: +6% equipment ease 6% increased armour."
-        },
-        {
-          "id": "own10305",
-          "description": "Armour: +6% equipment ease."
-        },
-        {
-          "id": "own10311",
-          "description": "Lightened Forging improves equipment ease and body armour when hit recently. Tempered Guard can grant fortification on block; choose the mastery in game.",
-          "mastery": "Tempered Guard"
-        },
-        {
-          "id": "own10317",
-          "description": "Armour: 6% increased armour."
-        },
-        {
-          "id": "own10323",
-          "description": "Iron Circlet: 15% increased armour 10% increased armour from equipped helmet."
-        },
-        {
           "id": "sp2_5",
-          "description": "Travel toward Blood of the Long Road. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
           "id": "sp2_6",
-          "description": "Travel toward Blood of the Long Road. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
           "id": "own10951",
@@ -519,152 +214,447 @@ const PRESETS = [
           "description": "Blood of the Long Road: 7.5% increased maximum health."
         },
         {
-          "id": "own9370",
-          "description": "Travel toward Rune Beneath Steel. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own9354",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9335",
-          "description": "Travel toward Rune Beneath Steel. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own9325",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9358",
-          "description": "Travel toward Rune Beneath Steel. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own11401",
+          "description": "Life Leech: +0.3 health regeneration."
         },
         {
-          "id": "g1_r_1",
-          "description": "Travel toward Rune Beneath Steel. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own11413",
+          "description": "Life Leech: +0.3 health regeneration +0.2% life leech from physical attack damage."
         },
         {
-          "id": "g1_r_2",
-          "description": "Travel toward Rune Beneath Steel. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own11419",
+          "description": "Blood for Blood: +1.5% life leech from physical attack damage on parry recently +2.25 health regeneration on parry recently."
         },
         {
-          "id": "own11517",
-          "description": "Armour and Rune Shield: +8 rune shield."
+          "id": "own9435",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own11529",
-          "description": "Armour and Rune Shield: +8 rune shield."
+          "id": "own10299",
+          "description": "Armour: +6% equipment ease 6% increased armour."
         },
         {
-          "id": "own11523",
-          "description": "Rune Beneath Steel: 15% increased armour and +20 rune shield; a flat source makes shield modifiers useful without shield gear."
+          "id": "own10305",
+          "description": "Armour: +6% equipment ease."
         },
         {
-          "id": "own10693",
+          "id": "own10311",
+          "description": "Lightened Forging improves equipment ease and body armour when hit recently. Choose Tempered Guard for +1 fortification on block.",
+          "mastery": "Tempered Guard"
+        },
+        {
+          "id": "own11482",
+          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
+        },
+        {
+          "id": "own11488",
+          "description": "Stored Fury: 80% increased stagger build-up with charged attacks 30% increased charged attack damage."
+        },
+        {
+          "id": "own11470",
+          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
+        },
+        {
+          "id": "own10651",
           "description": "Blunt Damage: 6% increased blunt damage."
         },
         {
-          "id": "own10645",
-          "description": "Blunt Damage: 6% increased blunt damage."
+          "id": "own10699",
+          "description": "Blunt Damage: 16% increased armour break build-up."
         },
         {
-          "id": "c3_2_2",
-          "description": "Travel toward Warm Vein. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own10705",
+          "description": "Bone Beneath Iron improves blunt damage and armour break on block recently. Choose Ember of the Maul: the next hit after parrying gains 27% of blunt damage as extra fire, while stagger build-up is multiplied by 0.55. On a sword, its fire bonus relies on the blunt damage produced by Ground Strike's slam; ordinary slashes do not become blunt.",
+          "mastery": "Ember of the Maul"
         },
         {
-          "id": "c3_2_1",
-          "description": "Travel toward Warm Vein. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own10335",
+          "description": "Fire damage: 6% increased fire damage."
         },
         {
-          "id": "g2_r_6",
-          "description": "Travel toward Warm Vein. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own10341",
+          "description": "Fire damage: 6% increased fire damage."
         },
         {
-          "id": "c3_1_9",
-          "description": "Travel toward Warm Vein. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own10347",
+          "description": "Breath of Embers grants 15% of physical damage as extra fire. Choose Molten Strike for another 6%. Neither converts away slashing damage.",
+          "mastery": "Molten Strike"
         },
         {
-          "id": "own11120",
-          "description": "Health and Recovery: +8 maximum health 6% increased health regeneration."
+          "id": "c2_1_10",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own11119",
-          "description": "Health and Recovery: +8 maximum health."
+          "id": "own9429",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own11115",
-          "description": "Viking Blood: +20 maximum health."
+          "id": "c2_1_9",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own11116",
-          "description": "Health and Recovery: +8 maximum health."
+          "id": "own10654",
+          "description": "Thorns: +4 thorns."
         },
         {
-          "id": "own11117",
-          "description": "Warm Vein: +0.75 health regeneration. Its mastery is optional; read its conditions in game."
+          "id": "own10672",
+          "description": "Thorns: 8% increased thorns."
         },
         {
-          "id": "own11397",
-          "description": "Vital Force: 6% increased health regeneration 8% increased damage."
+          "id": "own10666",
+          "description": "Thorns: 8% increased thorns."
         },
         {
-          "id": "own9650",
-          "description": "Vital Force: 6% increased health regeneration 8% increased damage."
+          "id": "own10660",
+          "description": "Thorns on the Cuirass adds flat thorns and more based on equipped body armour. Choose Thorny Carapace to deal thorns to touching enemies, at most once per second per enemy. It supplements retaliation but does not leech.",
+          "mastery": "Thorny Carapace"
         },
         {
-          "id": "own9638",
-          "description": "Vigorous Heart: 15% increased health regeneration and 20% increased damage."
+          "id": "own9441",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9616",
-          "description": "Health regeneration: 6% increased health regeneration."
+          "id": "c2_1_7",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9604",
-          "description": "Hearth and Hound: 15% increased health regeneration 22.5% increased health regeneration while fed."
+          "id": "c2_1_6",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "sp1_5",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "sp1_6",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own12230",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own12236",
+          "description": "Swords: 8% increased sword damage."
+        },
+        {
+          "id": "own12242",
+          "description": "Swords: 8% increased sword damage."
+        },
+        {
+          "id": "own12248",
+          "description": "Scarlet Flourish: 60% increased sword damage on parry recently 10% increased bleed damage with swords."
+        },
+        {
+          "id": "c3_1_4",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own11918",
+          "description": "Rune shield: +8 rune shield."
+        },
+        {
+          "id": "own11930",
+          "description": "Rune shield: +8 rune shield."
+        },
+        {
+          "id": "own11936",
+          "description": "Rune shield: +8 rune shield."
+        },
+        {
+          "id": "own11942",
+          "description": "Caster's Weave: +20 rune shield 12.5% increased rune shield from equipped body armour."
+        },
+        {
+          "id": "own12098",
+          "description": "Swords: 8% increased sword damage."
+        },
+        {
+          "id": "own12092",
+          "description": "Swords: 4% reduced sword stamina cost with attacks."
+        },
+        {
+          "id": "own12086",
+          "description": "Swords: 4% reduced sword stamina cost with attacks."
+        },
+        {
+          "id": "own12056",
+          "description": "Swords: 8% increased sword damage 4% reduced sword stamina cost with attacks."
+        },
+        {
+          "id": "own12050",
+          "description": "Swords: 8% increased sword damage."
+        },
+        {
+          "id": "own12080",
+          "description": "Loyalty to the Sword: 20% increased sword damage 10% reduced sword stamina cost with attacks."
+        },
+        {
+          "id": "own12104",
+          "description": "Swords: 8% increased sword damage."
+        },
+        {
+          "id": "own12110",
+          "description": "Swords: 8% increased sword damage."
+        },
+        {
+          "id": "own12116",
+          "description": "Iron Song adds sword damage, attack speed after parry and sword critical damage. Choose Elemental Edge: 60% increased elemental damage with swords with charged attacks. Ember and Molten Strike feed this elemental damage, subject to their conditions.",
+          "mastery": "Elemental Edge"
+        },
+        {
+          "id": "c3_1_3",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "c3_1_2",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "c3_1_1",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "g1_r_6",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "c3_0_9",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "c3_0_8",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "c3_0_7",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "c3_0_6",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own13373",
+          "description": "Swords: 2% increased sword attack speed 12% increased sword critical strike chance."
+        },
+        {
+          "id": "own13385",
+          "description": "Swords: 2% increased sword attack speed 12% increased sword critical strike chance."
+        },
+        {
+          "id": "own13391",
+          "description": "Swords: 2% increased sword attack speed."
+        },
+        {
+          "id": "own13397",
+          "description": "Retainer's Hand: 5% increased sword attack speed 10% reduced sword stamina cost."
+        },
+        {
+          "id": "own13421",
+          "description": "Swords: 12% increased sword critical strike chance."
+        },
+        {
+          "id": "own13415",
+          "description": "Jarl's Verdict: 30% increased sword critical strike chance +20% sword critical strike damage."
+        },
+        {
+          "id": "own13379",
+          "description": "Swords: 8% increased sword damage."
+        },
+        {
+          "id": "own13409",
+          "description": "Jagged Wound: 20% increased sword damage +10% bleed chance with swords."
+        },
+        {
+          "id": "sp1_4",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own10206",
+          "description": "Rage Reserve: +4% rage effect +2 maximum rage."
+        },
+        {
+          "id": "own10212",
+          "description": "Rage Reserve: +4% rage effect."
+        },
+        {
+          "id": "own10224",
+          "description": "Berserker's Wrath improves rage capacity and effect. Choose Strikes Kindle Rage for +2 rage when hit; confirm triggering with blocks in game and do not take unsafe hits to sustain rage.",
+          "mastery": "Strikes Kindle Rage"
+        },
+        {
+          "id": "own9956",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "sp1_3",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own10074",
+          "description": "General Melee: 2% increased melee attack speed."
+        },
+        {
+          "id": "own10080",
+          "description": "General Melee: 2% increased melee attack speed."
+        },
+        {
+          "id": "own10086",
+          "description": "Swift Fray improves melee attack speed and ailment build-up. Choose Rolling Charge to charge the next weapon attack after a dodge; normal cooldown 2 s, perfect dodges can bypass it.",
+          "mastery": "Rolling Charge"
+        },
+        {
+          "id": "own9337",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own9366",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "sp3_3",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own9952",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "sp3_4",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "c2_3_6",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "sp3_5",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
           "id": "sp3_6",
-          "description": "Travel toward Held Might. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own12228",
-          "description": "Travel toward Held Might. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "c3_3_5",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "c3_3_4",
-          "description": "Travel toward Held Might. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "c3_3_6",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "c3_3_3",
-          "description": "Travel toward Held Might. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "c3_3_7",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "c3_3_2",
-          "description": "Travel toward Held Might. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "c3_3_8",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "c3_3_1",
-          "description": "Travel toward Held Might. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own13234",
+          "description": "Jump: 2% increased jump range."
         },
         {
-          "id": "own12890",
+          "id": "c3_2_5",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "c3_2_4",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own13262",
+          "description": "Fire damage: 16% increased burning build-up."
+        },
+        {
+          "id": "own13322",
+          "description": "Fire damage: 16% increased burning build-up."
+        },
+        {
+          "id": "own13334",
+          "description": "Fire's Bite: 40% increased burning build-up."
+        },
+        {
+          "id": "own13298",
+          "description": "Fire damage: 6% increased fire damage."
+        },
+        {
+          "id": "own13310",
+          "description": "Hand at the Brazier: 15% increased fire damage."
+        },
+        {
+          "id": "own13274",
+          "description": "Fire damage: 6% increased fire damage."
+        },
+        {
+          "id": "own13286",
+          "description": "Ashlands Flame: 15% increased fire damage."
+        },
+        {
+          "id": "own10813",
+          "description": "Carry weight: +12 carry weight."
+        },
+        {
+          "id": "own10819",
+          "description": "Carry Weight: +4% maximum carry capacity."
+        },
+        {
+          "id": "own10801",
+          "description": "Porter's Shoulders: +10% maximum carry capacity."
+        },
+        {
+          "id": "own10807",
+          "description": "Carry weight: +12 carry weight."
+        },
+        {
+          "id": "own10777",
+          "description": "Stout Straps: +30 carry weight."
+        },
+        {
+          "id": "own10825",
+          "description": "Carry weight: +12 carry weight."
+        },
+        {
+          "id": "own10789",
+          "description": "Traveller's Megingjord: +30 carry weight 2.5% reduced two-handed stamina cost with attacks per 100 points of maximum carry capacity."
+        },
+        {
+          "id": "own12285",
+          "description": "Charge: 8% increased charged attack area of effect 8% reduced charged attack stamina cost."
+        },
+        {
+          "id": "own12297",
           "description": "Charge: 8% reduced charged attack stamina cost."
         },
         {
-          "id": "own12884",
-          "description": "Charge: 8% reduced charged attack stamina cost."
+          "id": "own12309",
+          "description": "Fist's Release: 10% reduced charged attack stamina cost Deal 30% of hit damage to nearby enemies with charged attacks."
         },
         {
-          "id": "own12878",
-          "description": "Leap Before the Blow: 10% reduced charged attack stamina cost Charge your next attack on jump."
+          "id": "own12291",
+          "description": "Charge: 8% increased charged attack area of effect."
         },
         {
-          "id": "own12872",
-          "description": "Charged Attacks: 12% increased charged attack damage."
-        },
-        {
-          "id": "own12866",
-          "description": "Held Might: 60% increased charged attack damage after a recent block, including a successful parry."
+          "id": "own12303",
+          "description": "Circle of the Heavy Blow: 20% increased charged attack area of effect 80% increased ailment build-up with charged attacks."
         },
         {
           "id": "c2_3_5",
-          "description": "Travel toward Draught of Another's Life. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
           "id": "own9436",
-          "description": "Travel toward Draught of Another's Life. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
           "id": "own12932",
@@ -676,19 +666,23 @@ const PRESETS = [
         },
         {
           "id": "own12922",
-          "description": "Draught of Another's Life: unconditional physical attack leech, health regeneration and health on kill; leech remains gradual."
+          "description": "Draught of Another's Life: +0.5% life leech from physical attack damage +0.75 health regeneration +10 health on kill."
         },
         {
-          "id": "own11856",
-          "description": "Critical strikes: 12% increased critical strike chance +6% critical strike damage."
+          "id": "g3_r_2",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9430",
-          "description": "Travel toward Battle Hunger. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own9418",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "g3_r_3",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
           "id": "c2_2_10",
-          "description": "Travel toward Battle Hunger. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
           "id": "own11991",
@@ -700,18 +694,38 @@ const PRESETS = [
         },
         {
           "id": "own11835",
-          "description": "Battle Hunger: +0.5% physical attack life leech, without a recent-parry condition."
+          "description": "Battle Hunger: +0.5% life leech from physical attack damage."
         },
         {
-          "id": "own11916",
+          "id": "own11775",
+          "description": "Leech: +0.2% eitr leech."
+        },
+        {
+          "id": "own11787",
+          "description": "Leech: +0.4% life leech from physical attack damage at low life."
+        },
+        {
+          "id": "own11799",
+          "description": "Thirst to Survive: +1% life leech from physical attack damage at low life."
+        },
+        {
+          "id": "own9370",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own9335",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own11922",
           "description": "Ballista durability: 10% increased ballista durability."
         },
         {
-          "id": "own11928",
+          "id": "own11952",
           "description": "Ballista durability: 10% increased ballista durability."
         },
         {
-          "id": "own11934",
+          "id": "own11946",
           "description": "Ballista durability: 10% increased ballista durability."
         },
         {
@@ -732,248 +746,115 @@ const PRESETS = [
         },
         {
           "id": "own12114",
-          "description": "Broad Fray: alternative attack speed, area and stagger. Choose Second edge to charge the next attack after an alternative attack hits; cooldown 2 s.",
-          "mastery": "Second edge"
+          "description": "Broad Fray: 7.5% increased alternative attack speed 10% increased alternative attack area of effect 40% increased stagger build-up with alternative attacks."
         },
         {
-          "id": "own12225",
-          "description": "Travel toward Sweeping Reply. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "g2_r_4",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own12351",
-          "description": "Alternate Attacks: 3% increased alternative attack speed."
+          "id": "g2_r_5",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own12357",
-          "description": "Alternate Attacks: 3% increased alternative attack speed."
+          "id": "g2_r_6",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own12363",
-          "description": "Alternate Attacks: 3% increased alternative attack speed."
+          "id": "c3_1_9",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own12369",
-          "description": "Sweeping Reply: alternative attack speed and area. Avoid Alternate Leads if you want the alternative slam to consume a stored charge."
+          "id": "own10552",
+          "description": "Hold the Rage: −4% rage loss rate."
         },
         {
-          "id": "own10549",
-          "description": "Melee Impact: 4% reduced melee stamina cost with attacks."
+          "id": "own10558",
+          "description": "Hold the Rage: −4% rage loss rate."
         },
         {
-          "id": "own10555",
-          "description": "Melee Impact: 4% reduced melee stamina cost with attacks."
+          "id": "own10564",
+          "description": "Held Wrath: −10% rage loss rate +1.25 s rage loss delay."
         },
         {
-          "id": "own10561",
-          "description": "Fighter’s Grip: 10% reduced melee stamina cost with attacks."
+          "id": "own9358",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "c3_2_3",
-          "description": "Travel toward Two Steady Hands. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "g1_r_1",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own10711",
-          "description": "Two-Handed Melee Weapons: 6% increased two-handed damage in melee 4% reduced two-handed stamina cost with attacks."
+          "id": "g1_r_2",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own10717",
-          "description": "Two-Handed Melee Weapons: 4% reduced two-handed stamina cost with attacks."
+          "id": "own11517",
+          "description": "Armour and Rune Shield: +8 rune shield."
         },
         {
-          "id": "own10723",
-          "description": "Two-Handed Melee Weapons: 4% reduced two-handed stamina cost with attacks."
+          "id": "own11529",
+          "description": "Armour and Rune Shield: +8 rune shield."
         },
         {
-          "id": "own10729",
-          "description": "Two Steady Hands: 10% reduced two-handed stamina cost with attacks +15 Strength."
+          "id": "own11523",
+          "description": "Rune Beneath Steel: 15% increased armour +20 rune shield."
         },
         {
-          "id": "own10735",
-          "description": "Two-Handed Melee Weapons: 6% increased two-handed damage in melee 4% reduced two-handed stamina cost with attacks."
+          "id": "own9359",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own10759",
-          "description": "Drengr's Answer: 30% increased two-handed damage in melee on block recently."
+          "id": "own9334",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own10741",
-          "description": "Two-Hander's Weight: 40% increased stagger build-up with two-handed weapons."
+          "id": "own9371",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "c2_1_7",
-          "description": "Travel toward Blood Beneath Mail. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "sp0_3",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own9441",
-          "description": "Travel toward Blood Beneath Mail. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own11634",
+          "description": "Swords: 16% increased ailment build-up with swords."
         },
         {
-          "id": "own10302",
-          "description": "Health and Armour: 3% increased maximum health 6% increased armour."
+          "id": "own11682",
+          "description": "Swords: 16% increased ailment build-up with swords."
         },
         {
-          "id": "own10308",
-          "description": "Health and Armour: 3% increased maximum health."
+          "id": "own11688",
+          "description": "Blade's Furrow: 40% increased ailment build-up with swords."
         },
         {
-          "id": "own10314",
-          "description": "Blood Beneath Mail: 7.5% increased maximum health."
+          "id": "own12192",
+          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
         },
         {
-          "id": "own10332",
-          "description": "Health and Armour: 3% increased maximum health 6% increased armour."
+          "id": "own12198",
+          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
         },
         {
-          "id": "own10326",
-          "description": "Forged Heart: 15% increased armour."
+          "id": "own12210",
+          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
         },
         {
-          "id": "own9422",
-          "description": "Travel toward Rhythm of the Fray. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own12222",
+          "description": "Weighty Anticipation: 80% increased stagger build-up with charged attacks."
         },
         {
-          "id": "own11852",
-          "description": "Additional Strikes: 6% increased strike damage."
+          "id": "own12204",
+          "description": "Charged Attacks: 12% increased charged attack damage."
         },
         {
-          "id": "own11846",
-          "description": "Blade's Echo: 15% increased strike damage +1 additional strikes."
-        },
-        {
-          "id": "own11858",
-          "description": "Additional Strikes: 6% increased strike damage."
-        },
-        {
-          "id": "own9434",
-          "description": "Travel toward Rhythm of the Fray. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c2_0_9",
-          "description": "Travel toward Rhythm of the Fray. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own11861",
-          "description": "Combat Rhythm: 3% increased attack speed on stagger recently."
-        },
-        {
-          "id": "own11867",
-          "description": "Combat Rhythm: 3% increased attack speed on stagger recently."
-        },
-        {
-          "id": "own11873",
-          "description": "Rhythm of the Fray: 7.5% increased attack speed on stagger recently 5% increased attack speed."
-        },
-        {
-          "id": "c2_1_9",
-          "description": "Travel toward Stone Breath. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own10426",
-          "description": "Stamina Recovery: 4% increased stamina regeneration."
-        },
-        {
-          "id": "own10420",
-          "description": "Stone Breath: 10% increased stamina regeneration."
-        },
-        {
-          "id": "own11511",
-          "description": "Stamina Recovery: 4% increased stamina regeneration."
-        },
-        {
-          "id": "own11505",
-          "description": "Steady breath: 10% increased stamina regeneration."
-        },
-        {
-          "id": "own12356",
-          "description": "Health and Armour: 3% increased maximum health."
-        },
-        {
-          "id": "own12362",
-          "description": "Health and Armour: 3% increased maximum health."
-        },
-        {
-          "id": "own12368",
-          "description": "Health and Armour: 3% increased maximum health."
-        },
-        {
-          "id": "own12374",
-          "description": "Flesh and Steel: +1.25 maximum health per 100 points of current armour."
-        },
-        {
-          "id": "g3_r_6",
-          "description": "Travel toward Spark on the Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c3_2_9",
-          "description": "Travel toward Spark on the Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own12839",
-          "description": "Glancing blow: +2% glancing blow damage reduction."
-        },
-        {
-          "id": "own12845",
-          "description": "Glancing blow: +2% glancing blow damage reduction."
-        },
-        {
-          "id": "own12851",
-          "description": "Spark on the Rim: +15% glancing blow damage reduction on parry recently."
-        },
-        {
-          "id": "c2_3_3",
-          "description": "Travel toward Precise Interception. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9424",
-          "description": "Travel toward Precise Interception. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c2_3_2",
-          "description": "Travel toward Precise Interception. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own11994",
-          "description": "Parry: 5% increased parry bonus."
-        },
-        {
-          "id": "own12000",
-          "description": "Parry: 5% increased parry bonus."
-        },
-        {
-          "id": "own11838",
-          "description": "Precise Interception: 12.5% increased parry bonus."
-        },
-        {
-          "id": "own13391",
-          "description": "Swords: 2% increased sword attack speed."
-        },
-        {
-          "id": "own13397",
-          "description": "Retainer's Hand: 5% increased sword attack speed 10% reduced sword stamina cost."
-        },
-        {
-          "id": "own13403",
-          "description": "Swords: 2% increased sword attack speed 12% increased sword critical strike chance."
-        },
-        {
-          "id": "own13427",
-          "description": "Swords: 2% increased sword attack speed 12% increased sword critical strike chance."
-        },
-        {
-          "id": "own13433",
-          "description": "Steel in a Half Turn: 5% increased sword attack speed 30% increased sword critical strike chance."
-        },
-        {
-          "id": "own13379",
-          "description": "Swords: 8% increased sword damage."
-        },
-        {
-          "id": "own13409",
-          "description": "Jagged Wound: 20% increased sword damage +10% bleed chance with swords."
+          "id": "own12216",
+          "description": "Decisive Swing: 30% increased charged attack damage 60% increased charged attack critical strike chance."
         },
         {
           "id": "g1_r_5",
-          "description": "Travel toward Giant's Sweep. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
           "id": "own12488",
@@ -1004,6 +885,90 @@ const PRESETS = [
           "description": "Rumble of Heavy Steel: 15% increased two-handed damage in melee 15% increased area of effect on stagger with two-handed melee weapons recently +15 Strength."
         },
         {
+          "id": "g3_r_4",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "g3_r_5",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "g3_r_6",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "c3_3_1",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own12842",
+          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
+        },
+        {
+          "id": "own12848",
+          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
+        },
+        {
+          "id": "own12854",
+          "description": "Strength Before the Storm: 120% increased stagger build-up with charged attacks on primary attack hit recently."
+        },
+        {
+          "id": "own12860",
+          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
+        },
+        {
+          "id": "own12866",
+          "description": "Held Might: 60% increased charged attack damage on block recently."
+        },
+        {
+          "id": "own12872",
+          "description": "Charged Attacks: 12% increased charged attack damage."
+        },
+        {
+          "id": "own12878",
+          "description": "Leap Before the Blow: 10% reduced charged attack stamina cost Charge your next attack on jump."
+        },
+        {
+          "id": "own10302",
+          "description": "Health and Armour: 3% increased maximum health 6% increased armour."
+        },
+        {
+          "id": "own10308",
+          "description": "Health and Armour: 3% increased maximum health."
+        },
+        {
+          "id": "own10314",
+          "description": "Blood Beneath Mail: 7.5% increased maximum health."
+        },
+        {
+          "id": "own10320",
+          "description": "Health and Armour: 6% increased armour."
+        },
+        {
+          "id": "own10326",
+          "description": "Forged Heart: 15% increased armour."
+        },
+        {
+          "id": "own12356",
+          "description": "Health and Armour: 3% increased maximum health."
+        },
+        {
+          "id": "own12362",
+          "description": "Health and Armour: 3% increased maximum health."
+        },
+        {
+          "id": "own12368",
+          "description": "Health and Armour: 3% increased maximum health."
+        },
+        {
+          "id": "own12374",
+          "description": "Flesh and Steel: +1.25 maximum health per 100 points of current armour."
+        },
+        {
+          "id": "own12228",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
           "id": "own12354",
           "description": "Health and Armour: 3% increased maximum health."
         },
@@ -1020,20 +985,168 @@ const PRESETS = [
           "description": "Life Beneath the Helm: 7.5% increased maximum health +1.25 maximum health per point of armour from your equipped helmet."
         },
         {
-          "id": "own12485",
-          "description": "Recovery Through Defence: 6% increased armour."
+          "id": "c3_2_1",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
         },
         {
-          "id": "own12497",
-          "description": "Recovery Through Defence: 6% increased armour."
+          "id": "own10549",
+          "description": "Melee Impact: 4% reduced melee stamina cost with attacks."
         },
         {
-          "id": "own12503",
-          "description": "Recovery Through Defence: 6% increased armour."
+          "id": "own10555",
+          "description": "Melee Impact: 4% reduced melee stamina cost with attacks."
         },
         {
-          "id": "own12533",
-          "description": "Old Drengr's Armour: 15% increased armour."
+          "id": "own10561",
+          "description": "Fighter’s Grip: 10% reduced melee stamina cost with attacks."
+        },
+        {
+          "id": "own11120",
+          "description": "Health and Recovery: +8 maximum health 6% increased health regeneration."
+        },
+        {
+          "id": "own11119",
+          "description": "Health and Recovery: +8 maximum health."
+        },
+        {
+          "id": "own11115",
+          "description": "Viking Blood: +20 maximum health."
+        },
+        {
+          "id": "own11116",
+          "description": "Health and Recovery: +8 maximum health."
+        },
+        {
+          "id": "own11117",
+          "description": "Warm Vein: +0.75 health regeneration."
+        },
+        {
+          "id": "own11397",
+          "description": "Vital Force: 6% increased health regeneration 8% increased damage."
+        },
+        {
+          "id": "own9650",
+          "description": "Vital Force: 6% increased health regeneration 8% increased damage."
+        },
+        {
+          "id": "own9638",
+          "description": "Vigorous Heart: 15% increased health regeneration 20% increased damage."
+        },
+        {
+          "id": "own9616",
+          "description": "Health regeneration: 6% increased health regeneration."
+        },
+        {
+          "id": "own9604",
+          "description": "Hearth and Hound: 15% increased health regeneration 22.5% increased health regeneration while fed."
+        },
+        {
+          "id": "own11269",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own9331",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own9362",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "g4_r_1",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own9355",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own9326",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "sd4_b_1",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "sd4_b_2",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "sp4_2",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "sd4_a_2",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "sd4_a_1",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own9462",
+          "description": "Runewoven Cloak: 15% increased eitr regeneration 7.5% increased evasion rating 12.5% increased rune shield +8 Dexterity +8 Intelligence."
+        },
+        {
+          "id": "own11381",
+          "description": "Lifesteal: +0.2% life leech from physical attack damage +0.2% spell life leech from physical attack damage."
+        },
+        {
+          "id": "own11387",
+          "description": "Blood Mead: +0.5% life leech from physical attack damage +0.5% spell life leech from physical attack damage."
+        },
+        {
+          "id": "own11850",
+          "description": "Critical strikes: 12% increased critical strike chance +6% critical strike damage."
+        },
+        {
+          "id": "own11844",
+          "description": "Lot of Battle: 30% increased critical strike chance +15% critical strike damage."
+        },
+        {
+          "id": "own11856",
+          "description": "Critical strikes: 12% increased critical strike chance +6% critical strike damage."
+        },
+        {
+          "id": "own9879",
+          "description": "General Melee: 8% increased melee damage with attacks."
+        },
+        {
+          "id": "own9891",
+          "description": "General Melee: 8% increased melee damage with attacks."
+        },
+        {
+          "id": "own9897",
+          "description": "General Melee: 8% increased melee damage with attacks."
+        },
+        {
+          "id": "own9903",
+          "description": "Drengr's Swing: 20% increased melee damage with attacks 10% increased melee area of effect with attacks."
+        },
+        {
+          "id": "c3_0_5",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "sp0_6",
+          "description": "Travel toward the next sword, sustain or charged-attack priority. Choose available attributes for equipment, Strength and survival needs."
+        },
+        {
+          "id": "own12317",
+          "description": "Recovery Through Defence: +0.01 health per point of physical damage prevented by your defence when hit."
+        },
+        {
+          "id": "own12323",
+          "description": "Recovery Through Defence: 6% increased health regeneration."
+        },
+        {
+          "id": "own12329",
+          "description": "Recovery Through Defence: 6% increased health regeneration."
+        },
+        {
+          "id": "own12335",
+          "description": "Vein Beneath Iron: 15% increased health regeneration."
         },
         {
           "id": "own12480",
@@ -1048,158 +1161,30 @@ const PRESETS = [
           "description": "Drengr's Greaves: 30% increased armour when hit recently 10% increased armour from equipped leg armour."
         },
         {
-          "id": "own12911",
-          "description": "Health and Rune Shield: 3% increased maximum health."
+          "id": "own11638",
+          "description": "Crossbows: 8% increased crossbow damage."
         },
         {
-          "id": "own12916",
-          "description": "Health and Rune Shield: 3% increased maximum health."
+          "id": "own11644",
+          "description": "Crossbows: 8% increased crossbow damage."
         },
         {
-          "id": "own12921",
-          "description": "Blood Within the Circle: 7.5% increased maximum health 12.5% increased rune shield."
+          "id": "own11650",
+          "description": "Crossbows: 8% increased crossbow damage."
         },
         {
-          "id": "g3_r_5",
-          "description": "Travel toward Deer's Stature. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own11662",
+          "description": "Crossbows: 8% increased crossbow damage."
         },
         {
-          "id": "g3_r_4",
-          "description": "Travel toward Deer's Stature. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own11958",
-          "description": "Health and Stamina: 3% increased maximum health."
-        },
-        {
-          "id": "own11964",
-          "description": "Health and Stamina: 3% increased maximum health."
-        },
-        {
-          "id": "own11970",
-          "description": "Deer's Stature: 7.5% increased maximum health."
-        },
-        {
-          "id": "own12270",
-          "description": "Glancing blow: +2% glancing blow chance."
-        },
-        {
-          "id": "own12276",
-          "description": "Glancing blow: +2% glancing blow chance."
-        },
-        {
-          "id": "own12857",
-          "description": "Glancing blow: +2% glancing blow damage reduction."
-        },
-        {
-          "id": "own12863",
-          "description": "Yielding Guard: +5% glancing blow damage reduction."
-        },
-        {
-          "id": "c3_1_8",
-          "description": "Travel toward Weary Shieldbearer. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c3_1_7",
-          "description": "Travel toward Weary Shieldbearer. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c3_1_6",
-          "description": "Travel toward Weary Shieldbearer. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own13268",
-          "description": "Blocking: 2% reduced block stamina cost."
-        },
-        {
-          "id": "own13304",
-          "description": "Blocking: 6% increased block power."
-        },
-        {
-          "id": "own13316",
-          "description": "Weary Shieldbearer: 30% increased block power at low stamina 10% reduced block stamina cost at low stamina."
-        },
-        {
-          "id": "own13280",
-          "description": "Blocking: 6% increased block power."
-        },
-        {
-          "id": "own13292",
-          "description": "Guard at the Gate: 22.5% increased block power while standing still 15% increased block power from equipped shield."
-        },
-        {
-          "id": "own13371",
-          "description": "Long Road Rations: 6% increased food duration 8% increased food nourishment health."
-        },
-        {
-          "id": "own13383",
-          "description": "Health from Food: 6% increased food duration 8% increased food nourishment health."
-        },
-        {
-          "id": "own13419",
-          "description": "Health from Food: 8% increased food nourishment health."
-        },
-        {
-          "id": "own13413",
-          "description": "Hearty Feast: 20% increased food nourishment health +9.375% elemental resistance while fed 2.5% increased physical damage per 15 points of health from food."
-        },
-        {
-          "id": "own13401",
-          "description": "Long Road Rations: 6% increased food duration 8% increased food nourishment health."
-        },
-        {
-          "id": "own13395",
-          "description": "Roadside Feast: 20% increased food nourishment stamina 15% increased food duration 12.5% increased stamina regeneration while fed."
-        },
-        {
-          "id": "own13425",
-          "description": "Health from Food: 6% increased food duration 8% increased food nourishment health."
-        },
-        {
-          "id": "own13431",
-          "description": "Food for a Long Life: 20% increased food nourishment health 15% increased food duration 18.75% increased health regeneration while fed."
-        },
-        {
-          "id": "own10588",
-          "description": "General Melee: 12% increased melee critical strike chance."
-        },
-        {
-          "id": "own10582",
-          "description": "General Melee: 12% increased melee critical strike chance."
-        },
-        {
-          "id": "own10594",
-          "description": "Amid the Fray: melee critical chance and damage scaling with Strength. Rolling Charge is already selected on Swift Fray."
-        },
-        {
-          "id": "c2_3_7",
-          "description": "Travel toward Deep Reserves. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9443",
-          "description": "Travel toward Deep Reserves. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c2_3_9",
-          "description": "Travel toward Deep Reserves. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own10817",
-          "description": "Measured Evasion: 4% reduced cost when evading."
-        },
-        {
-          "id": "own10829",
-          "description": "Stamina: 5% increased maximum stamina."
-        },
-        {
-          "id": "own10793",
-          "description": "Deep Reserves: 12.5% increased maximum stamina."
+          "id": "own11674",
+          "description": "Siege Crossbow: 10% increased crossbow reload speed 20% increased crossbow damage."
         }
       ],
       "asc": [
         {
           "id": "cls:jotun_heir:heart",
-          "description": "Jotun Heir: try the first eligible Halls of Oaths when ready to defeat its final boss and choose your class at the altar. The first two points support slams, especially after Ground Strike at passive step 40. Points are separate; readiness depends on gear and skill, not a proven level."
+          "description": "Jotun Heir: try the first eligible Halls of Oaths tier when ready for its final boss. Ascendancy points are separate and do not have a verified character-level requirement."
         },
         {
           "id": "cls:jotun_heir:rhythm_s",
@@ -1207,15 +1192,7 @@ const PRESETS = [
         },
         {
           "id": "cls:jotun_heir:rhythm_n",
-          "description": "Rhythm of the Colossus: every second slam counts as charged. Verify its interaction with stored charges in game."
-        },
-        {
-          "id": "cls:jotun_heir:second_s",
-          "description": "Wide Slams: 10% increased slam area of effect."
-        },
-        {
-          "id": "cls:jotun_heir:second_n",
-          "description": "Second Tremor: +100% aftershock chance with charged slams."
+          "description": "Rhythm of the Colossus: every second slam counts as charged. Verify its interaction with a stored charge in game."
         },
         {
           "id": "cls:jotun_heir:stance_s",
@@ -1223,15 +1200,23 @@ const PRESETS = [
         },
         {
           "id": "cls:jotun_heir:stance_n",
-          "description": "Mountain Stance: armour and stagger resistance while slamming, but increased knockback taken."
+          "description": "Mountain Stance: x1.3 armour and +30% stagger resistance while slamming, but +50% knockback taken while slamming."
         },
         {
-          "id": "cls:jotun_heir:stoneskin_s",
-          "description": "Thick Plate: 30% increased armour from equipped body armour."
+          "id": "cls:jotun_heir:second_s",
+          "description": "Wide Slams: 10% increased slam area of effect."
         },
         {
-          "id": "cls:jotun_heir:stoneskin_n",
-          "description": "Stone Skin: x1.5 armour from equipped body armour."
+          "id": "cls:jotun_heir:second_n",
+          "description": "Second Tremor: +100% aftershock chance with charged slams; slam aftershock chance is capped at 100%."
+        },
+        {
+          "id": "cls:jotun_heir:fortress_s",
+          "description": "Deep Fortification: +5 maximum fortification; capacity needs a separate source of fortification."
+        },
+        {
+          "id": "cls:jotun_heir:fortress_n",
+          "description": "Fortress of the Blow: +3 fortification when slams or aftershocks stagger. Fortification gains are limited to once per second."
         }
       ],
       "steps": {
@@ -1243,9 +1228,9 @@ const PRESETS = [
   },
   {
     "id": "runic-fireblood-drengr",
-    "label": "Runic Fireblood Drengr",
-    "description": "Dreng/Jotun Heir frontline fighter for team tanking and solo damage: use a two-handed sledge and a parry-capable shield via Heavy Grip, with a crossbow as a ranged backup. Charged slams, fire, burning and rage support damage while health, armour, stamina, blocking, physical leech and fortification support survival. Thorns are supplementary; this route does not guarantee enemy attention, tank performance or kill speed.\n\nProgression: Heavy Grip at step 20, Ready Answer at 23, Mountain Endurance at 26 and Giant's Grip at 29; Blood of the Long Road at 40, Blood for Blood at 52 and Tempered Guard at 55. Stored Fury follows at 62, Ember of the Maul at 65, Breath of Embers at 69, Troll's Knuckle at 76 and Blood Beneath Mail at 88. Berserker's Wrath and its rage-gain mastery arrive at 92, Rolling Charge at 95 and Steady breath at 98. Fire's Bite is at 106, Two Steady Hands at 112, Fist's Release at 120 and Circle of the Heavy Blow at 122. The nearby health branch ends at 128, Siege Crossbow at 133, Held Wrath at 139, Fighter's Grip at 142 and Rune Beneath Steel at 163. Fresh Incision is at 181 and Split the Blow at 185. Steps count nodes, not character levels: 291 passive nodes plus 9 mastery points use the 300-point passive budget, with 8 separate ascendancy points.\n\nHeavy Grip is reached first along the shortest route within this plan; stamina, shield and health follow before later offensive branches. The health and leech sources support a tank but leech needs physical attack hits, Blood for Blood's extra recovery requires a recent parry, and sustain depends on gear, food and encounters. Tempered Guard grants fortification on block; the ascendancy can add it when a slam or aftershock staggers. Fortification reduces damage from hits, not all damage, and needs repeated gains. The passive-tree Stone Stance capacity and effect bonuses are not selected. These priorities are a planning compromise, not a proven optimal progression or in-game levels.\n\nParry to charge the next attack, then strike; a dodge is a backup. Charges do not stack and their sources have cooldowns. Fist's Release spreads 30% of the first hit's damage to other nearby enemies, not extra damage to the first target; Circle of the Heavy Blow adds charged-attack area and ailment build-up, not a flat ailment chance. Their benefits depend on charged attacks; test their interactions with slams, bolts and aftershocks. The shared route crosses a jewel socket marked unimplemented in the dump: its availability and cost require an in-game check. The named sledges in the dump slam on primary attacks, so Ground Strike is not selected; do not assume every hammer has that property. Confirm your weapon counts as a club and that Heavy Grip, shield, parry and slam work together in game. Heavy Grip multiplies attack stamina cost by 1.5 while the other hand is occupied.\n\nBreath of Embers and Molten Strike add fire without converting the physical hit. Ember of the Maul adds fire after a parry but multiplies the next hit's stagger build-up by 0.55. Split the Blow converts half of blunt to slashing; Fresh Incision provides bleed chance. Conversion leaves less blunt for armour break, and its interaction with slam bleeding needs an in-game check. Fire's Bite and nearby nodes improve burning build-up, not a flat ignite chance. Fire hits may ignite; wet enemies are harder to ignite and burn out faster. Rage requires a gain source and does not benefit spells; the chosen Thorny Carapace mastery adds contact damage, while thorns also retaliate when hit and do not leech. Physical attack leech does not apply to fire, burning or thorns.\n\nThe suggested g2 Armour start is marked unimplemented and its connection to Awakening is not established in the dump. This is a planning hypothesis, not a tested build. PoVDB: game 6.0.14, extracted 16 November 2026.",
-    "equipment": "Early: use the best available weapon and a parry-capable shield. Heavy Grip at step 20 proposes using a two-handed sledge with that shield when both are available; Giant's Grip at step 29 adds two-handed damage and attack speed. Heavy Grip's occupied off-hand penalty is x1.5 attack stamina cost: test the combination and adjust food or gear if needed.\n\nKeep a crossbow and bolts as a backup against flying or distant enemies when available; the branch ending in Siege Crossbow at step 133 improves its damage and reload speed. Swap equipment as needed, and check crafting, ammunition, reload and weapon availability in game. A ranged weapon attack consumes a stored charge, so using one may leave the next slam uncharged. Melee-specific and club bonuses do not apply to crossbows; their physical hits can benefit from physical attack leech.\n\nArmour, health and a small rune shield support survival. Poison and spirit bypass rune shield; fire damage and burning do not provide physical attack leech.",
+    "label": "Drengr: Fireslamer",
+    "description": "Dreng/Jotun Heir frontline fighter for team tanking and solo damage: use a two-handed sledge and a parry-capable shield via Heavy Grip, with a crossbow as a ranged backup. Charged slams, fire, burning and rage support damage while health, armour, stamina, blocking, physical leech and fortification support survival. Thorns are supplementary; this route does not guarantee enemy attention, tank performance or kill speed.\n\nProgression prioritises Heavy Grip and powerful charged slams: Heavy Grip at step 20, Shield Charge at 29, Ready Answer at 23, Blood of the Long Road at 39, Blood for Blood at 51 and Stored Fury at 61. Ember of the Maul follows at 64, Breath of Embers at 68, Berserker's Wrath at 92, Rolling Charge at 95, Fist's Release at 120 and Circle of the Heavy Blow at 122. Porter's Shoulders arrives at 287 before Traveller's Megingjord at 290. Steps count nodes, not levels: 290 passive nodes plus 10 mastery points use the 300-point passive budget, with 8 separate ascendancy points.\n\nHeavy Grip is reached first along the shortest route within this plan; stamina, shield and health follow before later offensive branches. A three-node Forged Thorns detour was replaced by adjacent block, club and armour-dependent health bonuses; the Thorny Carapace mastery remains. Two travel-node loops remain to reach Heavy Grip and health earlier: removing either makes its route longer, while removing both disconnects this plan. The health and leech sources support a tank but leech needs physical attack hits, Blood for Blood's extra recovery requires a recent parry, and sustain depends on gear, food and encounters. Tempered Guard grants fortification on block; the ascendancy can add it when a slam or aftershock staggers. Fortification reduces damage from hits, not all damage, and needs repeated gains. The passive-tree Stone Stance capacity and effect bonuses are not selected. These priorities are a planning compromise, not a proven optimal progression or in-game levels.\n\nParry to charge the next attack, then strike; a dodge is a backup. Charges do not stack and their sources have cooldowns. Fist's Release spreads 30% of the first hit's damage to other nearby enemies, not extra damage to the first target; Circle of the Heavy Blow adds charged-attack area and ailment build-up, not a flat ailment chance. Their benefits depend on charged attacks; test their interactions with slams, bolts and aftershocks. The shared route crosses a jewel socket marked unimplemented in the dump: its availability and cost require an in-game check. The named sledges in the dump slam on primary attacks, so Ground Strike is not selected; do not assume every hammer has that property. Confirm your weapon counts as a club and that Heavy Grip, shield, parry and slam work together in game. Heavy Grip multiplies attack stamina cost by 1.5 while the other hand is occupied.\n\nBreath of Embers and Molten Strike add fire without converting the physical hit. Ember of the Maul adds fire after a parry but multiplies the next hit's stagger build-up by 0.55. Split the Blow converts half of blunt to slashing; Fresh Incision provides bleed chance. Conversion leaves less blunt for armour break, and its interaction with slam bleeding needs an in-game check. Fire's Bite and nearby nodes improve burning build-up, not a flat ignite chance. Fire hits may ignite; wet enemies are harder to ignite and burn out faster. Rage requires a gain source and does not benefit spells; the chosen Thorny Carapace mastery adds contact damage, while thorns also retaliate when hit and do not leech. Physical attack leech does not apply to fire, burning or thorns.\n\nThe suggested g2 Armour start is marked unimplemented and its connection to Awakening is not established in the dump. This is a planning hypothesis, not a tested build. PoVDB: game 6.0.14, extracted 16 November 2026.\n\nThe small maximum-stamina branch was removed because this plan favours fewer, stronger attacks and recovery between them. Stamina regeneration, reduced attack costs, Heavy Grip's cost, food and armour remain relevant. Shield Charge uses block power for its hit and knockback and carrying weight for which enemies can be rolled; it is a mobility and stagger option, not a proven taunt. Thorny Carapace remains selected.",
+    "equipment": "Early: use the best available weapon and a parry-capable shield. Heavy Grip at step 20 proposes using a two-handed sledge with that shield when both are available; Giant's Grip at step 26 adds two-handed damage and attack speed. Heavy Grip's occupied off-hand penalty is x1.5 attack stamina cost: test the combination and adjust food or gear if needed. Shield Charge at step 29 uses block power for its hit and knockback; carrying weight affects which enemies it can roll over.\n\nKeep a crossbow and bolts as a backup against flying or distant enemies when available; the branch ending in Siege Crossbow at step 134 improves its damage and reload speed. Swap equipment as needed, and check crafting, ammunition, reload and weapon availability in game. A ranged weapon attack consumes a stored charge, so using one may leave the next slam uncharged. Melee-specific and club bonuses do not apply to crossbows; their physical hits can benefit from physical attack leech.\n\nArmour, health and a small rune shield support survival. Traveller's Megingjord reduces two-handed attack stamina cost per 100 points of maximum carry capacity, so Porter's Shoulders and flat carry weight support both inventory tolerance and attack economy. Poison and spirit bypass rune shield; fire damage and burning do not provide physical attack leech.",
     "ascendancy": "Try the first eligible Halls of Oaths tier when ready to defeat its final boss; choose Jotun Heir at the altar. There is no verified character level for this.\n\nMeasured Slams and Rhythm of the Colossus support early slams; Rooted and Mountain Stance then improve protection while slamming. Wide Slams and Second Tremor follow for charged-slam aftershocks, before Deep Fortification and Fortress of the Blow add capacity and conditional fortification on stagger. Tempered Guard separately grants fortification on block. This alternates offence and defence, trading an earlier stagger-based source for earlier aftershocks. Mountain Stance also increases knockback taken while slamming. The order is a suggestion, not a proven optimal time to ascend.\n\nEarn two separate ascendancy points per tier, up to eight.",
     "paths": {
       "format": "pov-path",
@@ -1349,18 +1334,6 @@ const PRESETS = [
           "mastery": "Ready Answer"
         },
         {
-          "id": "own11632",
-          "description": "Stamina: 5% increased maximum stamina 4% increased stamina regeneration."
-        },
-        {
-          "id": "own11680",
-          "description": "Stamina: 5% increased maximum stamina 4% increased stamina regeneration."
-        },
-        {
-          "id": "own11686",
-          "description": "Mountain Endurance: maximum stamina and stamina regeneration help sustain attacks, parries and dodges."
-        },
-        {
           "id": "own10203",
           "description": "Two-Handed Melee Weapons: 6% increased two-handed damage in melee 2% increased two-handed attack speed in melee."
         },
@@ -1382,7 +1355,16 @@ const PRESETS = [
         },
         {
           "id": "own10023",
-          "description": "Shield After the Blow: block power, reduced block stamina cost and health on block."
+          "description": "Shield After the Blow improves block power, block stamina cost and health on block. Choose Shield Charge to sprint through enemies while blocking; its damage and knockback scale from block power, while carry weight determines the enemies that can be rolled over.",
+          "mastery": "Shield Charge"
+        },
+        {
+          "id": "own10011",
+          "description": "Blocking: 6% increased block power and 2% reduced block stamina cost."
+        },
+        {
+          "id": "own10017",
+          "description": "Blocking: 6% increased block power and 2% reduced block stamina cost; block power also scales Shield Charge damage and knockback."
         },
         {
           "id": "own11782",
@@ -1563,6 +1545,10 @@ const PRESETS = [
         {
           "id": "own10026",
           "description": "Troll's Knuckle improves club damage, speed and stamina cost. Check that the selected sledge receives club bonuses in game; no conversion mastery is selected."
+        },
+        {
+          "id": "own10014",
+          "description": "Clubs: 4% reduced club stamina cost and 2% increased club attack speed. Verify that the selected sledge counts as a club."
         },
         {
           "id": "own9651",
@@ -1775,6 +1761,10 @@ const PRESETS = [
           "description": "Health and Armour: 3% increased maximum health."
         },
         {
+          "id": "own12374",
+          "description": "Flesh and Steel: +1.25 maximum health per 100 points of current armour; its benefit depends on your armour."
+        },
+        {
           "id": "own11638",
           "description": "Crossbows: 8% increased crossbow damage."
         },
@@ -1873,6 +1863,10 @@ const PRESETS = [
         {
           "id": "own11844",
           "description": "Lot of Battle: generic critical strike chance and critical damage, useful to attacks and compatible spells."
+        },
+        {
+          "id": "own11856",
+          "description": "Critical strikes: 12% increased critical strike chance and 6% increased critical strike damage."
         },
         {
           "id": "own9335",
@@ -2169,18 +2163,6 @@ const PRESETS = [
           "description": "Travel toward Held Might. Choose available attributes for gear, Strength and your survival needs."
         },
         {
-          "id": "c2_2_2",
-          "description": "Travel toward Forged Thorns. Choose available attributes for gear, Strength and your survival needs."
-        },
-        {
-          "id": "own9927",
-          "description": "Thorns: +4 thorns."
-        },
-        {
-          "id": "own9933",
-          "description": "Forged Thorns: +10 thorns."
-        },
-        {
           "id": "own10852",
           "description": "Slam Shockwave: 4% increased slam knockback."
         },
@@ -2409,24 +2391,24 @@ const PRESETS = [
           "description": "Carry weight: +12 carry weight."
         },
         {
+          "id": "own10819",
+          "description": "Carry Weight: 4% increased maximum carry capacity."
+        },
+        {
+          "id": "own10801",
+          "description": "Porter's Shoulders: 10% increased maximum carry capacity, increasing the thresholds used by Traveller's Megingjord."
+        },
+        {
+          "id": "own10795",
+          "description": "Carry Weight: 4% increased maximum carry capacity."
+        },
+        {
           "id": "own10825",
           "description": "Carry weight: +12 carry weight."
         },
         {
           "id": "own10789",
           "description": "Traveller's Megingjord: +30 carry weight 2.5% reduced two-handed stamina cost with attacks per 100 points of maximum carry capacity."
-        },
-        {
-          "id": "own11535",
-          "description": "Critical strikes: 12% increased critical strike chance +6% critical strike damage."
-        },
-        {
-          "id": "own11541",
-          "description": "Critical strikes: 12% increased critical strike chance +6% critical strike damage."
-        },
-        {
-          "id": "own11547",
-          "description": "Weakest Link: 30% increased critical strike chance +15% critical strike damage."
         }
       ],
       "asc": [
