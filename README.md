@@ -94,7 +94,9 @@ départ, en tenant compte de la limite d'ascendance. Les nœuds déjà prévus m
 déconnectés peuvent être réutilisés sans ajouter de points. « Most beneficial
 path » additionne les valeurs numériques positives des effets directs
 (`pov-tt-line`), sans pondérer les pourcentages, bonus plats ou conditions, et
-peut ajouter jusqu'à trois nœuds par rapport au trajet le plus court. Les
+peut ajouter jusqu'à deux ou trois nœuds par rapport au trajet le plus court,
+selon le sélecteur « Maximum beneficial detour ». Le mode de routage et cette
+limite sont choisis dans « Automatic routing » avant chaque clic. Les
 options de maîtrise ne sont pas incluses dans ce score. Ce calcul simplifié
 ne mesure pas la puissance réelle du build. Les deux modes respectent la
 limite de huit points d'ascendance.

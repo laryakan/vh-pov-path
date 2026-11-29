@@ -279,7 +279,8 @@ function editNode(index, reconnect = false) {
     const planned = plan.map(item => item.index);
     const remaining = mode === "asc" ? 9 - plan.length : data.nodes.length;
     const route = findRoute(data.nodes, adjacency, connected.map(item => item.index), index,
-      mode, $("route-strategy").value, limit, planned, remaining);
+      mode, $("route-strategy").value, limit, planned, remaining,
+      Number($("route-detour").value));
     if (!route) {
       $("file-status").textContent = mode === "asc"
         ? "No valid path to this node within the eight-point ascendancy limit."

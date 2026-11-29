@@ -219,6 +219,11 @@ chemins absolus propres à une machine. Conserver les outils réutilisables dans
 ce dossier plutôt que de les remplacer par des scripts ponctuels temporaires,
 et documenter ici toute nouvelle option de ligne de commande.
 
+- `python3 scripts/update_catalog_route.py PRESET ROUTE.json` remplace une
+  liste passive depuis un tableau JSON d'entrées explicites. `--kind asc`
+  remplace l'ascendance. Le script ne valide pas à lui seul le format ;
+  lancer ensuite `inspect_preset.py` et `deserializePaths()`.
+
 Choisir le critère avec le joueur et le rendre explicite dans le guide. Ces
 exemples sont des pistes de calcul pour concevoir un preset, pas des modes
 supplémentaires déjà présents dans l'interface :

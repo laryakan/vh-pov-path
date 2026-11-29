@@ -66,15 +66,20 @@
         <select id="start-node" disabled>
           <option value="">Choose your starting node</option>
         </select>
-        <details class="route-settings">
-          <summary>Routing &amp; reset</summary>
+        <section class="route-settings" aria-labelledby="routing-title">
+          <p class="eyebrow" id="routing-title">AUTOMATIC ROUTING</p>
           <label for="route-strategy">Automatic routing</label>
           <select id="route-strategy">
             <option value="shortest">Shortest path</option>
             <option value="beneficial">Most beneficial path</option>
           </select>
+          <label for="route-detour">Maximum beneficial detour</label>
+          <select id="route-detour">
+            <option value="2">2 extra nodes</option>
+            <option value="3" selected>3 extra nodes</option>
+          </select>
           <button type="button" id="reset" disabled>Reset tree</button>
-        </details>
+        </section>
         <div class="view-actions">
           <button type="button" id="current-node" disabled>Show current node</button>
           <button type="button" id="focus" disabled>Show path</button>
@@ -92,7 +97,7 @@
         <p>The Passives view also shows Jotun Heir progress. Use the Ascendancy tab to edit that path.</p>
         <p>Each recorded mastery costs an extra passive point. The estimate assumes it is taken when its node is reached; unrecorded choices are not counted.</p>
         <p>Jewel sockets are outlined in blue. Insert jewels in game; their effects are not calculated. Wiki nodes marked unimplemented can be routed through, but should be verified in game.</p>
-        <p>Routing starts from connected nodes, including future steps. The beneficial route sums numeric bonuses and allows up to three extra nodes; it is not a build optimizer.</p>
+        <p>Routing starts from connected nodes, including future steps. The beneficial route sums numeric bonuses and allows the selected maximum detour of two or three nodes; it is not a build optimizer.</p>
         <p>Steps count nodes, not character levels.</p>
       </details>
       <p id="status" role="status">Loading local tree data…</p>

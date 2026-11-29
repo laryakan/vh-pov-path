@@ -187,6 +187,37 @@ vie physique. Budget : 289 nœuds passifs + 11 maîtrises = 300 points, plus
 - Choix du trinket vanilla, sa consommation d'adrénaline, son cooldown et
   ses interactions avec Rising Thrill/Shield Riposte.
 
+## Drengr: Lifestealer 40
+
+Identifiant : `dreng-jotun-heir-level-40`
+
+Ce fork consacre exactement 40 points à son premier palier :
+
+- 38 nœuds passifs uniques ;
+- Ready Answer ;
+- Ground Strike.
+
+Les mécanismes déjà actifs à ce palier sont l'épée équipée, Heavy Grip, la
+parade chargée, le slam, 0,2 % de leech physique, davantage de leech/régénération
+sur la branche voisine, la réduction/coût du bloc et Breath of Embers
+(15 % des dégâts physiques en feu supplémentaire). Trois derniers nœuds
+ajoutent leech/régénération, stagger des attaques chargées et zone de slam.
+
+Une forte branche d'épée et un vrai bonus de rune shield ne tiennent pas
+simultanément avec toutes ces mécaniques dans 40 points : le meilleur chemin
+calculé exige 48 points sans gros rune notable, ou davantage avec Runeforged
+Aegis et un notable d'épée. Le fork ne masque donc pas cette contrainte.
+Le premier gros rune shield arrive juste après le palier, au cours de la
+reconstruction, puis les branches d'épée, de trinket, d'arbalète, de feu,
+de carry et d'armure sont reconnectées.
+
+Le format JSON décrit des nœuds actuellement investis ; il ne peut pas
+enregistrer une historique de clic avec suppression et reconstruction.
+Les « étapes » du curseur sont l'ordre de présentation, tandis que le budget
+compte les nœuds uniques plus leurs maîtrises. Le palier 40 désigne l'état
+atteint après les 39 premières entrées du fork, pas le nombre brut d'actions
+historiques.
+
 ## Vérifications locales
 
 Utiliser les outils locaux sans réseau sauf autorisation explicite :

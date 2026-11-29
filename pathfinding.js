@@ -13,12 +13,13 @@ function nodeBonus(node) {
   return total;
 }
 
-function findRoute(nodes, links, allocated, target, kind, strategy, pointLimit, retained, newPointLimit) {
+function findRoute(nodes, links, allocated, target, kind, strategy, pointLimit, retained, newPointLimit, detourLimit) {
   var selected = Object.create(null);
   for (var i = 0; i < allocated.length; i++) selected[allocated[i]] = true;
   var alreadyPlanned = Object.create(null);
   for (i = 0; i < (retained || []).length; i++) alreadyPlanned[retained[i]] = true;
   if (newPointLimit === undefined) newPointLimit = pointLimit;
+  if (detourLimit === undefined) detourLimit = 3;
   function eligible(index) {
     var node = nodes[index];
     if (selected[index]) return true;
@@ -48,6 +49,7 @@ function findRoute(nodes, links, allocated, target, kind, strategy, pointLimit, 
   if (!isFinite(shortest) || shortest > pointLimit) return null;
 
   var maxLength, best = null, bestScore = -1, path = [], visited = Object.create(null);
+  var shortestLength = shortest;
   var stopAtFirst = true;
   function visit(index, score, newPoints) {
     if (newPoints > newPointLimit) return;
@@ -81,7 +83,7 @@ function findRoute(nodes, links, allocated, target, kind, strategy, pointLimit, 
   for (maxLength = shortest; maxLength <= pointLimit && !best; maxLength++) search();
   if (!best) return null;
   if (strategy === "beneficial") {
-    maxLength = Math.min(pointLimit, maxLength - 1 + 3);
+    maxLength = Math.min(pointLimit, shortestLength + detourLimit);
     best = null;
     bestScore = -1;
     stopAtFirst = false;
