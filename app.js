@@ -63,6 +63,16 @@ function prepare(raw) {
   plans = { passive: [], asc: [] };
 }
 
+function masteryOptions(node) {
+  if (node[3] === 1 || node[5] === "Path") return [];
+  const html = new DOMParser().parseFromString(node[6], "text/html");
+  return [...html.querySelectorAll(".pov-tt-opt")]
+    .filter(option => ![...option.querySelectorAll(".pov-badge")]
+      .some(badge => badge.textContent.trim() === "Unimplemented"))
+    .map(option => option.querySelector("b")?.textContent.trim())
+    .filter(Boolean);
+}
+
 function deserializePaths(payload, nodes, links, getIndex) {
   if (!payload || payload.format !== "pov-path" || payload.version !== 1) {
     throw new Error("unknown JSON format or version");
@@ -102,6 +112,11 @@ function deserializePaths(payload, nodes, links, getIndex) {
       var index = getIndex(entry.id);
       if (index === undefined || !nodes[index]) throw new Error("unknown node: " + entry.id);
       if (seen[entry.id]) throw new Error("duplicate node: " + entry.id);
+      if (entry.mastery !== undefined &&
+          (kind !== "passive" || i === 0 || typeof entry.mastery !== "string" ||
+           !masteryOptions(nodes[index]).includes(entry.mastery))) {
+        throw new Error("invalid mastery: " + entry.id);
+      }
       if (kind === "asc" ? entry.id.indexOf("cls:jotun_heir:") !== 0 : nodes[index][4] === -1) {
         throw new Error("node belongs to the wrong tree: " + entry.id);
       }
@@ -117,7 +132,9 @@ function deserializePaths(payload, nodes, links, getIndex) {
         if (!connected) throw new Error("node is not connected to an earlier step: " + entry.id);
       }
       seen[entry.id] = true;
-      plan.push({ index: index, description: entry.description === undefined ? "Imported path: hover over the node to see its effects." : entry.description });
+      var item = { index: index, description: entry.description === undefined ? "Imported path: hover over the node to see its effects." : entry.description };
+      if (entry.mastery !== undefined) item.mastery = entry.mastery;
+      plan.push(item);
     }
     result.plans[kind] = plan;
     result.steps[kind] = payload.steps[kind];
@@ -132,7 +149,8 @@ function exportPaths() {
   }
   const entries = kind => plans[kind].map(item => ({
     id: data.nodes[item.index][0],
-    description: item.description
+    description: item.description,
+    ...(item.mastery !== undefined ? { mastery: item.mastery } : {})
   }));
   const payload = {
     format: "pov-path",
@@ -322,6 +340,15 @@ function update() {
   $("step-count").textContent = item ? `${step} / ${plan.length - 1}` : "—";
   $("step-title").textContent = item ? (step === 0 ? "Starting node" : data.nodes[item.index][5]) : "No path";
   $("step-description").textContent = item ? item.description : "Choose a starting node, select a preset or import a JSON path.";
+  if (mode === "passive" && item) {
+    const disconnected = new Set(disconnectedByMode.passive.map(entry => entry.index));
+    const reached = plan.slice(1, step + 1).filter(entry => !disconnected.has(entry.index));
+    const reachedMasteries = reached.filter(entry => entry.mastery).length;
+    const plannedMasteries = plan.filter(entry => entry.mastery).length;
+    $("point-count").textContent = `Estimated passive points: ${reached.length + reachedMasteries} reached / ${plan.length - 1 + plannedMasteries} planned (${plan.length - 1} nodes + ${plannedMasteries} masteries).`;
+  } else {
+    $("point-count").textContent = "";
+  }
   $("previous").disabled = !item || step === 0;
   $("next").disabled = !item || step === plan.length - 1;
   $("current-node").disabled = !item;
@@ -361,9 +388,15 @@ function draw() {
   ctx.translate(camera.x, camera.y);
   ctx.scale(camera.scale, camera.scale);
   const plan = plans[mode];
-  const all = new Set(plan.map(item => item.index));
-  const broken = new Set(disconnectedByMode[mode].map(item => item.index));
-  const done = new Set(plan.slice(0, steps[mode] + 1).map(item => item.index).filter(index => !broken.has(index)));
+  const all = new Set(), broken = new Set(), done = new Set(), treeByNode = new Map();
+  for (const kind of mode === "passive" ? ["passive", "asc"] : ["asc"]) {
+    for (const item of disconnectedByMode[kind]) broken.add(item.index);
+    for (const [step, item] of plans[kind].entries()) {
+      all.add(item.index);
+      treeByNode.set(item.index, kind);
+      if (step <= steps[kind] && !broken.has(item.index)) done.add(item.index);
+    }
+  }
   for (const ring of data.classes || []) {
     if (mode === "asc" && ring.name !== "Jotun Heir") continue;
     ctx.save();
@@ -392,9 +425,10 @@ function draw() {
     const [a, b, cx, cy] = link;
     if (!visible.has(a) || !visible.has(b)) continue;
     const na = data.nodes[a], nb = data.nodes[b];
-    const highlighted = done.has(a) && done.has(b);
-    ctx.strokeStyle = all.has(a) && all.has(b) && (broken.has(a) || broken.has(b)) ? "#e45b5b" :
-      highlighted ? "#d8af69" : all.has(a) && all.has(b) ? "#88613f" : "#46494a";
+    const planned = all.has(a) && all.has(b) && treeByNode.get(a) === treeByNode.get(b);
+    const highlighted = planned && done.has(a) && done.has(b);
+    ctx.strokeStyle = planned && (broken.has(a) || broken.has(b)) ? "#e45b5b" :
+      highlighted ? "#d8af69" : planned ? "#88613f" : "#46494a";
     ctx.lineWidth = Math.max(5, (highlighted ? 2.5 : 1.2) / camera.scale);
     ctx.beginPath();
     ctx.moveTo(na[1], -na[2]);
@@ -484,7 +518,14 @@ function showTooltip(index, x, y) {
   tip.replaceChildren();
   const title = document.createElement("strong");
   title.textContent = node[5] || data.sizes[node[3]].name;
-  tip.append(title, document.createTextNode(text || "No effect listed."));
+  tip.append(title);
+  const item = plans.passive.find(entry => entry.index === index) || plans.asc.find(entry => entry.index === index);
+  if (item?.mastery) {
+    const mastery = document.createElement("strong");
+    mastery.textContent = `Suggested mastery: ${item.mastery} (+1 passive point)`;
+    tip.append(mastery);
+  }
+  tip.append(document.createTextNode(text || "No effect listed."));
   tip.hidden = false;
   tip.style.left = `${Math.max(0, Math.min(x + 14, viewport.clientWidth - tip.offsetWidth - 8))}px`;
   tip.style.top = `${Math.max(0, Math.min(y + 14, viewport.clientHeight - tip.offsetHeight - 8))}px`;

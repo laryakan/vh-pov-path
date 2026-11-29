@@ -41,10 +41,20 @@ Les ressources du wiki restent attribuées à leur source ; la licence du prése
 dépôt ne présume pas des droits attachés aux images.
 
 Les onglets séparent les passifs et l'ascendance. Le curseur avance nœud par
-nœud, et le survol ou le toucher affiche les effets. Les boutons de vue
-recentrent sur le nœud actuel ou le parcours. La
+nœud, et le survol ou le toucher affiche les effets. La vue des passifs montre
+aussi la progression de Jotun Heir ; son édition reste dans l'onglet
+d'ascendance. Les boutons de vue recentrent sur le nœud actuel ou le parcours. La
 molette et les boutons permettent de zoomer ; faire glisser déplace l'arbre.
-Les icônes apparaissent en zoomant.
+Les icônes apparaissent en zoomant. Le curseur et les boutons de navigation
+sont dans l'en-tête ; le routage et la réinitialisation sont regroupés sous
+« Routing & reset ».
+
+Le survol d'un nœud indique la maîtrise recommandée lorsqu'elle est renseignée.
+Chaque maîtrise recommandée coûte un point passif supplémentaire : le total
+estimé l'ajoute lorsque son nœud est atteint. Les choix non renseignés ne sont
+pas comptés ; les choix d'attribut d'un nœud de trajet ne sont pas des
+maîtrises supplémentaires. Le curseur compte toujours les nœuds, non les
+points dépensés.
 
 L'arbre s'ouvre sans parcours sélectionné. Choisir un preset dans la liste
 charge ses deux parcours et sa progression. Son guide repliable en haut à
@@ -102,6 +112,11 @@ ordonnées `passive` et `asc` d'objets `{ "id": "...", "description": "..." }`,
 les positions `steps: { "passive": 0, "asc": 0 }`, `mode`, égal à
 `"passive"` ou `"asc"`, et éventuellement
 `guide: { "title": "...", "description": "..." }` pour le texte du parcours.
+Une entrée passive peut aussi contenir `mastery: "nom exact"` pour une maîtrise
+recommandée, à choisir dans les options disponibles et implémentées du nœud.
+Une seule maîtrise peut être renseignée par nœud. Ce champ est modifiable dans
+le JSON, pas dans l'interface ; les anciens fichiers sans ce champ restent
+valides et leurs maîtrises éventuelles ne sont pas comptées.
 Les deux champs du guide sont des chaînes de texte brut ; les retours à la
 ligne de la description sont conservés. Cette description peut résumer
 l'intention du joueur et la réflexion menée avec une IA ; les suggestions

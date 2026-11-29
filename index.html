@@ -15,26 +15,42 @@
     <div>
       <p class="eyebrow">PATH OF VALHEIMAN · PASSIVE TREE PLANNER</p>
       <h1>Passive <span> / </span> Tree</h1>
-      <p>Explore the tree and plan your path</p>
+    </div>
+    <div class="header-navigation" aria-label="Path navigation">
+      <label for="step">Step <span id="step-count">—</span></label>
+      <div class="header-navigation-controls">
+        <button type="button" id="previous" disabled>← Previous</button>
+        <input id="step" type="range" min="0" max="0" value="0" disabled>
+        <button type="button" id="next" disabled>Next →</button>
+      </div>
     </div>
     <a href="https://povdb.wiki/en/passives/tree/">Wiki tree ↗</a>
   </header>
 
   <main>
     <aside>
+      <section class="ascendancy-tip" aria-labelledby="ascendancy-tip-title">
+        <h2 id="ascendancy-tip-title">When to ascend</h2>
+        <p><strong>First tier: Black Forest or Swamp.</strong> Attempt the final boss when ready, then choose your class at the altar.</p>
+        <p>No verified character level. Earn 2 separate points per tier, up to 8.</p>
+      </section>
       <div class="notice">
         <details id="build-guide">
           <summary id="build-guide-title">Default guide</summary>
           <p id="build-guide-description">Choose a preset or a starting node to begin. Click nodes to add or remove them; hover for their effects. After exporting, add or edit the guide object in the JSON file, then import it again.</p>
           <p id="build-guide-reference" hidden>This guide describes the original path; edits may differ.</p>
         </details>
-        <p>Paths are suggestions, not builds tested in game. Class names are matched to starting branches by attribute, not verified in game. The wiki marks the starting nodes as unimplemented and does not connect them to Awakening.</p>
+        <p>Paths and class starts are untested. The wiki marks Armour (g2) unimplemented and does not connect it to Awakening.</p>
       </div>
       <div class="tabs" role="group" aria-label="Tree to display">
         <button id="passive-tab" class="selected" type="button" aria-pressed="true">Passives</button>
         <button id="asc-tab" type="button" aria-pressed="false">Ascendancy</button>
       </div>
       <section class="progress" aria-labelledby="progress-title">
+        <p class="eyebrow" id="progress-title">PROGRESS</p>
+        <h2 id="step-title">Loading…</h2>
+        <p id="step-description" aria-live="polite" tabindex="0"></p>
+        <p id="point-count"></p>
         <label for="preset">Preset</label>
         <select id="preset" disabled>
           <option value="">No preset selected</option>
@@ -43,21 +59,15 @@
         <select id="start-node" disabled>
           <option value="">Choose your starting node</option>
         </select>
-        <label for="route-strategy">Automatic routing</label>
-        <select id="route-strategy">
-          <option value="shortest">Shortest path</option>
-          <option value="beneficial">Most beneficial path</option>
-        </select>
-        <button type="button" id="reset" disabled>Reset tree</button>
-        <p class="eyebrow" id="progress-title">PROGRESS</p>
-        <h2 id="step-title">Loading…</h2>
-        <p id="step-description" aria-live="polite"></p>
-        <label for="step">Step <span id="step-count">—</span></label>
-        <input id="step" type="range" min="0" max="0" value="0" disabled>
-        <div class="actions">
-          <button type="button" id="previous" disabled>← Previous</button>
-          <button type="button" id="next" disabled>Next →</button>
-        </div>
+        <details class="route-settings">
+          <summary>Routing &amp; reset</summary>
+          <label for="route-strategy">Automatic routing</label>
+          <select id="route-strategy">
+            <option value="shortest">Shortest path</option>
+            <option value="beneficial">Most beneficial path</option>
+          </select>
+          <button type="button" id="reset" disabled>Reset tree</button>
+        </details>
         <div class="view-actions">
           <button type="button" id="current-node" disabled>Show current node</button>
           <button type="button" id="focus" disabled>Show path</button>
@@ -69,13 +79,15 @@
         <input id="import-file" type="file" accept=".json,application/json" hidden>
         <p id="file-status" role="status"></p>
       </section>
-      <section class="notes">
-        <h2>How to use the tree</h2>
+      <details class="notes">
+        <summary>How to use the tree</summary>
         <p>Choose your starting node, then click nodes to add or remove them. Disconnected nodes remain in your path and are listed on the right so you can reconnect them. Hover for effects; drag and scroll to navigate.</p>
+        <p>The Passives view also shows Jotun Heir progress. Use the Ascendancy tab to edit that path.</p>
+        <p>Each recorded mastery costs an extra passive point. The estimate assumes it is taken when its node is reached; unrecorded choices are not counted.</p>
         <p>Routing starts from connected nodes, including future steps. The beneficial route sums numeric bonuses and allows up to three extra nodes; it is not a build optimizer.</p>
-        <p>Ascendancy points are separate: two per Halls of Oaths tier, up to eight. Steps count nodes, not character levels.</p>
-        <p id="status" role="status">Loading local tree data…</p>
-      </section>
+        <p>Steps count nodes, not character levels.</p>
+      </details>
+      <p id="status" role="status">Loading local tree data…</p>
     </aside>
     <section class="tree-panel" aria-label="Interactive passive tree">
       <div class="tree-top"><span id="tree-label">PASSIVE TREE</span><span>Drag · Scroll to zoom</span></div>

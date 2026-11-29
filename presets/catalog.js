@@ -2,7 +2,7 @@ const PRESETS = [
   {
     "id": "dreng-jotun-heir",
     "label": "Runic Blood Drengr",
-    "description": "Starting point: Dreng, a two-handed sword, Heavy Grip and a parry-capable shield or buckler, heavy or semi-heavy armour, and Jotun Heir. The suggested Armour (g2) start is marked unimplemented in the wiki and has no established connection to Awakening; verify the class-to-start mapping in game. This proposal uses PoVDB's game 6.0.14 data extracted 16 November 2026, not a tested or guaranteed build.\n\nGoal: effective melee damage throughout progression, prioritising sword hits, criticals, parry counters, health regeneration and physical life leech, with a rune shield and armour as extra layers. Use a charged slam as a situational area tool against groups, not as the only attack. The connected route contains 299 passive points after the start and leaves one of the approximate 300-point budget free, plus eight separate ascendancy points. Steps count allocated nodes, not player levels. Adapt to available points and gear; shortest connections between selected targets are a heuristic, not a proven global optimum.\n\nEarly: Hammerfall and Giant-Toppler improve melee and stagger; Giant's Grip at step 21 adds two-handed damage and speed. Mountain Endurance and Shield After the Blow help stamina and blocking. Heavy Grip arrives at 32: with the other hand occupied, attack stamina cost is multiplied by 1.5. Try a buckler or other parry-capable shield, but test in game that two-handed bonuses and Ground Strike still apply with this setup. Heavy Grip can be postponed if stamina or equipment is inadequate.\n\nGround Strike at 40 replaces a compatible heavy weapon's alternative attack with a ground slam. The game code for 6.0.15 treats that slam as an alternative attack; test the complete Heavy Grip combination in game. Sword slashing and piercing damage is folded into blunt at 50% after other conversions and the remainder is lost, so compare the slam with ordinary sword hits, especially against bosses. Slams are not strikes and do not normally initiate sword bleed. Elemental damage remains and direct physical damage can leech; bleed is damage over time, not life leech.\n\nAt 58, select Ready Answer on Duelist's Rim: a successful parry charges the next weapon attack, without a shield requirement on the mastery. A charge grants 25% increased damage, added to other increases, and is spent on the next eligible attack even if it misses. It can normally be spent by Ground Strike's alternative slam. On Brief Reply at 65, select Quick riposte as a separate mastery to recover 15% of health lost recently on parry. At Broad Fray select Second edge to charge the next attack after an alternative hit. Avoid Alternate Leads if the slam should consume the charge; Choose the Spend is an optional later choice that reserves stored charges for alternative attacks, so ordinary sword hits cannot use them. Check mastery choices and cooldowns in game.\n\nRecovery: Blood for Blood at 63 grants physical attack leech and health regeneration after a recent parry. Warm Vein adds flat regeneration; Vigorous Heart and Hearth and Hound enhance regeneration, with a fed condition on part of the latter. Draught of Another's Life and Battle Hunger add leech without the parry condition. Leech depends on actual physical hit damage after defenses, pays out gradually and is capped; it is support rather than a substitute for health, armour and stamina.\n\nRune Beneath Steel at 96 and Caster's Weave at 105 provide flat rune shield. Shield starts at zero by default without tree, gear or food. It absorbs damage remaining after defenses but spirit and poison bypass it; it recharges after a delay. Between Wound and Rune is an optional mastery that converts some maximum health to shield: weigh the loss of health against poison and spirit exposure. Avoid redirecting health regeneration to shield if relying on it for life sustain.\n\nDamage progression: Scarlet Flourish and Iron Song reward recent parries; Decisive Swing at 125, Held Might and Stored Fury strengthen charged attacks. Critical chance increases scale base chance rather than adding percentage points; Iron Song and Jarl's Verdict also add critical damage. Later sword, two-handed, armour, food, stamina, block and health nodes reinforce the route. Bleed bonuses encountered on the way are incidental, not a required propagation strategy. Conditional bonuses, intermediate attribute nodes and resource costs mean continuous efficiency is not guaranteed.\n\nJotun Heir: Measured Slams leads to Rhythm of the Colossus (every second slam counts as charged), then Wide Slams and Second Tremor (+100% aftershock chance with charged slams). Rooted and Mountain Stance lead to Thick Plate and Stone Skin for body armour. Mountain Stance works while slamming and increases knockback taken. Verify how the automatic charged slam interacts with a stored charge; ascendancy points are earned separately.",
+    "description": "Dreng with a two-handed sword, Jotun Heir and heavy armour: use Heavy Grip with a parry-capable shield. Focus on sword damage and criticals, with leech, regeneration, armour and rune shield for survival.\n\nProgression: Heavy Grip at step 32, Ground Strike at 40, Ready Answer at 47 and Quick riposte at 54. Sword and critical bonuses follow, including Iron Song at 80 and Jarl's Verdict at 96. Steps count nodes, not character levels or total points. The route uses 295 passive nodes and 5 mastery points, plus 8 separate ascendancy points.\n\nPlay: parry to charge a sword hit; use Ground Strike's slam against groups. A sword slam loses half its slashing damage. Heavy Grip costs x1.5 attack stamina with the other hand occupied; test its shield and slam interactions in game. Life leech comes from physical hits, not bleed; poison and spirit bypass rune shield.\n\nPoVDB: game 6.0.14, extracted 16 November 2026.",
     "paths": {
       "format": "pov-path",
       "version": 1,
@@ -169,7 +169,274 @@ const PRESETS = [
         },
         {
           "id": "own10185",
-          "description": "Old Fighter's Sweep: choose Ground Strike in game to replace a compatible heavy melee weapon's alternative attack with a ground slam."
+          "description": "Old Fighter's Sweep: choose Ground Strike in game to replace a compatible heavy melee weapon's alternative attack with a ground slam.",
+          "mastery": "Ground Strike"
+        },
+        {
+          "id": "own9373",
+          "description": "Travel toward Duelist's Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own9330",
+          "description": "Travel toward Duelist's Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own9361",
+          "description": "Travel toward Duelist's Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "g3_r_1",
+          "description": "Travel toward Duelist's Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own11455",
+          "description": "Parry and Buckler: 5% increased parry bonus."
+        },
+        {
+          "id": "own11437",
+          "description": "Parry and Buckler: 5% increased parry bonus."
+        },
+        {
+          "id": "own11449",
+          "description": "Duelist's Rim: parry bonus, plus an extra buckler-specific bonus. Choose Ready Answer to charge the next attack after a successful parry; cooldown 2 s.",
+          "mastery": "Ready Answer"
+        },
+        {
+          "id": "own9354",
+          "description": "Travel toward Blood for Blood. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own9337",
+          "description": "Travel toward Blood for Blood. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own11407",
+          "description": "Life Leech: +0.3 health regeneration +0.2% life leech from physical attack damage."
+        },
+        {
+          "id": "own11413",
+          "description": "Life Leech: +0.3 health regeneration +0.2% life leech from physical attack damage."
+        },
+        {
+          "id": "own11419",
+          "description": "Blood for Blood: +1.5% physical attack life leech and +2.25 health regeneration after a recent parry. Leech is gradual and bleed does not leech."
+        },
+        {
+          "id": "own11467",
+          "description": "Parry and Buckler: +4% stagger recovery."
+        },
+        {
+          "id": "own11461",
+          "description": "Brief Reply: stagger recovery after a recent dodge. Select Quick riposte here to recover 15% of health lost recently after a parry, separately from Ready Answer.",
+          "mastery": "Quick riposte"
+        },
+        {
+          "id": "g3_r_2",
+          "description": "Travel toward Lot of Battle. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own9418",
+          "description": "Travel toward Lot of Battle. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own11850",
+          "description": "Critical strikes: 12% increased critical strike chance +6% critical strike damage."
+        },
+        {
+          "id": "own11844",
+          "description": "Lot of Battle: 30% increased critical strike chance +15% critical strike damage."
+        },
+        {
+          "id": "own9360",
+          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own9329",
+          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own9372",
+          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "sp1_3",
+          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own9956",
+          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "sp1_4",
+          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "c2_1_6",
+          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "sp1_5",
+          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "sp1_6",
+          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own12230",
+          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own12236",
+          "description": "Swords: 8% increased sword damage."
+        },
+        {
+          "id": "own12242",
+          "description": "Swords: 8% increased sword damage."
+        },
+        {
+          "id": "own12248",
+          "description": "Scarlet Flourish: 60% increased sword damage after a recent parry; its bleed damage bonus needs a separate bleed source."
+        },
+        {
+          "id": "c3_1_4",
+          "description": "Travel toward Iron Song. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own11918",
+          "description": "Rune shield: +8 rune shield."
+        },
+        {
+          "id": "own11930",
+          "description": "Rune shield: +8 rune shield."
+        },
+        {
+          "id": "own11936",
+          "description": "Rune shield: +8 rune shield."
+        },
+        {
+          "id": "own11942",
+          "description": "Caster's Weave: +20 rune shield and more shield from body armour. Between Wound and Rune adds shield at a health cost; compare it with retaining health and armour."
+        },
+        {
+          "id": "own12098",
+          "description": "Swords: 8% increased sword damage."
+        },
+        {
+          "id": "own12104",
+          "description": "Swords: 8% increased sword damage."
+        },
+        {
+          "id": "own12110",
+          "description": "Swords: 8% increased sword damage."
+        },
+        {
+          "id": "own12116",
+          "description": "Iron Song: sword damage and critical damage, plus sword attack speed after a recent parry. Elemental conversion is optional and can reduce physical leech."
+        },
+        {
+          "id": "own12092",
+          "description": "Swords: 4% reduced sword stamina cost with attacks."
+        },
+        {
+          "id": "own12086",
+          "description": "Swords: 4% reduced sword stamina cost with attacks."
+        },
+        {
+          "id": "own12056",
+          "description": "Swords: 8% increased sword damage 4% reduced sword stamina cost with attacks."
+        },
+        {
+          "id": "own12080",
+          "description": "Loyalty to the Sword: 20% increased sword damage 10% reduced sword stamina cost with attacks."
+        },
+        {
+          "id": "c3_1_3",
+          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "c3_1_2",
+          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "c3_1_1",
+          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "g1_r_6",
+          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "c3_0_9",
+          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "c3_0_8",
+          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "c3_0_7",
+          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "c3_0_6",
+          "description": "Travel toward Jarl's Verdict. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own13373",
+          "description": "Swords: 2% increased sword attack speed 12% increased sword critical strike chance."
+        },
+        {
+          "id": "own13385",
+          "description": "Swords: 2% increased sword attack speed 12% increased sword critical strike chance."
+        },
+        {
+          "id": "own13421",
+          "description": "Swords: 12% increased sword critical strike chance."
+        },
+        {
+          "id": "own13415",
+          "description": "Jarl's Verdict: 30% increased sword critical strike chance +20% sword critical strike damage."
+        },
+        {
+          "id": "own9366",
+          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "sp3_3",
+          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own9952",
+          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "sp3_4",
+          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "c2_3_6",
+          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "sp3_5",
+          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+        },
+        {
+          "id": "own12192",
+          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
+        },
+        {
+          "id": "own12198",
+          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
+        },
+        {
+          "id": "own12204",
+          "description": "Charged Attacks: 12% increased charged attack damage."
+        },
+        {
+          "id": "own12216",
+          "description": "Decisive Swing: 30% increased charged attack damage and 60% increased charged attack critical strike chance. Increased chance scales the weapon's base chance."
         },
         {
           "id": "own10299",
@@ -181,7 +448,8 @@ const PRESETS = [
         },
         {
           "id": "own10311",
-          "description": "Lightened Forging improves equipment ease and body armour when hit recently. Tempered Guard can grant fortification on block; choose the mastery in game."
+          "description": "Lightened Forging improves equipment ease and body armour when hit recently. Tempered Guard can grant fortification on block; choose the mastery in game.",
+          "mastery": "Tempered Guard"
         },
         {
           "id": "own10317",
@@ -216,60 +484,36 @@ const PRESETS = [
           "description": "Blood of the Long Road: 7.5% increased maximum health."
         },
         {
-          "id": "own9373",
-          "description": "Travel toward Duelist's Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own9370",
+          "description": "Travel toward Rune Beneath Steel. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
         },
         {
-          "id": "own9330",
-          "description": "Travel toward Duelist's Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own9335",
+          "description": "Travel toward Rune Beneath Steel. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
         },
         {
-          "id": "own9361",
-          "description": "Travel toward Duelist's Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own9358",
+          "description": "Travel toward Rune Beneath Steel. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
         },
         {
-          "id": "g3_r_1",
-          "description": "Travel toward Duelist's Rim. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "g1_r_1",
+          "description": "Travel toward Rune Beneath Steel. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
         },
         {
-          "id": "own11455",
-          "description": "Parry and Buckler: 5% increased parry bonus."
+          "id": "g1_r_2",
+          "description": "Travel toward Rune Beneath Steel. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
         },
         {
-          "id": "own11437",
-          "description": "Parry and Buckler: 5% increased parry bonus."
+          "id": "own11517",
+          "description": "Armour and Rune Shield: +8 rune shield."
         },
         {
-          "id": "own11449",
-          "description": "Duelist's Rim: parry bonus, plus an extra buckler-specific bonus. Choose Ready Answer to charge the next attack after a successful parry; cooldown 2 s."
+          "id": "own11529",
+          "description": "Armour and Rune Shield: +8 rune shield."
         },
         {
-          "id": "own9354",
-          "description": "Travel toward Blood for Blood. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9337",
-          "description": "Travel toward Blood for Blood. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own11407",
-          "description": "Life Leech: +0.3 health regeneration +0.2% life leech from physical attack damage."
-        },
-        {
-          "id": "own11413",
-          "description": "Life Leech: +0.3 health regeneration +0.2% life leech from physical attack damage."
-        },
-        {
-          "id": "own11419",
-          "description": "Blood for Blood: +1.5% physical attack life leech and +2.25 health regeneration after a recent parry. Leech is gradual and bleed does not leech."
-        },
-        {
-          "id": "own11467",
-          "description": "Parry and Buckler: +4% stagger recovery."
-        },
-        {
-          "id": "own11461",
-          "description": "Brief Reply: stagger recovery after a recent dodge. Select Quick riposte here to recover 15% of health lost recently after a parry, separately from Ready Answer."
+          "id": "own11523",
+          "description": "Rune Beneath Steel: 15% increased armour and +20 rune shield; a flat source makes shield modifiers useful without shield gear."
         },
         {
           "id": "own10651",
@@ -328,34 +572,6 @@ const PRESETS = [
           "description": "Warm Vein: +0.75 health regeneration. Its mastery is optional; read its conditions in game."
         },
         {
-          "id": "own9360",
-          "description": "Travel toward Vigorous Heart. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9329",
-          "description": "Travel toward Vigorous Heart. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9372",
-          "description": "Travel toward Vigorous Heart. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp1_3",
-          "description": "Travel toward Vigorous Heart. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9370",
-          "description": "Travel toward Vigorous Heart. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9335",
-          "description": "Travel toward Vigorous Heart. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9358",
-          "description": "Travel toward Vigorous Heart. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
           "id": "own11397",
           "description": "Vital Force: 6% increased health regeneration 8% increased damage."
         },
@@ -374,142 +590,6 @@ const PRESETS = [
         {
           "id": "own9604",
           "description": "Hearth and Hound: 15% increased health regeneration 22.5% increased health regeneration while fed."
-        },
-        {
-          "id": "g1_r_1",
-          "description": "Travel toward Rune Beneath Steel. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "g1_r_2",
-          "description": "Travel toward Rune Beneath Steel. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own11517",
-          "description": "Armour and Rune Shield: +8 rune shield."
-        },
-        {
-          "id": "own11529",
-          "description": "Armour and Rune Shield: +8 rune shield."
-        },
-        {
-          "id": "own11523",
-          "description": "Rune Beneath Steel: 15% increased armour and +20 rune shield; a flat source makes shield modifiers useful without shield gear."
-        },
-        {
-          "id": "own9956",
-          "description": "Travel toward Caster's Weave. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp1_4",
-          "description": "Travel toward Caster's Weave. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c2_1_6",
-          "description": "Travel toward Caster's Weave. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c2_1_5",
-          "description": "Travel toward Caster's Weave. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9440",
-          "description": "Travel toward Caster's Weave. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own11924",
-          "description": "Rune shield: +8 rune shield."
-        },
-        {
-          "id": "own11954",
-          "description": "Rune shield: +8 rune shield."
-        },
-        {
-          "id": "own11948",
-          "description": "Rune shield: +8 rune shield."
-        },
-        {
-          "id": "own11942",
-          "description": "Caster's Weave: +20 rune shield and more shield from body armour. Between Wound and Rune adds shield at a health cost; compare it with retaining health and armour."
-        },
-        {
-          "id": "sp1_5",
-          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp1_6",
-          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own12230",
-          "description": "Travel toward Scarlet Flourish. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own12236",
-          "description": "Swords: 8% increased sword damage."
-        },
-        {
-          "id": "own12242",
-          "description": "Swords: 8% increased sword damage."
-        },
-        {
-          "id": "own12248",
-          "description": "Scarlet Flourish: 60% increased sword damage after a recent parry; its bleed damage bonus needs a separate bleed source."
-        },
-        {
-          "id": "own12098",
-          "description": "Swords: 8% increased sword damage."
-        },
-        {
-          "id": "own12104",
-          "description": "Swords: 8% increased sword damage."
-        },
-        {
-          "id": "own12110",
-          "description": "Swords: 8% increased sword damage."
-        },
-        {
-          "id": "own12116",
-          "description": "Iron Song: sword damage and critical damage, plus sword attack speed after a recent parry. Elemental conversion is optional and can reduce physical leech."
-        },
-        {
-          "id": "own9366",
-          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp3_3",
-          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9952",
-          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp3_4",
-          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c2_3_6",
-          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp3_5",
-          "description": "Travel toward Decisive Swing. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own12192",
-          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
-        },
-        {
-          "id": "own12198",
-          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
-        },
-        {
-          "id": "own12204",
-          "description": "Charged Attacks: 12% increased charged attack damage."
-        },
-        {
-          "id": "own12216",
-          "description": "Decisive Swing: 30% increased charged attack damage and 60% increased charged attack critical strike chance. Increased chance scales the weapon's base chance."
         },
         {
           "id": "sp3_6",
@@ -584,16 +664,8 @@ const PRESETS = [
           "description": "Draught of Another's Life: unconditional physical attack leech, health regeneration and health on kill; leech remains gradual."
         },
         {
-          "id": "c2_2_7",
-          "description": "Travel toward Battle Hunger. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own9442",
-          "description": "Travel toward Battle Hunger. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c2_2_9",
-          "description": "Travel toward Battle Hunger. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
+          "id": "own11856",
+          "description": "Critical strikes: 12% increased critical strike chance +6% critical strike damage."
         },
         {
           "id": "own9430",
@@ -645,7 +717,8 @@ const PRESETS = [
         },
         {
           "id": "own12114",
-          "description": "Broad Fray: alternative attack speed, area and stagger. Choose Second edge to charge the next attack after an alternative attack hits; cooldown 2 s."
+          "description": "Broad Fray: alternative attack speed, area and stagger. Choose Second edge to charge the next attack after an alternative attack hits; cooldown 2 s.",
+          "mastery": "Second edge"
         },
         {
           "id": "own12225",
@@ -666,22 +739,6 @@ const PRESETS = [
         {
           "id": "own12369",
           "description": "Sweeping Reply: alternative attack speed and area. Avoid Alternate Leads if you want the alternative slam to consume a stored charge."
-        },
-        {
-          "id": "own12092",
-          "description": "Swords: 4% reduced sword stamina cost with attacks."
-        },
-        {
-          "id": "own12086",
-          "description": "Swords: 4% reduced sword stamina cost with attacks."
-        },
-        {
-          "id": "own12056",
-          "description": "Swords: 8% increased sword damage 4% reduced sword stamina cost with attacks."
-        },
-        {
-          "id": "own12080",
-          "description": "Loyalty to the Sword: 20% increased sword damage 10% reduced sword stamina cost with attacks."
         },
         {
           "id": "own10549",
@@ -872,42 +929,6 @@ const PRESETS = [
           "description": "Precise Interception: 12.5% increased parry bonus."
         },
         {
-          "id": "own9446",
-          "description": "Travel toward Retainer's Hand. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c2_0_7",
-          "description": "Travel toward Retainer's Hand. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c2_0_6",
-          "description": "Travel toward Retainer's Hand. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp0_5",
-          "description": "Travel toward Retainer's Hand. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "sp0_6",
-          "description": "Travel toward Retainer's Hand. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own12227",
-          "description": "Travel toward Retainer's Hand. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "c3_0_6",
-          "description": "Travel toward Retainer's Hand. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
-        },
-        {
-          "id": "own13373",
-          "description": "Swords: 2% increased sword attack speed 12% increased sword critical strike chance."
-        },
-        {
-          "id": "own13385",
-          "description": "Swords: 2% increased sword attack speed 12% increased sword critical strike chance."
-        },
-        {
           "id": "own13391",
           "description": "Swords: 2% increased sword attack speed."
         },
@@ -934,22 +955,6 @@ const PRESETS = [
         {
           "id": "own13409",
           "description": "Jagged Wound: 20% increased sword damage +10% bleed chance with swords."
-        },
-        {
-          "id": "own13415",
-          "description": "Jarl's Verdict: 30% increased sword critical strike chance +20% sword critical strike damage."
-        },
-        {
-          "id": "own12050",
-          "description": "Swords: 8% increased sword damage."
-        },
-        {
-          "id": "own12044",
-          "description": "Swords: 8% increased sword damage."
-        },
-        {
-          "id": "g1_r_4",
-          "description": "Travel toward Giant's Sweep. Where attributes are selectable, choose for equipment requirements and your stamina or recovery needs."
         },
         {
           "id": "g1_r_5",
@@ -1156,14 +1161,6 @@ const PRESETS = [
           "description": "Evening by the Fireplace: 15% increased Rested duration 17.5% increased stamina regeneration while rested."
         },
         {
-          "id": "own13377",
-          "description": "Strength from the Meal: 5% increased stamina regeneration while fed."
-        },
-        {
-          "id": "own13407",
-          "description": "Bread for the Road: 12.5% increased stamina regeneration while fed 0.5% increased attack speed per 30 points of stamina from food."
-        },
-        {
           "id": "own10588",
           "description": "General Melee: 12% increased melee critical strike chance."
         },
@@ -1174,14 +1171,6 @@ const PRESETS = [
         {
           "id": "own10594",
           "description": "Amid the Fray: melee critical chance and damage scaling with Strength. Rolling Charge is an optional additional source after a dodge."
-        },
-        {
-          "id": "own12860",
-          "description": "Charged Attacks: 32% increased stagger build-up with charged attacks."
-        },
-        {
-          "id": "own12854",
-          "description": "Strength Before the Storm: charged attack stagger after a recent primary hit. Choose the Spend optionally reserves stored charges for alternative attacks, not primary hits."
         },
         {
           "id": "c2_3_7",
@@ -1211,7 +1200,7 @@ const PRESETS = [
       "asc": [
         {
           "id": "cls:jotun_heir:heart",
-          "description": "Jotun Heir starting node. Ascendancy points are separate from passive points."
+          "description": "Jotun Heir: try the first eligible Halls of Oaths when ready to defeat its final boss and choose your class at the altar. The first two points support slams, especially after Ground Strike at passive step 40. Points are separate; readiness depends on gear and skill, not a proven level."
         },
         {
           "id": "cls:jotun_heir:rhythm_s",
