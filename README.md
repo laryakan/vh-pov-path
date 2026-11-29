@@ -50,6 +50,11 @@ sont dans l'en-tête ; le routage et la réinitialisation sont regroupés sous
 « Routing & reset ». Le bouton « Hide panel » replie le panneau latéral ;
 la flèche permet de le rouvrir sans modifier le parcours.
 
+Le champ « Search nodes » recherche sans distinction de casse dans les noms,
+identifiants, types et textes des effets et maîtrises du dump local. Un anneau
+violet signale les correspondances dans la vue active ; effacer la recherche
+les retire sans modifier le parcours.
+
 Le survol d'un nœud indique la maîtrise recommandée lorsqu'elle est renseignée.
 Chaque maîtrise recommandée coûte un point passif supplémentaire : le total
 estimé l'ajoute lorsque son nœud est atteint. Les choix non renseignés ne sont
@@ -116,6 +121,13 @@ navigateurs. Pour obtenir le preset en JSON, le sélectionner puis utiliser
 « Export JSON ». Des fichiers JSON compatibles peuvent être chargés avec
 « Import JSON ». Les guides sont conservés dans les exports ; un ancien
 fichier sans guide reste compatible et affiche le guide par défaut.
+
+Pour préparer localement un parcours, `python3 scripts/plan_route.py --start g2
+own9465 own10221` renvoie les identifiants reliés aux cibles dans cet ordre.
+Les options `--prefer texte` et `--avoid texte` départagent les trajets de
+même longueur ; `--allow-unimplemented` autorise les nœuds ainsi marqués.
+L'outil ne choisit ni maîtrises ni ascendance, ne modifie pas le catalogue et
+ne prouve pas l'optimalité globale : valider et décrire le preset obtenu.
 
 Le format version 1 contient `format: "pov-path"`, `version: 1`, deux listes
 ordonnées `passive` et `asc` d'objets `{ "id": "...", "description": "..." }`,

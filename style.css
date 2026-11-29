@@ -54,6 +54,10 @@ input[type=range] { width: 100%; accent-color: #d3ae69; margin: 6px 0; }
 .tree-panel { min-width: 0; display: flex; flex-direction: column; background: radial-gradient(ellipse at center, #242323, #101215 75%); }
 .tree-top, .legend { display: flex; justify-content: space-between; gap: 12px; padding: 16px 20px; }
 .tree-top span:last-child { color: #858079; letter-spacing: normal; text-transform: none; }
+.tree-search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 20px 12px; }
+.tree-search label { margin: 0; }
+.tree-search input { width: min(280px, 100%); font: inherit; color: #e8dfcd; background: #232426; border: 1px solid #514a3e; border-radius: 4px; padding: 6px 10px; }
+.tree-search #search-status { color: #dba4ef; font-size: .82rem; }
 #viewport { position: relative; flex: 1; height: 70vh; min-height: 480px; overflow: hidden; }
 canvas { position: absolute; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 canvas:active { cursor: grabbing; }
@@ -71,6 +75,7 @@ canvas:active { cursor: grabbing; }
 .legend i.future { background: #a4733e; }
 .legend i.broken { background: #f06c6c; }
 .legend i.socket { background: transparent; border: 2px solid #73cfdd; }
+.legend i.search-match { background: transparent; border: 2px solid #e581ff; }
 footer { border-top: 1px solid #34312c; padding: 16px 4vw; font-size: .75rem; }
 @media (max-width: 800px) {
   header { align-items: flex-start; flex-direction: column; }

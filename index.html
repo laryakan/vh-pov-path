@@ -100,6 +100,11 @@
     </aside>
     <section class="tree-panel" aria-label="Interactive passive tree">
       <div class="tree-top"><span id="tree-label">PASSIVE TREE</span><span>Drag · Scroll to zoom</span></div>
+      <div class="tree-search">
+        <label for="node-search">Search nodes</label>
+        <input id="node-search" type="search" placeholder="Name, ID or effect" autocomplete="off" disabled>
+        <span id="search-status" role="status"></span>
+      </div>
       <div id="viewport">
         <canvas id="tree" aria-label="Interactive passive tree"></canvas>
         <div id="tooltip" class="tooltip" hidden></div>
@@ -113,7 +118,7 @@
           <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
         </div>
       </div>
-      <div class="legend"><span><i class="gold"></i> Reached</span><span><i class="future"></i> Planned</span><span><i class="broken"></i> Disconnected</span><span><i class="socket"></i> Jewel socket</span><span><i></i> Other node</span></div>
+      <div class="legend"><span><i class="gold"></i> Reached</span><span><i class="future"></i> Planned</span><span><i class="broken"></i> Disconnected</span><span><i class="socket"></i> Jewel socket</span><span><i class="search-match"></i> Search match</span><span><i></i> Other node</span></div>
     </section>
   </main>
   <footer>Data: <a href="https://povdb.wiki/en/passives/tree/">PoVDB</a> · Local snapshot downloaded 2026-11-28. Guide based on game version 6.0.14, extracted 2026-11-16.</footer>

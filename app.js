@@ -20,6 +20,8 @@ let selectedPreset = "";
 let currentGuide = null;
 let importSequence = 0;
 let disconnectedByMode = { passive: [], asc: [] };
+let searchIndex = null;
+let searchMatches = new Set();
 const images = new Map();
 let redrawPending = false;
 
@@ -52,6 +54,8 @@ function prepare(raw) {
     throw new Error("unknown data format");
   }
   data = raw;
+  searchIndex = null;
+  searchMatches.clear();
   byId = new Map(data.nodes.map((node, index) => [node[0], index]));
   adjacency = data.nodes.map(() => []);
   for (const link of data.links) {
@@ -340,9 +344,41 @@ function setMode(nextMode) {
     if (mode === "asc") return node[0].startsWith("cls:jotun_heir:") ? index : -1;
     return index;
   }).filter(index => index !== -1));
+  updateSearchStatus();
   $("tooltip").hidden = true;
   fit(mode === "passive" || !plans[mode].length);
   update();
+}
+
+function updateSearchStatus() {
+  const query = $("node-search").value.trim();
+  if (!query) {
+    $("search-status").textContent = "";
+    return;
+  }
+  const count = [...searchMatches].filter(index => visible.has(index)).length;
+  $("search-status").textContent = `${count} match${count === 1 ? "" : "es"}`;
+}
+
+function searchNodes(query) {
+  query = query.trim().toLowerCase();
+  if (!query) {
+    searchMatches.clear();
+  } else {
+    if (!searchIndex) {
+      const parser = new DOMParser();
+      searchIndex = data.nodes.map(node => {
+        const text = parser.parseFromString(node[6] || "", "text/html").body.textContent;
+        return `${node[0]} ${node[5] || ""} ${data.sizes[node[3]]?.name || ""} ${text}`.toLowerCase();
+      });
+    }
+    searchMatches = new Set();
+    for (let index = 0; index < searchIndex.length; index++) {
+      if (searchIndex[index].includes(query)) searchMatches.add(index);
+    }
+  }
+  updateSearchStatus();
+  draw();
 }
 
 function update() {
@@ -511,6 +547,13 @@ function draw() {
       ctx.lineWidth = 2 / camera.scale;
       ctx.stroke();
     }
+    if (searchMatches.has(index)) {
+      ctx.beginPath();
+      ctx.arc(node[1], -node[2], radius + 10 / camera.scale, 0, Math.PI * 2);
+      ctx.strokeStyle = "#e581ff";
+      ctx.lineWidth = 3 / camera.scale;
+      ctx.stroke();
+    }
   }
 }
 
@@ -580,6 +623,7 @@ $("panel-toggle").addEventListener("click", () => {
 });
 $("passive-tab").addEventListener("click", () => { if (plans) setMode("passive"); });
 $("asc-tab").addEventListener("click", () => { if (plans) setMode("asc"); });
+$("node-search").addEventListener("input", event => { if (plans) searchNodes(event.target.value); });
 $("reset").addEventListener("click", resetPaths);
 $("start-node").addEventListener("change", event => {
   if (event.target.value) startPath(event.target.value);
@@ -670,6 +714,7 @@ try {
   if (typeof TREE_DATA === "undefined") throw new Error("resources/tree-data.js is missing");
   prepare(TREE_DATA);
   $("import-button").disabled = false;
+  $("node-search").disabled = false;
   for (const preset of PRESETS) {
     const option = document.createElement("option");
     option.value = preset.id;
