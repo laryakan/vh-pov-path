@@ -151,6 +151,27 @@ vie physique. Budget : 289 nœuds passifs + 11 maîtrises = 300 points, plus
 - La branche générique de dégâts/stamina à deux mains est remplacée par
   Porter's Shoulders, Stout Straps, Traveller's Megingjord et les nœuds de
   capacité voisins.
+- Sip of Life est désormais pris localement près de Blood for Blood via trois
+  nœuds de Health and Recovery. Il remplace la longue branche leech tardive.
+  Son +0,5 % de vol de vie ne fonctionne que contre les ennemis à basse vie,
+  mais son +10 de santé par kill donne un sustain plus proche du gameplay.
+- Seidr Confluence et Runeforged Aegis sont ajoutés à proximité. Le premier
+  apporte chance critique et zone, le second 15 % d'armure et 12,5 % de rune
+  shield avec les attributs. Les branches de Forged Inscription, Armour and
+  Rune Shield, Tempered by Scars et Old Drengr's Armour remplacent les longues
+  boucles de régénération tardive ou les petits bonus dispersés.
+- Rising Thrill et Shield Riposte remplacent la spécialisation arbalète du
+  preset. Les deux donnent +20 % de gain d'adrénaline sur leurs conditions
+  respectives : coups consécutifs récemment et bloc récemment. Le rôle est de
+  rendre les trinkets vanilla plus fréquents, sans supposer leur disponibilité,
+  leur coût ni leur cooldown exacts.
+- Gap in the Mail est ajouté. Avec Jarl's Verdict, le build obtient 60 %
+  d'augmentation de chance critique avec l'épée. Attention : ce sont des
+  augmentations relatives, pas 60 points de pourcentage. Une épée de base
+  5 % passe à 8 % avec ces deux seuls bonus. Avec les autres augmentations
+  actuelles d'épée, génériques et d'attaque chargée, l'estimation indicative
+  est nettement plus élevée mais reste loin de 100 %, sans données réelles de
+  l'arme ou d'un affixe. Le plafond local est 100 %.
 - Les sockets `c3_3_5`, `c3_2_5`, `g3_r_3` et `c3_0_5` sont signalés non
   implémentés. Leur utilisation reste une hypothèse à vérifier.
 
@@ -163,6 +184,8 @@ vie physique. Budget : 289 nœuds passifs + 11 maîtrises = 300 points, plus
 - Interaction d'Ember et Elemental Edge sur le slam chargé.
 - Coût d'endurance effectif de Shield Charge et utilité du portage face à
   Heavy Grip ×1,5.
+- Choix du trinket vanilla, sa consommation d'adrénaline, son cooldown et
+  ses interactions avec Rising Thrill/Shield Riposte.
 
 ## Vérifications locales
 

@@ -206,6 +206,13 @@ masqués, curseurs et limite d'ascendance, mais ne valide pas les options de
 maîtrise ni tous les champs du format. Elle ne remplace pas
 `deserializePaths()` ou les vérifications en jeu.
 
+Pour ordonner une progression, appliquer explicitement les priorités du
+joueur puis, à priorité égale, préférer le plus court chemin. Entre chemins
+de même longueur, comparer le bénéfice direct des nœuds avec `--prefer` et
+`--avoid`; `Most beneficial path` reste une heuristique et ne mesure pas les
+dégâts réels. Un détour doit mener à une cible nommée, pas seulement traverser
+des `Path` ou choisir de petits gains tardifs.
+
 Les scripts de `scripts/` destinés à comparer, planifier ou inspecter les
 parcours doivent rester génériques, sans identifiants propres à un preset ni
 chemins absolus propres à une machine. Conserver les outils réutilisables dans
