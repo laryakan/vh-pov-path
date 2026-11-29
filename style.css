@@ -17,7 +17,11 @@ header a { white-space: nowrap; }
 .header-navigation input[type=range] { flex: 1; min-width: 0; width: auto; margin: 0; }
 .eyebrow, .tree-top { color: #c4a66e; font-size: .7rem; font-weight: 700; letter-spacing: .14em; }
 main { display: grid; grid-template-columns: minmax(290px, 360px) minmax(0, 1fr); min-height: calc(100vh - 180px); }
+main.panel-collapsed { grid-template-columns: 58px minmax(0, 1fr); }
 aside { padding: 14px 18px; border-right: 1px solid #34312c; }
+#panel-toggle { display: block; margin: 0 0 10px auto; }
+.panel-collapsed aside { padding: 14px 7px; }
+.panel-collapsed #panel-toggle { margin: 0; width: 44px; }
 .notice { border-left: 3px solid #b68b49; background: #27231d; padding: 8px 10px; font-size: .85rem; }
 .notice p { margin-top: 4px; color: #cfc5b2; }
 .notice summary { cursor: pointer; font-weight: bold; }
@@ -72,5 +76,7 @@ footer { border-top: 1px solid #34312c; padding: 16px 4vw; font-size: .75rem; }
   .header-navigation { width: min(100%, 480px); }
   main { display: flex; flex-direction: column; }
   aside { border-right: 0; }
+  .panel-collapsed aside { padding: 8px 18px; }
+  .panel-collapsed #panel-toggle { margin-left: auto; }
   #viewport { height: 65vh; }
 }

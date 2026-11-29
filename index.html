@@ -27,8 +27,10 @@
     <a href="https://povdb.wiki/en/passives/tree/">Wiki tree ↗</a>
   </header>
 
-  <main>
+  <main id="planner-layout">
     <aside>
+      <button id="panel-toggle" type="button" aria-expanded="true" aria-controls="panel-content" aria-label="Hide panel" title="Hide panel">← Hide panel</button>
+      <div id="panel-content">
       <div class="notice">
         <details id="build-guide">
           <summary id="build-guide-title">Default guide</summary>
@@ -93,6 +95,7 @@
         <p>Steps count nodes, not character levels.</p>
       </details>
       <p id="status" role="status">Loading local tree data…</p>
+      </div>
     </aside>
     <section class="tree-panel" aria-label="Interactive passive tree">
       <div class="tree-top"><span id="tree-label">PASSIVE TREE</span><span>Drag · Scroll to zoom</span></div>

@@ -11,6 +11,14 @@ les parcours comme des builds vérifiés en jeu.
   propriétaire, y compris les requêtes vers le wiki ou d'autres services.
 - Ne pas modifier l'historique Git ni publier de changements sans autorisation
   explicite. Préserver les modifications existantes.
+- Ne pas inscrire de chemins locaux propres à une machine ou à une personne
+  dans le code, la configuration, les tests, les exemples ou la documentation
+  versionnés. Utiliser des chemins relatifs au dépôt ou des paramètres
+  génériques ; vérifier aussi les données et métadonnées avant versionnement.
+- Ne pas versionner de données personnelles, identifiants personnels, secrets
+  ou exports privés. En cas de découverte, signaler le fichier et l'exposition éventuelle
+  dans l'historique sans en reproduire le contenu ; ne pas réécrire l'historique
+  sans autorisation explicite.
 - Lire les fichiers concernés avant de les modifier et garder les changements
   ciblés sur la demande.
 - Conserver une page HTML avec JavaScript et CSS utilisable directement depuis

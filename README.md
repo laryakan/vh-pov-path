@@ -47,7 +47,8 @@ d'ascendance. Les boutons de vue recentrent sur le nœud actuel ou le parcours. 
 molette et les boutons permettent de zoomer ; faire glisser déplace l'arbre.
 Les icônes apparaissent en zoomant. Le curseur et les boutons de navigation
 sont dans l'en-tête ; le routage et la réinitialisation sont regroupés sous
-« Routing & reset ».
+« Routing & reset ». Le bouton « Hide panel » replie le panneau latéral ;
+la flèche permet de le rouvrir sans modifier le parcours.
 
 Le survol d'un nœud indique la maîtrise recommandée lorsqu'elle est renseignée.
 Chaque maîtrise recommandée coûte un point passif supplémentaire : le total

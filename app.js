@@ -550,6 +550,17 @@ function zoom(factor, x = viewport.clientWidth / 2, y = viewport.clientHeight / 
   draw();
 }
 
+$("panel-toggle").addEventListener("click", () => {
+  const content = $("panel-content");
+  content.hidden = !content.hidden;
+  const collapsed = content.hidden;
+  $("planner-layout").classList.toggle("panel-collapsed", collapsed);
+  const label = collapsed ? "Show panel" : "Hide panel";
+  $("panel-toggle").setAttribute("aria-expanded", String(!collapsed));
+  $("panel-toggle").setAttribute("aria-label", label);
+  $("panel-toggle").title = label;
+  $("panel-toggle").textContent = collapsed ? "→" : "← Hide panel";
+});
 $("passive-tab").addEventListener("click", () => { if (plans) setMode("passive"); });
 $("asc-tab").addEventListener("click", () => { if (plans) setMode("asc"); });
 $("reset").addEventListener("click", resetPaths);
