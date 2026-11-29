@@ -1,4 +1,4 @@
-# Parcours Dreng / Jotun Heir
+# Planificateur d'arbre passif Path of Valheiman
 
 Ouvrir `index.html` dans un navigateur moderne avec JavaScript. Les données et
 images sont lues dans `resources/` : aucune connexion Internet, installation
@@ -13,9 +13,30 @@ JavaScript, chargées par la page pour fonctionner directement en `file://`.
 `resources/assets/icons/` contient les icônes de nœuds, cadres et illustrations
 de classes référencés par ces données, provenant de PoVDB.
 
-Cette copie est figée et peut différer des données actuelles du wiki. Le guide
-a été conçu avec les données du jeu 6.0.14 extraites le 16 novembre 2026 ; ces
-dates ne garantissent pas la version du jeu ou des données à une date ultérieure.
+`resources/glossary.json` est une extraction textuelle locale des 303 pages
+anglaises du glossaire PoVDB, téléchargées le 28 novembre 2026 à partir du
+plan du site. Chaque entrée contient son identifiant, son titre, son URL et
+le texte de la page, y compris les références. Les images et le balisage HTML
+ne sont pas inclus ; la page de l'application ne charge pas ce fichier.
+
+Pour actualiser le glossaire lorsque le propriétaire autorise l'accès réseau :
+
+```sh
+python3 scripts/dump-glossary.py --force
+```
+
+Le script standard Python consulte le plan du site et les pages du glossaire
+anglais sur PoVDB. Il remplace `resources/glossary.json` seulement après avoir
+téléchargé et extrait toutes les pages. Sans `--force`, il refuse de remplacer
+un fichier existant ; `--output chemin.json` permet de préparer une copie
+séparée pour comparaison. Après actualisation, vérifier le résultat et mettre
+à jour la date et le nombre d'entrées ci-dessus. Ce script n'actualise ni
+l'arbre ni les images ; vérifier séparément les presets lors d'un changement
+des données de l'arbre.
+
+Ces copies sont figées et peuvent différer des données actuelles du wiki.
+L'arbre téléchargé indique les données du jeu 6.0.14 extraites le 16 novembre
+2026 ; ces dates ne garantissent pas la version des données à une date ultérieure.
 Les ressources du wiki restent attribuées à leur source ; la licence du présent
 dépôt ne présume pas des droits attachés aux images.
 
@@ -68,8 +89,8 @@ pas envoyé au wiki. Les modifications ne sont pas conservées après fermeture
 de la page sans export. L'export est désactivé tant que l'un des parcours
 contient des nœuds déconnectés : les reconnecter ou les retirer avant d'exporter.
 
-Le dossier `presets/` contient `catalog.js`, source unique du parcours
-indicatif proposé dans le sélecteur. Ce fichier JavaScript local évite une
+Le dossier `presets/` contient `catalog.js`, source unique des presets
+indicatifs proposés dans le sélecteur. Ce fichier JavaScript local évite une
 requête `fetch` vers un fichier local, qui serait bloquée par certains
 navigateurs. Pour obtenir le preset en JSON, le sélectionner puis utiliser
 « Export JSON ». Des fichiers JSON compatibles peuvent être chargés avec
@@ -101,17 +122,13 @@ Exemple de guide à intégrer dans un profil JSON :
 }
 ```
 
-Le parcours est une proposition non testée en jeu : contrôlez les prérequis,
-notamment le départ et les choix de maîtrise. Les données du wiki ne relient
-pas Awakening au départ « Armour », qui est marqué non implémenté. Ce départ
-doit donc être vérifié en jeu ; les autres nœuds marqués non implémentés sont
-évités dans le trajet. La numérotation compte les nœuds et non les niveaux.
-Il privilégie la survie, le
-vol de vie, les dégâts à deux mains et Ground Strike pour les groupes. Les
-choix de maîtrise sont à sélectionner en jeu, ils ne sont pas automatiquement
-alloués par cet outil. Les dégâts tranchants et perforants sont réduits de
-moitié et convertis en contondant lors d'un slam : comparer l'attaque normale
-et l'attaque alternative selon la situation.
+Les parcours sont indicatifs et non testés en jeu : contrôlez les prérequis,
+notamment le départ et les choix de maîtrise, qui ne sont pas alloués par
+l'outil. Les données du wiki ne relient pas Awakening au départ « Armour »,
+marqué non implémenté ; ce départ doit donc être vérifié en jeu. Les autres
+nœuds eux-mêmes marqués non implémentés sont évités. Une option de maîtrise
+non implémentée n'empêche pas de sélectionner son nœud : ne choisissez pas
+cette option en jeu. La numérotation compte les nœuds et non les niveaux.
 
 Les descriptions des nœuds proviennent de
 [PoVDB](https://povdb.wiki/en/passives/tree/) et sont en anglais.

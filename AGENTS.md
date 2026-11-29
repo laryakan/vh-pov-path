@@ -2,10 +2,10 @@
 
 ## Objectif et contraintes
 
-Ce dépôt contient un PoC de visualisation de l'arbre passif de Path of
-Valheiman et un parcours indicatif Dreng / Jotun Heir, épée à deux mains.
-L'interface doit aider à se repérer dans l'arbre et à suivre une progression :
-ne pas présenter le parcours comme un build vérifié en jeu.
+Ce dépôt contient un PoC de visualisation et de planification de l'arbre
+passif de Path of Valheiman, avec des presets indicatifs. L'interface doit
+aider à se repérer dans l'arbre et à suivre une progression : ne pas présenter
+les parcours comme des builds vérifiés en jeu.
 
 - Ne pas effectuer d'opération distante sans l'autorisation explicite du
   propriétaire, y compris les requêtes vers le wiki ou d'autres services.
@@ -36,6 +36,13 @@ ne pas présenter le parcours comme un build vérifié en jeu.
   copie `resources/tree-data.js` pour fonctionner en `file://`. Les images
   référencées sont dans `resources/assets/icons/`. Préserver l'identité des
   données entre JSON et JavaScript lors d'une actualisation.
+- `resources/glossary.json` contient le texte des pages anglaises du glossaire
+  PoVDB, leurs identifiants et URL d'origine. Le consulter localement pour les
+  mécaniques ; il ne fait pas partie des ressources chargées par la page. Son
+  contenu est un instantané daté, dont l'origine et les limites sont décrites
+  dans `README.md`. `scripts/dump-glossary.py` permet de l'actualiser avec
+  l'autorisation réseau explicite du propriétaire ; suivre les instructions
+  du README et ne pas supposer que l'arbre ou les images sont actualisés.
 - `prepare()` construit l'index des identifiants et les listes d'adjacence.
   Les liens du wiki utilisent des indices dans `nodes` ; les parcours exportés
   utilisent des identifiants stables de nœuds. Le dessin inverse l'axe Y du wiki.
@@ -107,9 +114,11 @@ ne pas présenter le parcours comme un build vérifié en jeu.
    déjà sélectionné, pas nécessairement au dernier nœud, puis ajouter les
    nœuds intermédiaires dans un ordre où chacun touche un nœud précédent.
    Éviter les doublons, les autres départs ou ascendances, les nœuds masqués
-   (`nodes[i][7] & 2`) et ceux marqués « Unimplemented » ; le départ choisi
-   reste l'exception signalée à l'utilisateur. L'ascendance contient au plus
-   neuf entrées, départ compris, soit huit points.
+   (`nodes[i][7] & 2`) et les nœuds eux-mêmes marqués « Unimplemented » ; le
+   départ choisi reste l'exception signalée à l'utilisateur. Une option de
+   maîtrise non implémentée ne rend pas pour autant son nœud indisponible : ne
+   pas recommander cette option. L'ascendance contient au plus neuf entrées,
+   départ compris, soit huit points.
 3. Ajouter ou modifier une entrée dans le tableau `PRESETS` de
    `presets/catalog.js` : `id` unique, `label` et `description` en anglais,
    puis `paths` au format JSON version 1 documenté dans `README.md`. Les deux
