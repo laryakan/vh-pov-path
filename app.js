@@ -82,12 +82,16 @@ function deserializePaths(payload, nodes, links, getIndex) {
   }
   if (payload.guide !== undefined &&
       (!payload.guide || typeof payload.guide !== "object" || Array.isArray(payload.guide) ||
-       typeof payload.guide.title !== "string" || typeof payload.guide.description !== "string")) {
+       typeof payload.guide.title !== "string" || typeof payload.guide.description !== "string" ||
+       (payload.guide.equipment !== undefined && typeof payload.guide.equipment !== "string") ||
+       (payload.guide.ascendancy !== undefined && typeof payload.guide.ascendancy !== "string"))) {
     throw new Error("invalid build guide");
   }
   var result = { plans: {}, steps: {}, mode: payload.mode, guide: payload.guide === undefined ? null : {
     title: payload.guide.title, description: payload.guide.description
   } };
+  if (result.guide && payload.guide.equipment !== undefined) result.guide.equipment = payload.guide.equipment;
+  if (result.guide && payload.guide.ascendancy !== undefined) result.guide.ascendancy = payload.guide.ascendancy;
   var kinds = ["passive", "asc"];
   for (var k = 0; k < kinds.length; k++) {
     var kind = kinds[k];
@@ -188,6 +192,12 @@ function showGuide(guide) {
   $("build-guide-description").textContent = hasDescription ? guide.description :
     "Choose a preset or a starting node to begin. Click nodes to add or remove them; hover for their effects. After exporting, add or edit the guide object in the JSON file, then import it again.";
   $("build-guide-reference").hidden = !hasDescription;
+  $("equipment-guide").open = false;
+  $("equipment-guide").hidden = !guide || !guide.equipment || !guide.equipment.trim();
+  $("equipment-guide-description").textContent = guide?.equipment || "";
+  $("ascendancy-guide").open = false;
+  $("ascendancy-guide").hidden = !guide || !guide.ascendancy || !guide.ascendancy.trim();
+  $("ascendancy-guide-description").textContent = guide?.ascendancy || "";
 }
 
 function resetPaths() {
@@ -555,7 +565,11 @@ $("preset").addEventListener("change", event => {
     if (!preset) throw new Error("preset not found");
     applyPaths(preset.paths);
     selectedPreset = id;
-    showGuide(typeof preset.description === "string" ? { title: preset.label, description: preset.description } : null);
+    showGuide(typeof preset.description === "string" ? {
+      title: preset.label, description: preset.description,
+      ...(typeof preset.equipment === "string" ? { equipment: preset.equipment } : {}),
+      ...(typeof preset.ascendancy === "string" ? { ascendancy: preset.ascendancy } : {})
+    } : null);
     $("file-status").textContent = "Preset loaded.";
   } catch (error) {
     event.target.value = selectedPreset;

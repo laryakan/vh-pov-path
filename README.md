@@ -61,6 +61,8 @@ charge ses deux parcours et sa progression. Son guide repliable en haut à
 gauche présente le point de départ, l'objectif, les choix et le gameplay
 proposés. Il reste
 affiché comme référence du preset d'origine si le parcours est modifié.
+Des conseils d'équipement et d'ascendance repliables peuvent accompagner le
+guide ; ils décrivent également le parcours d'origine après modification.
 Un guide par défaut s'affiche en l'absence de guide de parcours.
 « Réinitialiser l'arbre » efface les parcours, leur guide et les deux curseurs
 en mémoire, et revient à la vue initiale ; exportez-les d'abord si vous
@@ -111,14 +113,15 @@ Le format version 1 contient `format: "pov-path"`, `version: 1`, deux listes
 ordonnées `passive` et `asc` d'objets `{ "id": "...", "description": "..." }`,
 les positions `steps: { "passive": 0, "asc": 0 }`, `mode`, égal à
 `"passive"` ou `"asc"`, et éventuellement
-`guide: { "title": "...", "description": "..." }` pour le texte du parcours.
+`guide: { "title": "...", "description": "...", "equipment": "...", "ascendancy": "..." }`
+pour le texte du parcours ; `equipment` et `ascendancy` sont facultatifs.
 Une entrée passive peut aussi contenir `mastery: "nom exact"` pour une maîtrise
 recommandée, à choisir dans les options disponibles et implémentées du nœud.
 Une seule maîtrise peut être renseignée par nœud. Ce champ est modifiable dans
 le JSON, pas dans l'interface ; les anciens fichiers sans ce champ restent
 valides et leurs maîtrises éventuelles ne sont pas comptées.
-Les deux champs du guide sont des chaînes de texte brut ; les retours à la
-ligne de la description sont conservés. Cette description peut résumer
+Les champs du guide sont des chaînes de texte brut ; les retours à la
+ligne de la description et des conseils sont conservés. Cette description peut résumer
 l'intention du joueur et la réflexion menée avec une IA ; les suggestions
 restent à vérifier en jeu. La description d'un nœud est
 facultative. Chaque liste commence

@@ -18,13 +18,11 @@ header a { white-space: nowrap; }
 .eyebrow, .tree-top { color: #c4a66e; font-size: .7rem; font-weight: 700; letter-spacing: .14em; }
 main { display: grid; grid-template-columns: minmax(290px, 360px) minmax(0, 1fr); min-height: calc(100vh - 180px); }
 aside { padding: 14px 18px; border-right: 1px solid #34312c; }
-.ascendancy-tip { margin-bottom: 8px; border: 1px solid #b99b63; border-radius: 4px; background: #30291e; padding: 8px 10px; font-size: .85rem; }
-.ascendancy-tip h2 { color: #f0d7a2; }
-.ascendancy-tip p { margin-top: 3px; color: #e8dfcd; }
 .notice { border-left: 3px solid #b68b49; background: #27231d; padding: 8px 10px; font-size: .85rem; }
 .notice p { margin-top: 4px; color: #cfc5b2; }
 .notice summary { cursor: pointer; font-weight: bold; }
-#build-guide-description { white-space: pre-line; overflow-wrap: anywhere; }
+#build-guide-description, #equipment-guide-description, #ascendancy-guide-description { white-space: pre-line; overflow-wrap: anywhere; }
+#equipment-guide, #ascendancy-guide { margin-top: 6px; }
 .tabs { display: flex; gap: 8px; margin: 10px 0; }
 button { font: inherit; color: #e8dfcd; cursor: pointer; border: 1px solid #514a3e; background: #232426; border-radius: 4px; padding: 6px 10px; }
 button:hover:not(:disabled), button.selected { background: #57482e; border-color: #b99b63; }
