@@ -27,6 +27,7 @@ def inspect_path(entries, kind, nodes, indexes, adjacency):
         raise ValueError(f"{kind}: missing node list")
     seen = set()
     details = []
+    asc_prefix = None
     for step, entry in enumerate(entries):
         if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
             raise ValueError(f"{kind}: invalid entry at step {step}")
@@ -40,7 +41,12 @@ def inspect_path(entries, kind, nodes, indexes, adjacency):
         if node[7] & 2:
             raise ValueError(f"{kind}: hidden node {node_id}")
         if kind == "asc":
-            valid = node_id == "cls:jotun_heir:heart" if step == 0 else node_id.startswith("cls:jotun_heir:")
+            if step == 0:
+                match = re.fullmatch(r"cls:([^:]+):(.+)", node_id)
+                asc_prefix = f"cls:{match.group(1)}:" if match and node[3] == 8 else None
+                valid = asc_prefix is not None
+            else:
+                valid = asc_prefix is not None and node_id.startswith(asc_prefix)
         else:
             valid = bool(re.fullmatch(r"g[0-5]", node_id)) if step == 0 else (
                 node[4] != -1 and not node_id.startswith("cls:") and

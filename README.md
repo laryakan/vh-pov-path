@@ -6,12 +6,22 @@ ni serveur local n'est nécessaire. Le lien vers le wiki ouvre un site externe.
 
 ## Copie locale du wiki
 
-`resources/tree-data.json` est une copie de
-`https://povdb.wiki/en/passives/tree-data.json` téléchargée le 28 novembre
-2026. `resources/tree-data.js` contient les mêmes données sous forme
-JavaScript, chargées par la page pour fonctionner directement en `file://`.
-`resources/assets/icons/` contient les icônes de nœuds, cadres et illustrations
-de classes référencés par ces données, provenant de PoVDB.
+`resources/tree-data-7.0.raw.json` et `resources/classes-7.0.raw.json`
+proviennent de l'assembly local `PathOfValheiman.dll` version 7.0.0 et ont été
+générés le 3 décembre 2026. `resources/tree-data.json` est leur normalisation
+pour le planificateur local ; `resources/tree-data.js` contient exactement la
+même représentation sous forme JavaScript pour fonctionner directement en
+`file://`. Cette mise à jour ne provient pas d'un nouveau dump wiki.
+Le dump brut de l'arbre craft 7.0 est conservé dans
+`resources/craft-tree-7.0.raw.json`. Le snapshot combat précédent fourni par
+la DLL n'est pas versionné : les données 6.x ne sont plus nécessaires au
+planificateur 7.0 et restent retrouvables dans l'historique Git.
+
+`resources/assets/icons/` contient les icônes locales nécessaires au rendu.
+Les icônes 7.0 ajoutées sont extraites de l'assembly fourni ; les cadres plus
+anciens nécessaires à l'interface peuvent rester réutilisés. Les ressources
+sont attribuées au mod/PoVDB ; la licence du dépôt ne présume pas des droits
+attachés aux images.
 
 `resources/glossary.json` est une extraction textuelle locale des 303 pages
 anglaises du glossaire PoVDB, téléchargées le 28 novembre 2026 à partir du
@@ -35,15 +45,23 @@ l'arbre ni les images ; vérifier séparément les presets lors d'un changement
 des données de l'arbre.
 
 Ces copies sont figées et peuvent différer des données actuelles du wiki.
-L'arbre téléchargé indique les données du jeu 6.0.14 extraites le 16 novembre
-2026 ; ces dates ne garantissent pas la version des données à une date ultérieure.
+Le nouveau dump normalisé indique les données Path of Valheiman 7.0.0 générées
+le 3 décembre 2026. Les données restent un instantané local et doivent être
+vérifiées en jeu.
 Les ressources du wiki restent attribuées à leur source ; la licence du présent
 dépôt ne présume pas des droits attachés aux images.
 
 Les onglets séparent les passifs et l'ascendance. Le curseur avance nœud par
-nœud, et le survol ou le toucher affiche les effets. La vue des passifs montre
-aussi la progression de Jotun Heir ; son édition reste dans l'onglet
-d'ascendance. Les boutons de vue recentrent sur le nœud actuel ou le parcours. La
+nœud, et le survol ou le toucher affiche les effets. Le sélecteur
+« Ascendancy tree » permet de choisir l'une des quatorze ascendances sérialisées
+dans le dump 7.0 ; un import de preset sélectionne automatiquement la sienne.
+Elles sont placées par secteur : Dreng au sud-ouest, Warden/Fatebinder au
+nord-ouest, Seeress nord-est, Soulkeeper nord-ouest, et les spécialisations
+magiques/armes sur leurs secteurs demandés. Les positions internes viennent
+du dump ; seul le centre global est adapté pour éviter les superpositions.
+Gatesguard est mentionnée dans la localization, mais son arbre n'existe pas
+dans `classes-7.0.raw.json`, donc aucun arbre inventé n'est affiché. Les boutons de vue
+recentrent sur le nœud actuel ou le parcours. La
 molette et les boutons permettent de zoomer ; faire glisser déplace l'arbre.
 Les icônes apparaissent en zoomant. Le curseur et les boutons de navigation
 sont dans l'en-tête ; le routage et la réinitialisation sont regroupés sous
@@ -78,16 +96,19 @@ L'interface est en anglais. Pour créer un parcours, choisir dans « Starting
 node for your class » le départ correspondant à son personnage, puis cliquer
 sur un nœud : le trajet depuis les nœuds déjà prévus est ajouté automatiquement.
 Le sélecteur associe les six classes aux branches selon leurs attributs ; ce
-n'est pas une correspondance des départs vérifiée en jeu. L'onglet d'ascendance
-reste limité à Jotun Heir, dont le départ est créé automatiquement. Les
+n'est pas une correspondance des départs vérifiée en jeu. Le sélecteur
+« Ascendancy tree » permet de choisir parmi les quatorze ascendances extraites
+de 7.0 ; le point de départ propre à chaque arbre est créé automatiquement. Les
 nœuds masqués sont évités. Ceux marqués « Unimplemented » par le dump peuvent
 être traversés, comme demandé d'après une observation en jeu ; leur statut
 réel reste à vérifier.
 
-Les nœuds de type « Jewel socket » du dump sont entourés de bleu et identifiés
-au survol, même lorsque leur nom est « Path ». Une gemme insérée en jeu peut
-ajouter des effets ou modifier l'arbre ; l'outil ne choisit pas les gemmes et
-ne calcule pas leurs effets.
+Les nœuds 7.0 de type « Jewel socket » du dump sont entourés de bleu et
+identifiés au survol. L'assembly contient leurs sprites et 30 sockets, mais
+pas de catalogue exploitable qui décrive leurs rayons et modificateurs. Une
+gemme insérée en jeu peut donc ajouter des effets ou modifier des passifs dans
+une zone ; l'outil ne choisit pas encore les gemmes, ne calcule pas le rayon
+et ne simule pas leurs effets.
 
 « Shortest path » minimise la longueur du trajet depuis les nœuds reliés au
 départ, en tenant compte de la limite d'ascendance. Les nœuds déjà prévus mais
@@ -130,6 +151,17 @@ Les options `--prefer texte` et `--avoid texte` départagent les trajets de
 même longueur ; `--allow-unimplemented` autorise les nœuds ainsi marqués.
 L'outil ne choisit ni maîtrises ni ascendance, ne modifie pas le catalogue et
 ne prouve pas l'optimalité globale : valider et décrire le preset obtenu.
+
+Pour extraire une future version locale sans réseau, `python3
+scripts/extract_dotnet_resources.py --output DOSSIER ASSEMBLY.dll` extrait les
+ressources .NET. Les fichiers comprimés `PassiveTree.tree.json.gz`,
+`PassiveTree.crafttree.json.gz` et `PassiveTree.classes.json.gz` peuvent ensuite
+être décompressés. `python3 scripts/convert_pov70_data.py --tree TREE.json
+--classes CLASSES.json --resources DOSSIER --legacy RESOURCES/tree-data.json`
+normalise le combat et les 14 ascendances pour le planificateur, et copie les
+icônes réellement référencées. Passer uniquement des chemins génériques ou des
+arguments de ligne de commande : ne versionner aucun chemin machine, export
+privé ou identité du propriétaire.
 
 Le format version 1 contient `format: "pov-path"`, `version: 1`, deux listes
 ordonnées `passive` et `asc` d'objets `{ "id": "...", "description": "..." }`,

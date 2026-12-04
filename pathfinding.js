@@ -24,7 +24,7 @@ function findRoute(nodes, links, allocated, target, kind, strategy, pointLimit, 
     var node = nodes[index];
     if (selected[index]) return true;
     if (!node || (node[7] & 2)) return false;
-    if (kind === "asc") return node[0].indexOf("cls:jotun_heir:") === 0;
+    if (kind.indexOf("asc:") === 0) return node[0].indexOf(`cls:${kind.slice(4)}:`) === 0;
     return node[4] !== -1 && node[0] !== "root" && !/^g[0-5]$/.test(node[0]);
   }
   if (!eligible(target) || selected[target]) return null;

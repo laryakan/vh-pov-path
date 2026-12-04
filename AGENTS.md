@@ -41,9 +41,14 @@ les parcours comme des builds vérifiés en jeu.
   l'arbre, ses connexions et les ascendants ; il gère aussi les interactions et
   les curseurs. `pathfinding.js` calcule les ajouts et les nœuds déconnectés.
 - `resources/tree-data.json` est le dump brut de PoVDB ; la page charge sa
-  copie `resources/tree-data.js` pour fonctionner en `file://`. Les images
-  référencées sont dans `resources/assets/icons/`. Préserver l'identité des
-  données entre JSON et JavaScript lors d'une actualisation.
+  `resources/tree-data-7.0.raw.json` est le dump brut extrait de l'assembly
+  Path of Valheiman 7.0.0 ; `resources/tree-data.json` est sa normalisation
+  pour le planificateur et `resources/tree-data.js` en contient la même
+  représentation pour fonctionner en `file://`. Les images référencées sont
+  dans `resources/assets/icons/`. Préserver l'identité des données entre le
+  JSON normalisé et JavaScript lors d'une actualisation.
+- `resources/classes-7.0.raw.json` contient les quatorze ascendances 7.0
+  extraites localement. Leur sélection est indépendante de l'arbre passif.
 - `resources/glossary.json` contient le texte des pages anglaises du glossaire
   PoVDB, leurs identifiants et URL d'origine. Le consulter localement pour les
   mécaniques ; il ne fait pas partie des ressources chargées par la page. Son
@@ -66,8 +71,8 @@ les parcours comme des builds vérifiés en jeu.
   Le parcours Dreng part de `g2`, l'ascendance de
   `cls:jotun_heir:heart`. Réinitialiser efface les deux parcours en mémoire.
 - L'utilisateur choisit un des six départs du wiki pour créer un parcours.
-  L'ascendance éditable reste Jotun Heir. Les ajouts partent des nœuds reliés
-  au départ, étapes futures comprises ; ils peuvent réutiliser des nœuds
+  L'ascendance est choisie parmi les quatorze arbres 7.0. Les ajouts partent
+  des nœuds reliés au départ, étapes futures comprises ; ils peuvent réutiliser des nœuds
   déconnectés, évitent les nœuds masqués et respectent les huit points
   d'ascendance. Le mode bénéfique additionne les
   valeurs numériques positives des effets directs et accepte au plus trois
@@ -97,9 +102,9 @@ les parcours comme des builds vérifiés en jeu.
   survie, groupes, boss, etc.), contraintes de points et ordre des priorités.
   Demander les précisions qui changent réellement le parcours ; signaler les
   hypothèses restantes plutôt que les présenter comme des faits.
-- L'interface actuelle ne prend en charge que Jotun Heir pour l'ascendance.
-  Si une autre est demandée, expliquer cette limite plutôt que produire un
-  preset incompatible ou remplacer silencieusement l'ascendance demandée.
+- L'interface prend en charge les quatorze ascendances 7.0. Vérifier le préfixe
+  de classe du preset (`cls:<classe>:`) et son nœud de départ propre avant de
+  produire ou modifier un parcours.
 - Étudier les effets dans `resources/tree-data.json`, leurs conditions,
   contreparties et options de maîtrise. Distinguer les effets directs des
   choix de maîtrise à effectuer en jeu. Utiliser le dump daté comme source,
@@ -186,6 +191,14 @@ Les outils suivants utilisent uniquement les données locales et Python 3 :
   exclut strictement des noms ou effets tout en autorisant
   explicitement des exceptions nécessaires. Répéter `--exclude` et
   `--allow-node` selon le besoin ; les cibles demandées restent autorisées.
+- `python3 scripts/extract_dotnet_resources.py --output DOSSIER
+  ASSEMBLY.dll` extrait sans réseau les ressources .NET ; `--list` ne
+  nécessite pas de copie.
+- `python3 scripts/convert_pov70_data.py --tree TREE.json --classes
+  CLASSES.json --resources DOSSIER --legacy resources/tree-data.json`
+  normalise les données 7.x et copie les icônes référencées. Les dumps bruts
+  sont conservés séparément ; vérifier l'identité JSON/JavaScript après
+  conversion.
 - `python3 scripts/inspect_preset.py runic-fireblood-drengr --details` affiche
   les étapes, effets directs, maîtrises, coûts estimés et nœuds non
   implémentés. Sans `--details`, il affiche seulement les totaux.

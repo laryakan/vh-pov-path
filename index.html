@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Path of Valheiman — Passive Tree Planner</title>
   <link rel="stylesheet" href="style.css">
-  <script src="resources/tree-data.js" defer></script>
+  <script src="resources/tree-data.js?v=7.0.0-20261204-english-sectors" defer></script>
   <script src="presets/catalog.js" defer></script>
   <script src="pathfinding.js" defer></script>
   <script src="app.js" defer></script>
@@ -47,7 +47,7 @@
           <p id="ascendancy-guide-description"></p>
           <p>This advice describes the original path; edits may differ.</p>
         </details>
-        <p>Paths and class starts are untested. The wiki marks Armour (g2) unimplemented and does not connect it to Awakening.</p>
+        <p>Paths and class starts are untested. The 7.0 local dump contains hidden or limited start-to-Awakening links; verify the selected start in game.</p>
       </div>
       <div class="tabs" role="group" aria-label="Tree to display">
         <button id="passive-tab" class="selected" type="button" aria-pressed="true">Passives</button>
@@ -65,6 +65,10 @@
         <label for="start-node">Starting node for your class</label>
         <select id="start-node" disabled>
           <option value="">Choose your starting node</option>
+        </select>
+        <label for="start-ascendancy">Ascendancy tree</label>
+        <select id="start-ascendancy" disabled>
+          <option value="">Choose an ascendancy</option>
         </select>
         <section class="route-settings" aria-labelledby="routing-title">
           <p class="eyebrow" id="routing-title">AUTOMATIC ROUTING</p>
@@ -94,7 +98,7 @@
       <details class="notes">
         <summary>How to use the tree</summary>
         <p>Choose your starting node, then click nodes to add or remove them. Disconnected nodes remain in your path and are listed on the right so you can reconnect them. Hover for effects; drag and scroll to navigate.</p>
-        <p>The Passives view also shows Jotun Heir progress. Use the Ascendancy tab to edit that path.</p>
+        <p>The Passives view also shows the selected ascendancy progress. Use the Ascendancy tab and selector to choose among the 14 local 7.0 trees.</p>
         <p>Each recorded mastery costs an extra passive point. The estimate assumes it is taken when its node is reached; unrecorded choices are not counted.</p>
         <p>Jewel sockets are outlined in blue. Insert jewels in game; their effects are not calculated. Wiki nodes marked unimplemented can be routed through, but should be verified in game.</p>
         <p>Routing starts from connected nodes, including future steps. The beneficial route sums numeric bonuses and allows the selected maximum detour of two or three nodes; it is not a build optimizer.</p>
@@ -126,6 +130,6 @@
       <div class="legend"><span><i class="gold"></i> Reached</span><span><i class="future"></i> Planned</span><span><i class="broken"></i> Disconnected</span><span><i class="socket"></i> Jewel socket</span><span><i class="search-match"></i> Search match</span><span><i></i> Other node</span></div>
     </section>
   </main>
-  <footer>Data: <a href="https://povdb.wiki/en/passives/tree/">PoVDB</a> · Local snapshot downloaded 2026-11-28. Guide based on game version 6.0.14, extracted 2026-11-16.</footer>
+  <footer>Data: Path of Valheiman / <a href="https://povdb.wiki/en/passives/tree/">PoVDB</a> · Local 7.0.0 assembly snapshot generated 2026-12-03.</footer>
 </body>
 </html>

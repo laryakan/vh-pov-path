@@ -1,12 +1,12 @@
 "use strict";
 
 const CLASS_BY_BRANCH = {
-  "Intelligence": "Seidman",
-  "Intelligence and Strength": "Warden",
-  "Strength": "Dreng",
-  "Strength and Dexterity": "Armsman",
-  "Dexterity": "Wanderer",
-  "Dexterity and Intelligence": "Trickster"
+  "Eitr": "Seidman",
+  "Steel": "Warden",
+  "War": "Dreng",
+  "Flesh": "Armsman",
+  "Wind": "Wanderer",
+  "Toil": "Trickster"
 };
 const $ = id => document.getElementById(id);
 const canvas = $("tree");
@@ -17,6 +17,7 @@ let steps = { passive: 0, asc: 0 };
 let camera = { x: 0, y: 0, scale: 1 };
 let drag = null;
 let selectedPreset = "";
+let selectedAscendancy = "jotun_heir";
 let currentGuide = null;
 let importSequence = 0;
 let disconnectedByMode = { passive: [], asc: [] };
@@ -115,6 +116,11 @@ function deserializePaths(payload, nodes, links, getIndex) {
     }
     var seen = Object.create(null);
     var plan = [];
+    var ascMatch = kind === "asc" && entries[0] ? /^cls:([^:]+):/.exec(entries[0].id) : null;
+    var ascPrefix = ascMatch ? `cls:${ascMatch[1]}:` : null;
+    var ascStart = kind === "asc"
+      ? data?.classes?.find(item => ascPrefix === `cls:${item.id}:`)?.startId || "heart"
+      : null;
     for (var i = 0; i < entries.length; i++) {
       var entry = entries[i];
       if (!entry || typeof entry.id !== "string" ||
@@ -129,11 +135,11 @@ function deserializePaths(payload, nodes, links, getIndex) {
            !masteryOptions(nodes[index]).includes(entry.mastery))) {
         throw new Error("invalid mastery: " + entry.id);
       }
-      if (kind === "asc" ? entry.id.indexOf("cls:jotun_heir:") !== 0 : nodes[index][4] === -1) {
+      if (kind === "asc" ? !ascPrefix || entry.id.indexOf(ascPrefix) !== 0 : nodes[index][4] === -1) {
         throw new Error("node belongs to the wrong tree: " + entry.id);
       }
       if (i === 0) {
-        if (kind === "asc" ? entry.id !== "cls:jotun_heir:heart" : !/^g[0-5]$/.test(entry.id)) {
+        if (kind === "asc" ? entry.id !== `${ascPrefix}${ascStart}` : !/^g[0-5]$/.test(entry.id)) {
           throw new Error("invalid starting node: " + entry.id);
         }
       } else {
@@ -188,6 +194,8 @@ function applyPaths(payload) {
   plans = imported.plans;
   steps = imported.steps;
   $("start-node").value = data.nodes[plans.passive[0].index][0];
+  selectedAscendancy = data.nodes[plans.asc[0].index][0].split(":")[1];
+  $("start-ascendancy").value = selectedAscendancy;
   showGuide(imported.guide);
   setMode(imported.mode);
 }
@@ -237,7 +245,8 @@ async function importPaths(file) {
 
 function startPath(id) {
   const start = byId.get(id);
-  const asc = byId.get("cls:jotun_heir:heart");
+  const ascClass = data.classes.find(item => item.id === selectedAscendancy);
+  const asc = byId.get(`cls:${selectedAscendancy}:${ascClass?.startId || "heart"}`);
   if (start === undefined || asc === undefined) {
     $("file-status").textContent = "Starting node is not available in the wiki data.";
     $("start-node").value = "";
@@ -245,8 +254,8 @@ function startPath(id) {
   }
   importSequence++;
   plans = {
-    passive: [{ index: start, description: "Starting node. Verify it in game: the wiki marks it as unimplemented." }],
-    asc: [{ index: asc, description: "Jotun Heir starting node. Ascendancy points are separate." }]
+    passive: [{ index: start, description: "Starting node. Verify it in game: the 7.0 dump hides or limits its Awakening connection." }],
+    asc: [{ index: asc, description: "Ascendancy starting node. Ascendancy points are separate." }]
   };
   steps = { passive: 0, asc: 0 };
   selectedPreset = "";
@@ -279,7 +288,8 @@ function editNode(index, reconnect = false) {
     const planned = plan.map(item => item.index);
     const remaining = mode === "asc" ? 9 - plan.length : data.nodes.length;
     const route = findRoute(data.nodes, adjacency, connected.map(item => item.index), index,
-      mode, $("route-strategy").value, limit, planned, remaining,
+      mode === "asc" ? `asc:${selectedAscendancy}` : "passive",
+      $("route-strategy").value, limit, planned, remaining,
       Number($("route-detour").value));
     if (!route) {
       $("file-status").textContent = mode === "asc"
@@ -340,14 +350,15 @@ function setMode(nextMode) {
   $("asc-tab").classList.toggle("selected", mode === "asc");
   $("passive-tab").setAttribute("aria-pressed", String(mode === "passive"));
   $("asc-tab").setAttribute("aria-pressed", String(mode === "asc"));
-  $("tree-label").textContent = mode === "passive" ? "PASSIVE TREE" : "ASCENDANCY · JOTUN HEIR";
+  const ascClass = data.classes.find(item => item.id === selectedAscendancy);
+  $("tree-label").textContent = mode === "passive" ? "PASSIVE TREE" : `ASCENDANCY · ${(ascClass?.name || selectedAscendancy).toUpperCase()}`;
   visible = new Set(data.nodes.map((node, index) => {
-    if (mode === "asc") return node[0].startsWith("cls:jotun_heir:") ? index : -1;
+    if (mode === "asc") return node[0].startsWith(`cls:${selectedAscendancy}:`) ? index : -1;
     return index;
   }).filter(index => index !== -1));
   updateSearchStatus();
   $("tooltip").hidden = true;
-  fit(mode === "passive" || !plans[mode].length);
+  fit(mode === "passive" || mode === "asc" || !plans[mode].length);
   update();
 }
 
@@ -410,6 +421,7 @@ function update() {
   $("export-button").disabled = !plans.passive.length || !plans.asc.length ||
     !!disconnectedByMode.passive.length || !!disconnectedByMode.asc.length;
   $("start-node").disabled = !!plans.passive.length;
+  $("start-ascendancy").disabled = !!plans.asc.length;
   draw();
 }
 
@@ -419,7 +431,7 @@ function fit(allTree = false) {
   const ys = nodes.map(node => -node[2]);
   if (allTree) {
     for (const ring of data.classes || []) {
-      if (mode === "asc" && ring.name !== "Jotun Heir") continue;
+      if (mode === "asc" && ring.id !== selectedAscendancy) continue;
       xs.push(ring.x - ring.r, ring.x + ring.r);
       ys.push(-ring.y - ring.r, -ring.y + ring.r + 150);
     }
@@ -452,7 +464,7 @@ function draw() {
     }
   }
   for (const ring of data.classes || []) {
-    if (mode === "asc" && ring.name !== "Jotun Heir") continue;
+    if (mode === "asc" && ring.id !== selectedAscendancy) continue;
     ctx.save();
     ctx.beginPath();
     ctx.arc(ring.x, -ring.y, ring.r, 0, Math.PI * 2);
@@ -629,6 +641,23 @@ $("reset").addEventListener("click", resetPaths);
 $("start-node").addEventListener("change", event => {
   if (event.target.value) startPath(event.target.value);
 });
+$("start-ascendancy").addEventListener("change", event => {
+  selectedAscendancy = event.target.value;
+  if (!selectedAscendancy || !plans) return;
+  const ascClass = data.classes.find(item => item.id === selectedAscendancy);
+  const asc = byId.get(`cls:${selectedAscendancy}:${ascClass?.startId || "heart"}`);
+  if (asc === undefined) {
+    event.target.value = "";
+    $("file-status").textContent = "Ascendancy is not available in the local data.";
+    return;
+  }
+  if (plans.asc.length) {
+    plans.asc = [{ index: asc, description: "Ascendancy starting node. Ascendancy points are separate." }];
+    steps.asc = 0;
+  }
+  if (mode === "asc") setMode("asc");
+  else update();
+});
 $("preset").addEventListener("change", event => {
   importSequence++;
   const id = event.target.value;
@@ -732,9 +761,18 @@ try {
     option.textContent = `${CLASS_BY_BRANCH[branch] || branch} / ${branch} — ${data.nodes[index][5]} (${id})`;
     $("start-node").append(option);
   }
+  for (const item of data.classes || []) {
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.name;
+    $("start-ascendancy").append(option);
+  }
+  $("start-ascendancy").value = selectedAscendancy;
   $("preset").disabled = false;
   $("reset").disabled = false;
-  $("status").textContent = "Local PoVDB snapshot loaded. Check paths in game.";
+  $("start-ascendancy").disabled = !!plans?.asc.length;
+  const generated = data.meta?.generated ? `, generated ${data.meta.generated.slice(0, 10)}` : "";
+  $("status").textContent = `Local Path of Valheiman data loaded${generated}. Check paths in game.`;
   setMode("passive");
 } catch (error) {
   $("status").textContent = `Could not load the tree: ${error.message}. Check the local resources.`;

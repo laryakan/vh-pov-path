@@ -1,16 +1,66 @@
 # Notes de conception — presets Drengr
 
+## Mise à jour Path of Valheiman 7.0
+
+Les données 7.0 ont été extraites localement de l'assembly fourni, sans accès
+wiki. Le dump contient 4 346 nœuds combat, 1 047 nœuds craft, 30 sockets et
+14 ascendances. Les presets ont été remis sur ce graphe : leurs identifiants
+et connexions restent valides, toutes les maîtrises sont encore présentes,
+mais les descriptions ont été régénérées depuis les effets 7.0.
+
+Changements importants pour les parcours :
+
+- Breath of Embers passe à 5 % de dégâts physiques en feu supplémentaire
+  (plus 6 % avec Molten Strike), au lieu de 15 % dans le snapshot précédent.
+- Ember of the Maul passe à 9 % des dégâts contondants en feu, et conserve le
+  multiplicateur ×0,55 de stagger.
+- Les petits nœuds Armour and Rune Shield donnent désormais 4 de rune shield,
+  pas 8. Le guide privilégie donc les notables proches et les gains relatifs
+  d'armure plutôt que d'additionner les anciennes valeurs.
+- Les 14 ascendances sont disponibles séparément. Jotun Heir garde ses
+  identifiants, mais le visualiseur accepte désormais toute classe dont le
+  nœud de départ diffère, y compris Soulkeeper (`start_1`).
+- Placement visuel des ascendances : Jotun Heir/Berserker/Mead Jarl au
+  sud-ouest ; Steelskaldr/Fatebinder/Soulkeeper au nord-ouest ;
+  Element Weaver/Storm Lord au nord ; Seeress/Serpent Keeper au nord-est ;
+  Dusk Marksman au sud-est ; Arena Spearman/Phantom/Siege Master au sud. Les
+  coordonnées internes de chaque arbre restent celles du dump 7.0 ; seul le
+  centre global est déplacé pour éviter les superpositions des 14 classes.
+- Les noms et options russes du dump sont remplacés par les traductions anglaises
+  embarquées dans `PassiveTree.loc.english.txt`, notamment pour toutes les
+  nouvelles ascendances, leurs nœuds et leurs maîtrises.
+- Le convertisseur vérifie explicitement qu'aucun caractère cyrillique ne reste
+  dans un nœud d'ascendance ou son HTML. La sortie JavaScript est régénérée
+  avec la même donnée et le script de page utilise un paramètre `?v=7.0.0`
+  pour éviter qu'un navigateur reprenne un ancien `tree-data.js`.
+- La localization mentionne aussi Gatesguard, mais le fichier de classes 7.0
+  fourni par la DLL ne contient aucun arbre Gatesguard (nœuds, départ ou
+  connexions). Aucun placeholder jouable n'est inventé ; son emplacement entre
+  Drengr et Warden sera calculé dès qu'une définition complète existe.
+- Secteurs écran retenus : Drengr en sud-ouest ; Warden (Steelskaldr,
+  Fatebinder, Soulkeeper) au nord-ouest ; Storm Lord, Element Weaver et Seeress
+  au nord ; Serpent Keeper au nord-est ; Dusk Marksman au sud-est ; Arena
+  Spearman, Phantom et Siege Master au sud. Les coordonnées internes restent
+  celles du dump, seul le centre de classe est déplacé.
+- Les sockets sont visibles mais les effets de rayon des gemmes ne sont pas
+  encore simulés : la DLL contient les images et les sockets, pas un catalogue
+  7.0 exploitable de leurs règles. L'outil ne doit donc pas prétendre calculer
+  le gain d'une gemme.
+
+Le routage au clic est de nouveau exposé dans « Automatic routing » : plus
+court ou plus bénéfique, avec un détour maximum réglable à deux ou trois nœuds.
+
 ## Objet et limites
 
 Ce document garde les raisonnements, compromis, constats et questions encore
 à vérifier pour les deux presets Drengr. Il décrit des parcours indicatifs :
 ce n'est ni un résultat testé en jeu ni une garantie d'optimalité.
 
-Les deux presets partent de `g2` avec Jotun Heir. Le dump local signale ce
-départ comme non implémenté sans établir sa liaison avec Awakening. Les effets
-ci-dessous viennent de `resources/tree-data.json` et
-`resources/glossary.json`, correspondant au jeu 6.0.14 extrait le 16 novembre
-2026. Les exports JSON existants ne suivent pas automatiquement les futures
+Les deux presets partent de `g2` avec Jotun Heir. Le dump 7.0 masque ou limite
+sa liaison avec Awakening. Les effets de l'arbre viennent du snapshot 7.0,
+tandis que `resources/glossary.json` reste l'instantané wiki 6.0.14 du
+28 novembre 2026 et sert uniquement de contexte sur les anciennes mécaniques.
+Les exports JSON existants ne suivent pas automatiquement les futures
 modifications du catalogue.
 
 ## Principes communs
@@ -127,11 +177,12 @@ vie physique. Budget : 289 nœuds passifs + 11 maîtrises = 300 points, plus
 
 ### Choix principaux
 
-- Heavy Grip étape 14, Shield Charge étape 19, Ready Answer étape 29 et
-  Ground Strike étape 39.
+- Seidr Confluence étape 9, Runeforged Aegis étape 13, Heavy Grip étape 28,
+  Shield Charge étape 33, Ready Answer étape 51, Blood for Blood étape 56 et
+  Ground Strike étape 77.
 - Quick riposte donne de la récupération après parade ; Blood for Blood,
-  Draught of Another's Life, Battle Hunger, Thirst to Survive et Blood Mead
-  soutiennent le vol de vie physique.
+  Sip of Life et Battle Hunger soutiennent le vol de vie physique sans détour
+  de fin de parcours.
 - Ground Strike transforme l'alternative de l'épée en slam. La règle locale
   convertit la moitié du tranchant et du perforant en contondant et perd
   l'autre moitié ; le contondant, l'élémentaire et les autres dégâts restent
@@ -160,11 +211,11 @@ vie physique. Budget : 289 nœuds passifs + 11 maîtrises = 300 points, plus
   shield avec les attributs. Les branches de Forged Inscription, Armour and
   Rune Shield, Tempered by Scars et Old Drengr's Armour remplacent les longues
   boucles de régénération tardive ou les petits bonus dispersés.
-- Rising Thrill et Shield Riposte remplacent la spécialisation arbalète du
-  preset. Les deux donnent +20 % de gain d'adrénaline sur leurs conditions
+- Rising Thrill et Shield Riposte donnent +20 % de gain d'adrénaline sur leurs conditions
   respectives : coups consécutifs récemment et bloc récemment. Le rôle est de
   rendre les trinkets vanilla plus fréquents, sans supposer leur disponibilité,
-  leur coût ni leur cooldown exacts.
+  leur coût ni leur cooldown exacts. L'arbalète reste un bloc court et précoce
+  après la branche trinket ; elle n'est plus repoussée à la fin.
 - Gap in the Mail est ajouté. Avec Jarl's Verdict, le build obtient 60 %
   d'augmentation de chance critique avec l'épée. Attention : ce sont des
   augmentations relatives, pas 60 points de pourcentage. Une épée de base
@@ -172,8 +223,9 @@ vie physique. Budget : 289 nœuds passifs + 11 maîtrises = 300 points, plus
   actuelles d'épée, génériques et d'attaque chargée, l'estimation indicative
   est nettement plus élevée mais reste loin de 100 %, sans données réelles de
   l'arme ou d'un affixe. Le plafond local est 100 %.
-- Les sockets `c3_3_5`, `c3_2_5`, `g3_r_3` et `c3_0_5` sont signalés non
-  implémentés. Leur utilisation reste une hypothèse à vérifier.
+- Les sockets `c3_2_5`, `g3_r_3` et `g1_r_3` sont marqués comme dédiés ou
+  traversés dans le dump. Le détour Jump a été supprimé ; Decisive Swing reste
+  joignable par le connecteur minimal vers `sp3_5`.
 
 ### Questions à vérifier en jeu
 
