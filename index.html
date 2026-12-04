@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Path of Valheiman — Passive Tree Planner</title>
   <link rel="stylesheet" href="style.css">
-  <script src="resources/tree-data.js?v=7.0.0-20261204-english-sectors" defer></script>
+  <script src="resources/tree-data.js?v=7.0.3" defer></script>
   <script src="presets/catalog.js" defer></script>
   <script src="pathfinding.js" defer></script>
   <script src="app.js" defer></script>
@@ -58,6 +58,11 @@
         <h2 id="step-title">Loading…</h2>
         <p id="step-description" aria-live="polite" tabindex="0"></p>
         <p id="point-count"></p>
+        <details id="respec-guide" hidden>
+          <summary id="respec-guide-title">Respec progression</summary>
+          <div id="respec-guide-content"></div>
+        </details>
+        <div id="respec-markers" class="respec-markers" aria-label="Respec milestones" hidden></div>
         <label for="preset">Preset</label>
         <select id="preset" disabled>
           <option value="">No preset selected</option>
@@ -130,6 +135,6 @@
       <div class="legend"><span><i class="gold"></i> Reached</span><span><i class="future"></i> Planned</span><span><i class="broken"></i> Disconnected</span><span><i class="socket"></i> Jewel socket</span><span><i class="search-match"></i> Search match</span><span><i></i> Other node</span></div>
     </section>
   </main>
-  <footer>Data: Path of Valheiman / <a href="https://povdb.wiki/en/passives/tree/">PoVDB</a> · Local 7.0.0 assembly snapshot generated 2026-12-03.</footer>
+  <footer>Data: Path of Valheiman / <a href="https://povdb.wiki/en/passives/tree/">PoVDB</a> · Local 7.0.3 assembly snapshot generated 2026-12-04.</footer>
 </body>
 </html>

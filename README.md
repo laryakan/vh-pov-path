@@ -7,8 +7,8 @@ ni serveur local n'est nécessaire. Le lien vers le wiki ouvre un site externe.
 ## Copie locale du wiki
 
 `resources/tree-data-7.0.raw.json` et `resources/classes-7.0.raw.json`
-proviennent de l'assembly local `PathOfValheiman.dll` version 7.0.0 et ont été
-générés le 3 décembre 2026. `resources/tree-data.json` est leur normalisation
+proviennent de l'assembly local `PathOfValheiman.dll` version 7.0.3 et ont été
+générés le 4 décembre 2026. `resources/tree-data.json` est leur normalisation
 pour le planificateur local ; `resources/tree-data.js` contient exactement la
 même représentation sous forme JavaScript pour fonctionner directement en
 `file://`. Cette mise à jour ne provient pas d'un nouveau dump wiki.
@@ -45,23 +45,26 @@ l'arbre ni les images ; vérifier séparément les presets lors d'un changement
 des données de l'arbre.
 
 Ces copies sont figées et peuvent différer des données actuelles du wiki.
-Le nouveau dump normalisé indique les données Path of Valheiman 7.0.0 générées
-le 3 décembre 2026. Les données restent un instantané local et doivent être
+Le nouveau dump normalisé indique les données Path of Valheiman 7.0.3 générées
+le 4 décembre 2026. Les données restent un instantané local et doivent être
 vérifiées en jeu.
 Les ressources du wiki restent attribuées à leur source ; la licence du présent
 dépôt ne présume pas des droits attachés aux images.
 
 Les onglets séparent les passifs et l'ascendance. Le curseur avance nœud par
 nœud, et le survol ou le toucher affiche les effets. Le sélecteur
-« Ascendancy tree » permet de choisir l'une des quatorze ascendances sérialisées
-dans le dump 7.0 ; un import de preset sélectionne automatiquement la sienne.
-Elles sont placées par secteur : Dreng au sud-ouest, Warden/Fatebinder au
-nord-ouest, Seeress nord-est, Soulkeeper nord-ouest, et les spécialisations
-magiques/armes sur leurs secteurs demandés. Les positions internes viennent
+« Ascendancy tree » permet de choisir l'une des quinze ascendances sérialisées
+dans le dump 7.0.3 ; un import de preset sélectionne automatiquement la sienne.
+Elles sont placées par classe : Dreng au sud-ouest, Warden (Steelskaldr,
+Fatebinder) au nord-ouest, Gatesguard sur l'axe ouest, Seidman (Storm Lord,
+Element Weaver, Seeress) au nord, Trickster (Serpent Keeper, Soulkeeper) au
+nord-est, Dusk Marksman au sud-est et les Armsman au sud. Les positions internes viennent
 du dump ; seul le centre global est adapté pour éviter les superpositions.
-Gatesguard est mentionnée dans la localization, mais son arbre n'existe pas
-dans `classes-7.0.raw.json`, donc aucun arbre inventé n'est affiché. Les boutons de vue
+Gatesguard est complète dans le dump 7.0.3. Les boutons de vue
 recentrent sur le nœud actuel ou le parcours. La
+Les ascendances dont `access` vaut `subscription` portent le badge discret
+« EARLY ACCESS » : Steelskaldr, Storm Lord, Phantom, Siege Master, Gatesguard
+et Soulkeeper. Ce badge est informatif et ne bloque pas le routage.
 molette et les boutons permettent de zoomer ; faire glisser déplace l'arbre.
 Les icônes apparaissent en zoomant. Le curseur et les boutons de navigation
 sont dans l'en-tête ; le routage et la réinitialisation sont regroupés sous
@@ -97,8 +100,8 @@ node for your class » le départ correspondant à son personnage, puis cliquer
 sur un nœud : le trajet depuis les nœuds déjà prévus est ajouté automatiquement.
 Le sélecteur associe les six classes aux branches selon leurs attributs ; ce
 n'est pas une correspondance des départs vérifiée en jeu. Le sélecteur
-« Ascendancy tree » permet de choisir parmi les quatorze ascendances extraites
-de 7.0 ; le point de départ propre à chaque arbre est créé automatiquement. Les
+« Ascendancy tree » permet de choisir parmi les quinze ascendances extraites
+de 7.0.3 ; le point de départ propre à chaque arbre est créé automatiquement. Les
 nœuds masqués sont évités. Ceux marqués « Unimplemented » par le dump peuvent
 être traversés, comme demandé d'après une observation en jeu ; leur statut
 réel reste à vérifier.
@@ -158,7 +161,7 @@ ressources .NET. Les fichiers comprimés `PassiveTree.tree.json.gz`,
 `PassiveTree.crafttree.json.gz` et `PassiveTree.classes.json.gz` peuvent ensuite
 être décompressés. `python3 scripts/convert_pov70_data.py --tree TREE.json
 --classes CLASSES.json --resources DOSSIER --legacy RESOURCES/tree-data.json`
-normalise le combat et les 14 ascendances pour le planificateur, et copie les
+normalise le combat et les 15 ascendances pour le planificateur, et copie les
 icônes réellement référencées. Passer uniquement des chemins génériques ou des
 arguments de ligne de commande : ne versionner aucun chemin machine, export
 privé ou identité du propriétaire.
@@ -197,6 +200,17 @@ Exemple de guide à intégrer dans un profil JSON :
 Les parcours sont indicatifs et non testés en jeu : contrôlez les prérequis,
 notamment le départ et les choix de maîtrise, qui ne sont pas alloués par
 l'outil. Les données du wiki ne relient pas Awakening au départ « Armour »,
+Le budget imposé pour la 7.0.3 est de 170 points passifs, maîtrises comprises,
+plus huit points d'ascendance séparés. L'import refuse un parcours passif qui
+dépasse cette limite. Les données du wiki ne relient pas Awakening au départ « Armour »,
+
+Le format optionnel `respecs` documente une progression en plusieurs
+allocations. Chaque phase contient un seuil `atPoints`, une liste `refund`
+de nœuds à rembourser et une liste `replaceWith` de cibles à reprendre. Dans
+l'interface, aucun anneau de respec n'est affiché automatiquement : cliquer
+un jalon montre uniquement cette phase, avec retraits orange et ajouts verts.
+Le JSON final reste le parcours actuellement alloué. Elles ne
+doivent pas être interprétées comme un historique automatique de clics. Les données du wiki ne relient pas Awakening au départ « Armour »,
 marqué non implémenté ; ce départ doit donc être vérifié en jeu. Les nœuds
 marqués non implémentés restent traversables mais demandent aussi vérification.
 Une option de maîtrise

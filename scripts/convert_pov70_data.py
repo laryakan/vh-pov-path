@@ -198,6 +198,7 @@ def class_nodes(classes):
         "asc-berserker": "Berserker",
         "asc-mead-reaver": "Mead Jarl",
         "asc-forge-master": "Steelskaldr",
+        "asc-gatesguard": "Gatesguard",
         "asc-marksman-draft": "Dusk Marksman",
         "asc-venom-keeper": "Serpent Keeper",
         "asc-storm-lord": "Storm Lord",
@@ -212,10 +213,9 @@ def class_nodes(classes):
     radius = 5300.0
     screen_angles = {
         "jotun_heir": 135, "asc-berserker": 150, "asc-mead-reaver": 165,
-        "asc-forge-master": 195, "asc-link-warden": 215,
-        "asc-soulkeeper": 235,
+        "asc-gatesguard": 180, "asc-forge-master": 200, "asc-link-warden": 220,
         "asc-storm-lord": 255, "asc-elementalist": 270, "asc-seeress": 285,
-        "asc-venom-keeper": 315, "asc-marksman-draft": 45,
+        "asc-venom-keeper": 315, "asc-soulkeeper": 335, "asc-marksman-draft": 45,
         "asc-gladiator-concept": 70, "asc-phantom": 90,
         "asc-ballista-master": 110,
     }
@@ -245,6 +245,8 @@ def class_nodes(classes):
             "id": item["id"], "name": english_names.get(item["id"], item["name"]),
             "startId": next((node["id"] for node in item.get("nodes", [])
                              if node.get("role") == "start"), "heart"),
+            "access": item.get("access", "common"),
+            "status": item.get("status", ""),
             "x": cx, "y": cy, "r": 570.8,
             "art": f"../../assets/icons/v2.icon.classart.{art_reference}-512.png",
             "href": "",
@@ -272,6 +274,9 @@ def translate_classes(classes, strings):
         item["name"] = strings.get(f"@class.{class_id}.name", item["name"])
         for node in item.get("nodes", []):
             node["name"] = strings.get(f"@class.{class_id}.{node['id']}", node["name"])
+            extra_key = f"@class.{class_id}.{node['id']}.extra"
+            node["extra"] = strings.get(extra_key, "")
+            node["prompt"] = ""
             for option in node.get("options") or []:
                 option["name"] = strings.get(option["name"], option["name"])
 

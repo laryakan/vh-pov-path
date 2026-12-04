@@ -40,6 +40,14 @@ select { width: 100%; font: inherit; color: #e8dfcd; background: #232426; border
 .progress #point-count { margin-top: 4px; color: #d6bd89; }
 .route-settings { margin-top: 10px; font-size: .85rem; }
 .route-settings summary { cursor: pointer; }
+#respec-guide { margin: 8px 0; padding-top: 6px; border-top: 1px solid #3d3b34; }
+#respec-guide-content p { margin-top: 6px; }
+.respec-refund { color: #d9a15f; }
+.respec-replace { color: #8ed5ac; }
+.respec-markers { display: flex; gap: 5px; margin: 8px 0 4px; }
+.respec-markers button { flex: 1; padding: 4px 2px; font-size: .75rem; }
+.respec-markers button.reached { border-color: #7c6c42; color: #d6bd89; }
+.respec-markers button.active { border-color: #78d7a5; color: #bce9ce; background: #26352d; }
 label { display: flex; justify-content: space-between; font-size: .85rem; margin-top: 8px; }
 input[type=range] { width: 100%; accent-color: #d3ae69; margin: 6px 0; }
 .actions { display: flex; gap: 8px; }

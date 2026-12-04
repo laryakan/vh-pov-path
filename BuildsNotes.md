@@ -3,8 +3,8 @@
 ## Mise à jour Path of Valheiman 7.0
 
 Les données 7.0 ont été extraites localement de l'assembly fourni, sans accès
-wiki. Le dump contient 4 346 nœuds combat, 1 047 nœuds craft, 30 sockets et
-14 ascendances. Les presets ont été remis sur ce graphe : leurs identifiants
+wiki. Le dump 7.0.3 contient 4 343 nœuds combat, 1 047 nœuds craft, 30 sockets et
+15 ascendances. Les presets ont été remis sur ce graphe : leurs identifiants
 et connexions restent valides, toutes les maîtrises sont encore présentes,
 mais les descriptions ont été régénérées depuis les effets 7.0.
 
@@ -17,29 +17,31 @@ Changements importants pour les parcours :
 - Les petits nœuds Armour and Rune Shield donnent désormais 4 de rune shield,
   pas 8. Le guide privilégie donc les notables proches et les gains relatifs
   d'armure plutôt que d'additionner les anciennes valeurs.
-- Les 14 ascendances sont disponibles séparément. Jotun Heir garde ses
+- Les 15 ascendances sont disponibles séparément. Jotun Heir garde ses
   identifiants, mais le visualiseur accepte désormais toute classe dont le
   nœud de départ diffère, y compris Soulkeeper (`start_1`).
 - Placement visuel des ascendances : Jotun Heir/Berserker/Mead Jarl au
-  sud-ouest ; Steelskaldr/Fatebinder/Soulkeeper au nord-ouest ;
-  Element Weaver/Storm Lord au nord ; Seeress/Serpent Keeper au nord-est ;
+  sud-ouest ; Gatesguard à l'ouest ; Steelskaldr/Fatebinder au nord-ouest ;
+  Storm Lord/Element Weaver/Seeress au nord ; Serpent Keeper/Soulkeeper au nord-est ;
   Dusk Marksman au sud-est ; Arena Spearman/Phantom/Siege Master au sud. Les
   coordonnées internes de chaque arbre restent celles du dump 7.0 ; seul le
-  centre global est déplacé pour éviter les superpositions des 14 classes.
+  centre global est déplacé pour éviter les superpositions des 15 classes.
 - Les noms et options russes du dump sont remplacés par les traductions anglaises
   embarquées dans `PassiveTree.loc.english.txt`, notamment pour toutes les
   nouvelles ascendances, leurs nœuds et leurs maîtrises.
 - Le convertisseur vérifie explicitement qu'aucun caractère cyrillique ne reste
   dans un nœud d'ascendance ou son HTML. La sortie JavaScript est régénérée
-  avec la même donnée et le script de page utilise un paramètre `?v=7.0.0`
+  avec la même donnée et le script de page utilise un paramètre `?v=7.0.3`
   pour éviter qu'un navigateur reprenne un ancien `tree-data.js`.
 - La localization mentionne aussi Gatesguard, mais le fichier de classes 7.0
-  fourni par la DLL ne contient aucun arbre Gatesguard (nœuds, départ ou
-  connexions). Aucun placeholder jouable n'est inventé ; son emplacement entre
-  Drengr et Warden sera calculé dès qu'une définition complète existe.
+  était absent en 7.0.0 mais il est complet en 7.0.3. Son champ `sub` indique
+  explicitement « Warden · SI », bien que la note de design mentionne un
+  prototype magique. Il est donc classé **Warden**, placé entre le secteur
+  Drengr sud-ouest et Warden nord-ouest, et traduit intégralement en anglais.
 - Secteurs écran retenus : Drengr en sud-ouest ; Warden (Steelskaldr,
-  Fatebinder, Soulkeeper) au nord-ouest ; Storm Lord, Element Weaver et Seeress
-  au nord ; Serpent Keeper au nord-est ; Dusk Marksman au sud-est ; Arena
+  Fatebinder) au nord-ouest ; Gatesguard à l'ouest entre les deux ; Storm Lord,
+  Element Weaver et Seeress au nord ; Trickster (Serpent Keeper, Soulkeeper)
+  au nord-est ; Dusk Marksman au sud-est ; Arena
   Spearman, Phantom et Siege Master au sud. Les coordonnées internes restent
   celles du dump, seul le centre de classe est déplacé.
 - Les sockets sont visibles mais les effets de rayon des gemmes ne sont pas
@@ -49,6 +51,224 @@ Changements importants pour les parcours :
 
 Le routage au clic est de nouveau exposé dans « Automatic routing » : plus
 court ou plus bénéfique, avec un détour maximum réglable à deux ou trois nœuds.
+
+### Ascendances 7.0.3 par classe
+
+Le champ `sub` du dump 7.0.3 classe explicitement :
+
+| Classe de départ | Ascendances |
+| --- | --- |
+| **Dreng · STR** | Jotun Heir, Berserker, Mead Jarl |
+| **Warden · SI** | Steelskaldr, Fatebinder, Gatesguard |
+| **Seidman · INT** | Storm Lord, Element Weaver, Seeress |
+| **Trickster · DI** | Serpent Keeper, Soulkeeper |
+| **Wanderer · DEX** | Dusk Marksman |
+| **Armsman · SD** | Arena Spearman, Phantom, Siege Master |
+
+Gatesguard est officiellement Warden malgré son thème d'étrier runique,
+de sorts et de bouclier. Seeress est officiellement Seidman et Soulkeeper
+officiellement Trickster. Cette classification n'est donc pas une inférence.
+
+Le champ `access` du dump 7.0.3 marque en early access (`subscription`) :
+**Steelskaldr, Storm Lord, Phantom, Siege Master, Gatesguard et Soulkeeper**.
+Le planificateur les affiche avec un petit badge discret « EARLY ACCESS » dans
+leur anneau. C'est un indicateur d'accès du mod, pas un état de déblocage du
+profil du joueur, donc leur arbre reste consultable et planifiable.
+
+### Recommandation de nouveau preset hybride
+
+#### Épée une main ou deux mains avec Heavy Grip
+
+Pour le profil Warden recherché, l'épée **deux mains portée avec Heavy Grip**
+est le meilleur point de départ :
+
+- elle conserve le bouclier, donc Ready Answer, Quick Riposte, Tempered Guard,
+  le bloc et l'aura Guarding Pulse restent disponibles ;
+- elle bénéficie à la fois des bonus `TwoHanded` (Giant's Grip, Two Steady
+  Hands, etc.) et des bonus `Swords` (Scarlet Flourish, Loyalty to the Sword,
+  Iron Song, Gap in the Mail, Jarl's Verdict) ;
+- Heavy Grip est un échange de puissance contre endurance : les attaques coûtent
+  davantage et il faut Two Steady Hands, les réductions de coût et la nourriture ;
+- une épée à une main est le choix sûr si l'endurance, la vitesse ou le nombre
+  d'attaques deviennent prioritaires, mais elle ne reçoit pas les bonus
+  `TwoHanded`. Elle ne permet pas de tirer le meilleur parti de Heavy Grip.
+
+Le build n'a pas besoin de s'appuyer sur les slams. Ground Strike n'existe
+plus comme maîtrise dans les données 7.0.3 ; les slams viennent donc seulement
+d'une arme ou d'un effet qui les produit déjà. Les bonus de slam et d'aftershock
+doivent être considérés comme des améliorations opportunistes, pas comme le
+noyau. Le noyau reste parade → charge/riposte → coup d'épée à deux mains, avec
+feu, rune shield, aura et staff + shield en mode secondaire.
+
+Le meilleur point de départ pour un joueur qui veut encaisser, riposter,
+changer d'arme et conserver une composante magique est **Warden + Gatesguard**.
+
+Pourquoi :
+
+- Gatesguard est officiellement Warden (`sub: Warden · SI`), donc Strength et
+  Intelligence sans forcer tout l'accès vers l'extrémité Armsman.
+- Shield in the Casting Hand permet d'utiliser un bouclier avec le style
+  magique et relie directement la défense à l'eitr/rune shield.
+- Runes Rekindled, Runic Bulwark et Shield into the Blow transforment le rune
+  shield en récupération, armure/stagger et dégâts de sort.
+- Between the Roots of Yggdrasil ouvre des portes dans l'arbre passif, ce qui
+  aide à relier une branche melee défensive à une branche Intelligence sans
+  payer tout le trajet géographique.
+- L'épée ou la hache restent possibles : Ready Answer, Ground Strike,
+  heavy-grip/Shield et les notables de dégâts physiques restent indépendants
+  de l'ascendance. Le staff + shield donne l'option magique au lieu d'exiger
+  un deuxième preset.
+
+Compromis connus :
+
+- Gatesguard est `access=subscription` et donc early access.
+- Colossus Leap, Jotun's aftershock et l'ancien carry/slam de Jotun Heir sont
+  perdus ; ce n'est pas un Fireslamer clone.
+- Le build doit choisir une priorité finale entre **épée/burn** et **hache/
+  bleed/armour break**. Les deux peuvent être préparés dans l'arbre, mais
+  les points de spécialisations tardives doivent ensuite se concentrer sur
+  une arme.
+- Les slams ne justifient pas à eux seuls Jotun Heir : Ground Strike,
+  Fist's Release, les bonus de zone, le stagger chargé et le feu sont déjà
+  accessibles dans l'arbre passif. L'ascendance peut donc être réservée à la
+  composante que le passif couvre moins bien — ici la défense runique, l'eitr,
+  le staff + shield et les portes entre branches.
+- Arena Spearman/Phantom conviennent mieux à un projet technique Armsman,
+  mais éloignent davantage Intelligence et rendent le côté tank runique moins
+  naturel. Jotun Heir reste le meilleur choix si les slams de masse et la
+  défense physique dominent tout le reste.
+
+Direction proposée pour le futur preset : départ Warden, bouclier runique,
+Heavy Grip, Ready Answer, parry/retaliation, puis soit épée Ground Strike +
+fire, soit hache alternative attack + bleed, avec eitr comme soutien et
+Gatesguard comme pont entre les deux moitiés du build.
+
+Pour une magie seulement « ponctuelle », Dreng ou Armsman restent valides et
+peuvent être meilleurs si le cœur du personnage doit rester melee :
+
+- **Dreng** : garde la progression physique, rage, slam, endurance et feu
+  près du départ ; une maîtrise comme **Molten Strike**, Breath of Embers ou
+  quelques nodes d'eitr ajoutent seulement une couche magique sans modifier
+  l'identité physique.
+- **Armsman** : meilleur si épée/hache, vitesse, précision et attaque
+  alternative sont plus importants que l'armure lourde ; il paie davantage
+  pour atteindre le cœur Intelligence, donc le staff ou les sorts restent
+  plutôt un outil secondaire.
+- **Warden/Gatesguard** : recommandé si rune shield, staff + shield, ports,
+  support d'aura ou le mélange vraiment fréquent arme/magie compte autant que
+  la riposte. C'est le choix le plus couteau suisse, mais il déplace
+  naturellement des points vers eitr, rune shield et soutien.
+
+En résumé : Dreng pour « physique d'abord, magie légère » ; Armsman pour
+« technique d'arme d'abord, magie légère » ; Warden pour « deux modes
+arme/magie réellement utilisés ». Avec la parade comme unique déclencheur
+commun, Warden reste le choix le plus cohérent, pas le seul viable.
+
+#### Bonus direct du départ Warden
+
+Le départ Warden influence bien les dégâts d'épée, mais pas avec un bonus
+spécifique « épée » :
+
+- `Battlecraft` / `Firm block` (`g1_x1`) donne **6 % d'augmentation des dégâts
+  des attaques** et **6 % des dégâts de sorts** ;
+- le bonus d'attaque s'applique donc aux attaques d'épée et de hache, ainsi
+  qu'aux autres attaques admissibles, puis s'ajoute aux futurs bonus
+  spécifiques à l'arme ;
+- `Runic Plating` / `Swift healing` (`g1_x0`) donne à l'inverse **+5 armure**
+  et **+6 rune shield**, sans dégâts ;
+- le départ `Reach` lui-même n'ajoute aucun modificateur : ce sont ses deux
+  petits nœuds suivants qui définissent la spécialisation.
+
+De plus, le chemin Warden arrive à Iron Song en environ 30 points si les
+cibles sont prises dans cet ordre, et le cœur épée → Ember/feu en environ
+47 points. Ce n'est donc pas la voie la plus courte pour un pur spécialiste
+épée, mais les 6 % génériques d'attaque sont conservés pour toutes les armes
+et les 6 % sort soutiennent le mode magique. Le nom anglais rendu par la
+localization 7.0.3 est `Swift healing` / `Firm block`; le dump brut utilise
+les libellés de conception `Runic Plating` / `Battlecraft`.
+
+### Une pointe de support sans quitter le rôle
+
+Le support léger doit rester secondaire au tank/riposte :
+
+1. **Aucune ascendance de lien complète** : Gatesguard reste prioritaire.
+   Fatebinder ou Mead Jarl transformerait le personnage en support spécialisé
+   et déplacerait trop de points.
+2. **Préférer un support passif qui arrive naturellement** :
+   - `Shield After the Blow` restaure 5 points de vie sur bloc et renforce
+     déjà le gameplay de riposte ;
+   - `Warmth in the Veins` donne +15 % d'effet de soin ;
+   - `Living Presence` augmente l'effet des auras et leur zone avec la vie
+     maximale, sans exiger une mécanique de lien ;
+   - `Thread of Life` / `Outstretched Thread` ajoutent peu de partage de
+     régénération, seulement si une aura ou un allié lié est réellement utilisé.
+3. **Budget conseillé : 3 à 6 points**, pas une branche complète. Prendre
+   `Warmth in the Veins` ou `Living Presence`, puis une seule petite option
+   de lien si l'équipe utilise déjà ce système.
+4. Si le groupe comporte un vrai support, préférer la version défensive du
+   profil : `Shield After the Blow`, Tenacity/fournisseur de fortification et
+   un générateur de rune shield. Le joueur aide alors l'équipe en tenant la
+   ligne et en laissant les dégâts concentrés, sans investir dans une mécanique
+   de soin distante.
+
+Fatebinder devient une vraie option seulement si le joueur accepte de jouer
+autour d'un allié lié, d'un slot de trinket supplémentaire et de plusieurs
+nodes de maintien de lien. Ce n'est pas une « petite touche » et doit être
+choisi comme axe principal de l'ascendance.
+
+Pauldrladin utilise quatre jalons de refund :
+
+1. **40 points — Early shell** : garder assez d'offense/rune pour démarrer,
+   puis réallouer le petit embranchement faible vers la grappe rune/armure.
+2. **75 points — Parry core into weapon** : récupérer les points du début
+   redondants pour terminer Ready Answer, Blood for Blood et Breath of Embers.
+3. **115 points — Sword and aura** : retirer l'excès de stagger chargé au
+   profit d'Iron Song et de la source d'aura `Long-Resounding Sign`.
+4. **130 points — Defensive finish** : si le dernier gain de zone chargée
+   n'est plus utile, le remplacer par Forged Inscription et ses petits passifs
+   armure/rune.
+
+Ces jalons sont stockés dans `paths.respecs`, affichés par l'interface et
+documentent une allocation humaine. Ils ne modifient pas rétroactivement les
+identifiants du chemin final.
+
+Par défaut aucun anneau de refund n'est dessiné. L'utilisateur choisit un
+jalon numérique dans le panneau ; alors seulement les nœuds à retirer sont
+entourés d'orange et les cibles à reprendre en vert. Les cercles rouges
+existants ne concernent pas les respecs : ils désignent les nœuds déconnectés
+du parcours et restent signalés par la légende « Disconnected ».
+
+### Parade, riposte et support d'aura
+
+Le déclencheur commun existe, mais il faut distinguer deux couches :
+
+- **La parade finance déjà le tank/DPS** : Blood for Blood, Shield After the
+  Blow, Quick/Ready Answer, Tempered Guard, Rune of the Counterblow et les
+  branches d'eitr/bloc donnent charge, récupération, fortification, dégâts ou
+  ressources.
+- **Le support vient de `Living Presence` + la maîtrise `Guarding Pulse`** :
+  pendant un bloc, l'aura du joueur pulse à sa puissance indiquée pendant
+  3 secondes, puis entre en cooldown. C'est exactement le lien
+  parade/bloc → effet pour les alliés recherché.
+- `Guarding Pulse` ne crée aucune aura. Il faut une aura réelle fournie par
+  l'équipement, un trinket ou un autre effet. Les nœuds `Banner's Circle`,
+  `Strength Beneath the Banner`, `Banner's Trace`, `Echo of Presence` et
+  `Living Presence` améliorent une aura existante, mais ne sont pas une source
+  de soin en eux-mêmes.
+- Le chemin le plus court vers `Living Presence` est de 14 points depuis g2
+  via la branche Armsman/Flesh ; ce n'est pas gratuit au début d'un Warden,
+  mais il devient une petite branche support très cohérente une fois l'arme,
+  la parade et le rune shield en place.
+- Si l'aura choisie soigne, Guarding Pulse peut fournir le heal de zone
+  demandé ; sinon il faudra `Warmth in the Veins`/`Give the Excess` pour
+  améliorer et redistribuer du soin existant. Aucun nœud trouvé dans le dump
+  ne dit simplement « une parade soigne automatiquement tous les alliés » ;
+  ne pas présenter cette mécanique sans source d'aura ou de heal vérifiée.
+
+La forme finale recommandée est donc : **parade → charge/riposte + endurance
+ou fortification personnelle**, et en parallèle **bloc → pulse d'une aura
+d'équipe existante**. C'est le meilleur 2-en-1 tank/DPS/support sans basculer
+dans Fatebinder.
 
 ## Objet et limites
 
@@ -131,7 +351,7 @@ Identifiant : `runic-fireblood-drengr`
 
 Build marteau/sledge à deux mains, bouclier, feu, rage, vol de vie physique
 et attaques de zone chargées, avec une arbalète de secours. Budget :
-290 nœuds passifs + 10 maîtrises = 300 points, plus 8 points d'ascendance.
+162 nœuds passifs + 8 maîtrises = 170 points, plus 8 points d'ascendance.
 
 ### Choix principaux
 
@@ -172,7 +392,7 @@ Identifiant : `dreng-jotun-heir`
 Adaptation du parcours Fireslamer à une épée à deux mains. Les spécialisations
 club/sledge sont retirées ; Ground Strike fournit le slam d'attaque
 alternative, avec feu, altérations, rage, Shield Charge, épines et vol de
-vie physique. Budget : 289 nœuds passifs + 11 maîtrises = 300 points, plus
+vie physique. Budget : 162 nœuds passifs + 8 maîtrises = 170 points, plus
 8 points d'ascendance.
 
 ### Choix principaux
@@ -239,36 +459,71 @@ vie physique. Budget : 289 nœuds passifs + 11 maîtrises = 300 points, plus
 - Choix du trinket vanilla, sa consommation d'adrénaline, son cooldown et
   ses interactions avec Rising Thrill/Shield Riposte.
 
-## Drengr: Lifestealer 40
+## Warden: Pauldrladin
 
-Identifiant : `dreng-jotun-heir-level-40`
+Identifiant : `pauldrladin`
 
-Ce fork consacre exactement 40 points à son premier palier :
+Nouveau profil Warden/Gatesguard conçu directement pour la 7.0.3 : départ
+`g1`, bouclier runique, parade, riposte, arme melee flexible et une pointe de
+support d'aura. Le parcours compte 161 nœuds passifs et 9 maîtrises, soit 170 points passifs
+sur le plafond de 170 ; l'ascendance ajoute 8 points séparés.
 
-- 38 nœuds passifs uniques ;
-- Ready Answer ;
-- Ground Strike.
+Les jalons sont regroupés en grappes locales, sans sauter les petits passifs
+utiles entre les cibles :
 
-Les mécanismes déjà actifs à ce palier sont l'épée équipée, Heavy Grip, la
-parade chargée, le slam, 0,2 % de leech physique, davantage de leech/régénération
-sur la branche voisine, la réduction/coût du bloc et Breath of Embers
-(15 % des dégâts physiques en feu supplémentaire). Trois derniers nœuds
-ajoutent leech/régénération, stagger des attaques chargées et zone de slam.
+- **Étapes 0–13 :** rune/eitr initial, puis Rune Beneath Steel sans repasser
+  par la branche `br0_9/br0_8`.
+- La source d'aura **Trinkets Become Auras** arrive ensuite sur
+  **Long-Resounding Sign**, via quatre nœuds depuis `g2_r_3`. Guarding Pulse
+  à l'étape 68 peut alors transformer l'effet du trinket en pulse lors du bloc.
+- **Suite :** rune/armure complète, Heavy Grip, parade.
+- Le tout début n'est plus uniquement rune shield : `g1_x0` donne +6 rune
+  shield, puis `own9542` mène à `own9554` et `own9566` pour **+4 maximum
+  eitr + 6 % de régénération chacun**. `Runeforged Aegis` suit à l'étape 5
+  avec **+10 % maximum eitr**, +12,5 % rune shield et +15 % armure. Le build
+  dispose ainsi d'une vraie réserve et régénération d'eitr avant Heavy Grip.
+- **12–52 :** Heavy Grip, parade, Ready Answer, Blood for Blood,
+  Lightened Forging, Shield After the Blow et Quick Riposte. La défense
+  commence donc à produire des gains avant la spécialisation d'arme.
+- **53–88 :** Breath of Embers, le cluster d'aura/heal jusqu'à
+  `Living Presence` avec **Guarding Pulse**, puis les petits nœuds d'épée
+  jusqu'à Iron Song. Les petits passifs sont conservés autour des notables,
+  plutôt qu'un simple enchaînement de nœuds « Path ».
+- **89–131 :** trinkets, charge, Fist's Release, Circle of the Heavy Blow
+  et compléments voisins. Les longs détours Wanderer, carry, `Life in the Fist`
+  et chaîne d'aura redondante sont supprimés.
 
-Une forte branche d'épée et un vrai bonus de rune shield ne tiennent pas
-simultanément avec toutes ces mécaniques dans 40 points : le meilleur chemin
-calculé exige 48 points sans gros rune notable, ou davantage avec Runeforged
-Aegis et un notable d'épée. Le fork ne masque donc pas cette contrainte.
-Le premier gros rune shield arrive juste après le palier, au cours de la
-reconstruction, puis les branches d'épée, de trinket, d'arbalète, de feu,
-de carry et d'armure sont reconnectées.
+`Living Presence` avec **Guarding Pulse** : pendant un bloc, l'aura
+  existante pulse pendant 3 secondes pour les alliés proches. Elle ne crée ni
+  aura ni soin sans source externe.
+- La source `Trinkets Become Auras` est prise sur **Long-Resounding Sign**
+  à l'étape 26. Knot's Strength, Ward's Lingering Whisper et le détour
+  `Life in the Fist` sont retirés ; les points économisés servent aux passifs
+  proches d'épée, de rune shield et de défense.
+- `Warmth in the Veins` avec **Give the Excess** améliore le healing et peut
+  redistribuer l'excédent ; cela complète le pulse sans imposer Fatebinder.
+- Sword, rolling charge, Fist's Release, Circle of the Heavy Blow, hache ou
+  arme à deux mains peuvent coexister ; la spécialisation finale reste
+  volontairement ouverte à la hache et à l'épée.
+- Ground Strike n'est pas alloué car sa maîtrise est absente des données
+  7.0.3. Les slams dépendent donc d'une arme ou d'un effet qui en produit déjà.
 
-Le format JSON décrit des nœuds actuellement investis ; il ne peut pas
-enregistrer une historique de clic avec suppression et reconstruction.
-Les « étapes » du curseur sont l'ordre de présentation, tandis que le budget
-compte les nœuds uniques plus leurs maîtrises. Le palier 40 désigne l'état
-atteint après les 39 premières entrées du fork, pas le nombre brut d'actions
-historiques.
+La coupe à 170 retire en priorité les excursions tardives vers le carry,
+les longues chaînes d'aura, la ballista et les branches de vie secondaires.
+Le noyau parade/riposte, le pulse d'aura, le feu/charge, l'armure et le
+rune shield restent avant les compléments.
+
+Ascendance Gatesguard :
+
+- `oracle-gates-small` → `oracle-gates` pour rune shield et portes ;
+- `own3` → `own4` pour Staff Shield ;
+- `own5` → `own6` pour recharge/réserve du rune shield ;
+- `own9` → `own10` pour conversion rune shield → armure/stagger.
+
+Gatesguard est early access dans 7.0.3, mais son arbre est complet et traduit.
+Le preset privilégie la défense runique et la riposte plutôt qu'un full support
+Fatebinder ou le routeur de slams de Jotun Heir.
+
 
 ## Vérifications locales
 
@@ -292,3 +547,9 @@ Pour chaque modification :
 
 Ne pas présenter un résultat comme testé dans le navigateur ou en jeu sans
 avoir réellement exécuté ces vérifications.
+Une aura peut être obtenue de plusieurs sources : la plus adaptée à
+Pauldrladin reste **Trinkets Become Auras** sur **Long-Resounding Sign** ou
+**Knot's Strength**, puis **Guarding Pulse** sur Living Presence. Ces deux
+mécaniques ont des effets différents : l'une crée une aura de trinket,
+l'autre fait pulser une aura existante pendant un bloc. Ni l'une ni l'autre
+ne garantit à elle seule un heal allié.

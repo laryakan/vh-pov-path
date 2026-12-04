@@ -42,12 +42,12 @@ les parcours comme des builds vérifiés en jeu.
   les curseurs. `pathfinding.js` calcule les ajouts et les nœuds déconnectés.
 - `resources/tree-data.json` est le dump brut de PoVDB ; la page charge sa
   `resources/tree-data-7.0.raw.json` est le dump brut extrait de l'assembly
-  Path of Valheiman 7.0.0 ; `resources/tree-data.json` est sa normalisation
+  Path of Valheiman 7.0.3 ; `resources/tree-data.json` est sa normalisation
   pour le planificateur et `resources/tree-data.js` en contient la même
   représentation pour fonctionner en `file://`. Les images référencées sont
   dans `resources/assets/icons/`. Préserver l'identité des données entre le
   JSON normalisé et JavaScript lors d'une actualisation.
-- `resources/classes-7.0.raw.json` contient les quatorze ascendances 7.0
+- `resources/classes-7.0.raw.json` contient les quinze ascendances 7.0.3
   extraites localement. Leur sélection est indépendante de l'arbre passif.
 - `resources/glossary.json` contient le texte des pages anglaises du glossaire
   PoVDB, leurs identifiants et URL d'origine. Le consulter localement pour les
@@ -71,7 +71,7 @@ les parcours comme des builds vérifiés en jeu.
   Le parcours Dreng part de `g2`, l'ascendance de
   `cls:jotun_heir:heart`. Réinitialiser efface les deux parcours en mémoire.
 - L'utilisateur choisit un des six départs du wiki pour créer un parcours.
-  L'ascendance est choisie parmi les quatorze arbres 7.0. Les ajouts partent
+  L'ascendance est choisie parmi les quinze arbres 7.0.3. Les ajouts partent
   des nœuds reliés au départ, étapes futures comprises ; ils peuvent réutiliser des nœuds
   déconnectés, évitent les nœuds masqués et respectent les huit points
   d'ascendance. Le mode bénéfique additionne les
@@ -102,7 +102,7 @@ les parcours comme des builds vérifiés en jeu.
   survie, groupes, boss, etc.), contraintes de points et ordre des priorités.
   Demander les précisions qui changent réellement le parcours ; signaler les
   hypothèses restantes plutôt que les présenter comme des faits.
-- L'interface prend en charge les quatorze ascendances 7.0. Vérifier le préfixe
+- L'interface prend en charge les quinze ascendances 7.0.3. Vérifier le préfixe
   de classe du preset (`cls:<classe>:`) et son nœud de départ propre avant de
   produire ou modifier un parcours.
 - Étudier les effets dans `resources/tree-data.json`, leurs conditions,
@@ -264,7 +264,9 @@ Comparer la progression intermédiaire autant que le résultat final :
 privilégier par exemple un bonus utile tôt plutôt qu'une cible lointaine si
 c'est l'objectif. Pour plusieurs cibles, relier chacune au réseau existant
 par BFS est une heuristique : cela ne garantit pas le minimum global de
-points. Respecter les budgets et signaler toute cible inaccessible au lieu
+points. Depuis Path of Valheiman 7.0.3, le budget indicatif est de 170
+points passifs, maîtrises comprises, et 8 points d'ascendance séparés.
+Respecter les budgets et signaler toute cible inaccessible au lieu
 de contourner la validation ou d'ajouter un nœud interdit.
 
 ## Import et export

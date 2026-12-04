@@ -18,6 +18,10 @@ let camera = { x: 0, y: 0, scale: 1 };
 let drag = null;
 let selectedPreset = "";
 let selectedAscendancy = "jotun_heir";
+let respecPhases = [];
+let respecRefund = new Set();
+let respecReplace = new Set();
+let selectedRespec = null;
 let currentGuide = null;
 let importSequence = 0;
 let disconnectedByMode = { passive: [], asc: [] };
@@ -101,6 +105,21 @@ function deserializePaths(payload, nodes, links, getIndex) {
   } };
   if (result.guide && payload.guide.equipment !== undefined) result.guide.equipment = payload.guide.equipment;
   if (result.guide && payload.guide.ascendancy !== undefined) result.guide.ascendancy = payload.guide.ascendancy;
+  if (payload.respecs !== undefined) {
+    if (!Array.isArray(payload.respecs) || payload.respecs.some(phase =>
+      !phase || typeof phase.name !== "string" || !Number.isInteger(phase.atPoints) ||
+      phase.atPoints < 0 || !Array.isArray(phase.refund) ||
+      phase.refund.some(id => typeof id !== "string") ||
+      !Array.isArray(phase.replaceWith) ||
+      phase.replaceWith.some(id => typeof id !== "string") ||
+      (phase.note !== undefined && typeof phase.note !== "string"))) {
+      throw new Error("invalid respec phases");
+    }
+  }
+  result.respecs = (payload.respecs || []).map(phase => ({
+    name: phase.name, atPoints: phase.atPoints, refund: phase.refund.slice(),
+    replaceWith: phase.replaceWith.slice(), note: phase.note
+  }));
   var kinds = ["passive", "asc"];
   for (var k = 0; k < kinds.length; k++) {
     var kind = kinds[k];
@@ -108,6 +127,10 @@ function deserializePaths(payload, nodes, links, getIndex) {
     if (!Array.isArray(entries) || !entries.length || entries.length > nodes.length ||
         (kind === "asc" && entries.length > 9)) {
       throw new Error("invalid node list: " + kind);
+    }
+    if (kind === "passive" &&
+        entries.length - 1 + entries.filter(entry => entry && entry.mastery !== undefined).length > 170) {
+      throw new Error("passive path exceeds the 170-point 7.0.3 limit");
     }
     if (!payload.steps || typeof payload.steps[kind] !== "number" ||
         Math.floor(payload.steps[kind]) !== payload.steps[kind] ||
@@ -176,7 +199,8 @@ function exportPaths() {
     passive: entries("passive"),
     asc: entries("asc"),
     steps: { ...steps },
-    mode
+    mode,
+    ...(respecPhases.length ? { respecs: respecPhases } : {})
   };
   if (currentGuide) payload.guide = currentGuide;
   const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], { type: "application/json" });
@@ -193,6 +217,8 @@ function applyPaths(payload) {
   const imported = deserializePaths(payload, data.nodes, adjacency, id => byId.get(id));
   plans = imported.plans;
   steps = imported.steps;
+  respecPhases = imported.respecs;
+  selectedRespec = null;
   $("start-node").value = data.nodes[plans.passive[0].index][0];
   selectedAscendancy = data.nodes[plans.asc[0].index][0].split(":")[1];
   $("start-ascendancy").value = selectedAscendancy;
@@ -220,6 +246,8 @@ function resetPaths() {
   importSequence++;
   plans = { passive: [], asc: [] };
   steps = { passive: 0, asc: 0 };
+  respecPhases = [];
+  selectedRespec = null;
   selectedPreset = "";
   $("preset").value = "";
   showGuide(null);
@@ -258,6 +286,7 @@ function startPath(id) {
     asc: [{ index: asc, description: "Ascendancy starting node. Ascendancy points are separate." }]
   };
   steps = { passive: 0, asc: 0 };
+  respecPhases = [];
   selectedPreset = "";
   $("preset").value = "";
   showGuide(null);
@@ -398,6 +427,7 @@ function update() {
   const plan = plans[mode];
   const step = steps[mode];
   const item = plan[step];
+  let reachedPoints = 0;
   $("step").max = Math.max(0, plan.length - 1);
   $("step").value = step;
   $("step").disabled = !item;
@@ -410,10 +440,19 @@ function update() {
     const reached = plan.slice(1, step + 1).filter(entry => !disconnected.has(entry.index));
     const reachedMasteries = reached.filter(entry => entry.mastery).length;
     const plannedMasteries = plan.filter(entry => entry.mastery).length;
-    $("point-count").textContent = `Estimated passive points: ${reached.length + reachedMasteries} reached / ${plan.length - 1 + plannedMasteries} planned (${plan.length - 1} nodes + ${plannedMasteries} masteries).`;
+    reachedPoints = reached.length + reachedMasteries;
+    $("point-count").textContent = `Estimated passive points: ${reachedPoints} reached / ${plan.length - 1 + plannedMasteries} planned (${plan.length - 1} nodes + ${plannedMasteries} masteries).`;
+    const nextPhase = respecPhases.find(phase => phase.atPoints > reachedPoints);
+    if (nextPhase) $("point-count").textContent += ` Next respec at ${nextPhase.atPoints} points: ${nextPhase.name}.`;
+    const activePhase = respecPhases.slice().reverse().find(phase => phase.atPoints <= reachedPoints);
+    if (activePhase && activePhase.note) {
+      const base = item ? item.description : "";
+      $("step-description").textContent = `${base}\n\nRespec — ${activePhase.name}: ${activePhase.note}`;
+    }
   } else {
     $("point-count").textContent = "";
   }
+  updateRespecView(mode === "passive" ? reachedPoints : 0);
   $("previous").disabled = !item || step === 0;
   $("next").disabled = !item || step === plan.length - 1;
   $("current-node").disabled = !item;
@@ -423,6 +462,92 @@ function update() {
   $("start-node").disabled = !!plans.passive.length;
   $("start-ascendancy").disabled = !!plans.asc.length;
   draw();
+}
+
+function updateRespecView(reachedPoints) {
+  respecRefund.clear();
+  respecReplace.clear();
+  const container = $("respec-guide");
+  if (mode !== "passive" || !respecPhases.length) {
+    container.hidden = true;
+    $("respec-markers").hidden = true;
+    selectedRespec = null;
+    return;
+  }
+  const active = respecPhases.slice().reverse().find(phase => phase.atPoints <= reachedPoints);
+  const next = respecPhases.find(phase => phase.atPoints > reachedPoints);
+  const phase = selectedRespec || next;
+  container.hidden = false;
+  $("respec-guide-title").textContent = phase
+    ? `${selectedRespec ? "Selected respec" : "Next respec"} · ${phase.name} (${phase.atPoints} points)`
+    : "Respec progression";
+  for (const id of selectedRespec ? phase?.refund || [] : []) {
+    const index = byId.get(id);
+    if (index !== undefined) respecRefund.add(index);
+  }
+  for (const id of selectedRespec ? phase?.replaceWith || [] : []) {
+    const index = byId.get(id);
+    if (index !== undefined) respecReplace.add(index);
+  }
+  const content = $("respec-guide-content");
+  content.replaceChildren();
+  const milestones = $("respec-markers");
+  milestones.hidden = false;
+  milestones.replaceChildren();
+  for (const candidate of respecPhases) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = candidate === phase ? "active" : candidate.atPoints <= reachedPoints ? "reached" : "";
+    button.textContent = `${candidate.atPoints}`;
+    button.title = `${candidate.name} — ${candidate.atPoints} passive points`;
+    button.addEventListener("click", () => {
+      selectedRespec = selectedRespec === candidate ? null : candidate;
+      updateRespecView(reachedPoints);
+      draw();
+    });
+    milestones.append(button);
+  }
+  if (next && next !== phase) {
+    const upcoming = document.createElement("p");
+    upcoming.textContent = `Next: ${next.name} at ${next.atPoints} points.`;
+    content.append(upcoming);
+  }
+  if (phase) {
+    if (phase.note) {
+      const note = document.createElement("p");
+      note.textContent = phase.note;
+      content.append(note);
+    }
+    const addList = (label, ids, className) => {
+      if (!ids.length) return;
+      const p = document.createElement("p");
+      p.className = className;
+      p.textContent = `${label}: ${ids.map(id => {
+        const node = data.nodes[byId.get(id)];
+        return node ? `${node[5]} (${id})` : id;
+      }).join(", ")}`;
+      content.append(p);
+    };
+    if (selectedRespec) {
+      addList("Refund / remove", phase.refund, "respec-refund");
+      addList("Replace / add", phase.replaceWith, "respec-replace");
+    } else {
+      const hint = document.createElement("p");
+      hint.textContent = "Click a point milestone to show one respec at a time. No remove/add rings are shown automatically.";
+      content.append(hint);
+    }
+  }
+}
+
+function phaseStepAtPoints(targetPoints) {
+  const plan = plans.passive;
+  if (!plan?.length) return -1;
+  let points = 0;
+  for (let step = 1; step < plan.length; step++) {
+    points += 1 + (plan[step].mastery ? 1 : 0);
+    if (points >= targetPoints) return step;
+  }
+  return plan.length - 1;
 }
 
 function fit(allTree = false) {
@@ -485,6 +610,21 @@ function draw() {
     ctx.textAlign = "center";
     ctx.font = `bold ${12 / camera.scale}px sans-serif`;
     ctx.fillText(ring.name, ring.x, -ring.y + ring.r + 45);
+    if (ring.access === "subscription") {
+      const badge = "EARLY ACCESS";
+      ctx.font = `bold ${9 / camera.scale}px sans-serif`;
+      const width = ctx.measureText(badge).width + 16 / camera.scale;
+      const height = 20 / camera.scale;
+      const x = ring.x - width / 2;
+      const y = -ring.y + ring.r + 57;
+      ctx.fillStyle = "rgba(114, 176, 191, .18)";
+      ctx.fillRect(x, y, width, height);
+      ctx.strokeStyle = "rgba(131, 205, 220, .55)";
+      ctx.lineWidth = 1 / camera.scale;
+      ctx.strokeRect(x, y, width, height);
+      ctx.fillStyle = "#a8d9e1";
+      ctx.fillText(badge, ring.x, y + 14 / camera.scale);
+    }
     ctx.restore();
   }
   for (const link of data.links) {
@@ -551,6 +691,13 @@ function draw() {
       ctx.arc(node[1], -node[2], radius + 3 / camera.scale, 0, Math.PI * 2);
       ctx.strokeStyle = "#ff6666";
       ctx.lineWidth = 2 / camera.scale;
+      ctx.stroke();
+    }
+    if (selectedRespec && (respecRefund.has(index) || respecReplace.has(index))) {
+      ctx.beginPath();
+      ctx.arc(node[1], -node[2], radius + 5 / camera.scale, 0, Math.PI * 2);
+      ctx.strokeStyle = respecRefund.has(index) ? "#d9a15f" : "#78d7a5";
+      ctx.lineWidth = 3 / camera.scale;
       ctx.stroke();
     }
     if (plan[steps[mode]] && index === plan[steps[mode]].index) {
@@ -765,6 +912,7 @@ try {
     const option = document.createElement("option");
     option.value = item.id;
     option.textContent = item.name;
+    option.title = item.access === "subscription" ? "Early access" : "";
     $("start-ascendancy").append(option);
   }
   $("start-ascendancy").value = selectedAscendancy;
