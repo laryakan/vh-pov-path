@@ -1,0 +1,733 @@
+{
+  "format": "pov-path",
+  "version": 1,
+  "passive": [
+    {
+      "id": "g1",
+      "description": "Reach — Start."
+    },
+    {
+      "id": "g1_x0",
+      "description": "Runic Plating — Armour and Rune Shield."
+    },
+    {
+      "id": "g1_x1",
+      "description": "Battlecraft — Combat."
+    },
+    {
+      "id": "br0_9",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "br1_1",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "br0_8",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "br1_2",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sd0_a_1",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sd1_b_1",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sd0_a_2",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9322",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sd1_b_2",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp0_2",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9359",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp1_2",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp0_3",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "g1_r_1",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp1_3",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11324",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9955",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11634",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "g1_r_2",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9372",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9956",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9340",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp0_4",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11682",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "own9422",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9329",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp1_4",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9357",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "c2_0_6",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11688",
+      "description": "Blade's Furrow — Swords."
+    },
+    {
+      "id": "g1_r_3",
+      "description": "Attribute Junction — Attributes."
+    },
+    {
+      "id": "own9360",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "c2_1_6",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "g0_r_1",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp0_5",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "g1_r_4",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "g2_r_1",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "c2_1_5",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp1_5",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "g0_r_2",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9364",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp0_6",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own12044",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "own9353",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9440",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp1_6",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9421",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9333",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "c3_0_5",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own10953",
+      "description": "Shock — Lightning and Shock."
+    },
+    {
+      "id": "own12050",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "own9336",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11924",
+      "description": "Rune Shield — Rune Shield."
+    },
+    {
+      "id": "own12230",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "g0_r_3",
+      "description": "Attribute Junction — Attributes."
+    },
+    {
+      "id": "own11325",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "c3_0_4",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "c3_0_6",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own10959",
+      "description": "Shock — Lightning and Shock."
+    },
+    {
+      "id": "own12056",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "own12062",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "own9365",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11954",
+      "description": "Rune Shield — Rune Shield."
+    },
+    {
+      "id": "own12236",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "c2_5_10",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp5_3",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "c3_0_3",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own13373",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "own10965",
+      "description": "Shock — Lightning and Shock."
+    },
+    {
+      "id": "own12080",
+      "description": "Loyalty to the Sword — Swords."
+    },
+    {
+      "id": "own12068",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "sp2_3",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11948",
+      "description": "Rune Shield — Rune Shield."
+    },
+    {
+      "id": "own12242",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "own9433",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9954",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "c3_0_2",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own10713",
+      "description": "Shock — Lightning and Shock."
+    },
+    {
+      "id": "own13385",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "own10971",
+      "description": "Charged Vulnerability — Lightning and Shock."
+    },
+    {
+      "id": "own12074",
+      "description": "Gap in the Mail — Swords."
+    },
+    {
+      "id": "own9373",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9951",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11942",
+      "description": "Caster's Weave — Rune Shield."
+    },
+    {
+      "id": "own12248",
+      "description": "Scarlet Flourish — Swords."
+    },
+    {
+      "id": "c2_5_9",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own10358",
+      "description": "Lightning Penetration — Lightning and Shock."
+    },
+    {
+      "id": "sp5_4",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11362",
+      "description": "Lightning Damage — Lightning and Shock."
+    },
+    {
+      "id": "own10719",
+      "description": "Shock — Lightning and Shock."
+    },
+    {
+      "id": "own13391",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "own13421",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "own9330",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp2_4",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own12098",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "own9445",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own10364",
+      "description": "Lightning Penetration — Lightning and Shock."
+    },
+    {
+      "id": "own10208",
+      "description": "Lightning Damage — Lightning and Shock."
+    },
+    {
+      "id": "own11223",
+      "description": "Lightning Damage — Lightning and Shock."
+    },
+    {
+      "id": "own11364",
+      "description": "Lightning Damage — Lightning and Shock."
+    },
+    {
+      "id": "own10725",
+      "description": "Shock — Lightning and Shock."
+    },
+    {
+      "id": "own13397",
+      "description": "Retainer's Hand — Swords."
+    },
+    {
+      "id": "own13415",
+      "description": "Jarl's Verdict — Swords."
+    },
+    {
+      "id": "own9361",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11470",
+      "description": "Charged Attacks — Charged Attacks."
+    },
+    {
+      "id": "c2_2_6",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own12104",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "own10854",
+      "description": "Shock — Lightning and Shock."
+    },
+    {
+      "id": "own10370",
+      "description": "Lightning Penetration — Lightning and Shock."
+    },
+    {
+      "id": "own10220",
+      "description": "Lightning Damage — Lightning and Shock."
+    },
+    {
+      "id": "own10214",
+      "description": "Lightning Damage — Lightning and Shock."
+    },
+    {
+      "id": "own11363",
+      "description": "Lightning Damage — Lightning and Shock."
+    },
+    {
+      "id": "own11365",
+      "description": "Lightning Damage — Lightning and Shock."
+    },
+    {
+      "id": "own10731",
+      "description": "Storm's Tremor — Lightning and Shock."
+    },
+    {
+      "id": "own13403",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "g3_r_1",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11488",
+      "description": "Stored Fury — Charged Attacks."
+    },
+    {
+      "id": "sp2_5",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11770",
+      "description": "Parry and Buckler — Parrying."
+    },
+    {
+      "id": "own12110",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "own10860",
+      "description": "Shock — Lightning and Shock."
+    },
+    {
+      "id": "own10376",
+      "description": "Storm Spear — Lightning and Shock."
+    },
+    {
+      "id": "own10226",
+      "description": "Thunder's Trail — Lightning and Shock."
+    },
+    {
+      "id": "own11229",
+      "description": "Lightning Damage — Lightning and Shock."
+    },
+    {
+      "id": "own11366",
+      "description": "White Flash — Lightning and Shock."
+    },
+    {
+      "id": "own10737",
+      "description": "Shock — Lightning and Shock."
+    },
+    {
+      "id": "own13427",
+      "description": "Swords — Swords."
+    },
+    {
+      "id": "g3_r_2",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9354",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11455",
+      "description": "Parry and Buckler — Parrying."
+    },
+    {
+      "id": "sp2_6",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11776",
+      "description": "Parry and Buckler — Parrying."
+    },
+    {
+      "id": "own11782",
+      "description": "Parry and Buckler — Parrying."
+    },
+    {
+      "id": "own12116",
+      "description": "Iron Song: sword damage, attack speed after parry and sword critical damage. Mastery: Runed Edge (50% slashing-to-lightning conversion for swords).",
+      "mastery": "Runed Edge"
+    },
+    {
+      "id": "own10866",
+      "description": "Shock — Lightning and Shock."
+    },
+    {
+      "id": "own11235",
+      "description": "Thunderer's Hand — Lightning and Shock."
+    },
+    {
+      "id": "own10743",
+      "description": "Lightning Loop — Lightning and Shock."
+    },
+    {
+      "id": "own13433",
+      "description": "Steel in a Half Turn: sword attack speed and critical chance. Mastery: Elemental Edge (elemental sword damage on charged attacks).",
+      "mastery": "Elemental Edge"
+    },
+    {
+      "id": "own9418",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9337",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "c3_2_5",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own11788",
+      "description": "Gliding Riposte. Mastery: Ready Answer (a successful parry charges the next attack).",
+      "mastery": "Ready Answer"
+    },
+    {
+      "id": "own11794",
+      "description": "Rune of the Counterblow. Mastery: Quick Riposte.",
+      "mastery": "Quick Riposte"
+    },
+    {
+      "id": "own10872",
+      "description": "Sky's Sting — Lightning and Shock."
+    },
+    {
+      "id": "g3_r_3",
+      "description": "Attribute Junction — Attributes."
+    },
+    {
+      "id": "own9366",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own12285",
+      "description": "Charge — Charged Attacks."
+    },
+    {
+      "id": "g3_r_4",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp3_3",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own12297",
+      "description": "Charge — Charged Attacks."
+    },
+    {
+      "id": "g3_r_5",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own9952",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own12309",
+      "description": "Fist's Release — Charged Attacks."
+    },
+    {
+      "id": "g3_r_6",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "sp3_4",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "c3_3_1",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "c2_3_6",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own12842",
+      "description": "Charged Attacks — Charged Attacks."
+    },
+    {
+      "id": "sp3_5",
+      "description": "Path connector — Core branch."
+    },
+    {
+      "id": "own12848",
+      "description": "Charged Attacks — Charged Attacks."
+    },
+    {
+      "id": "own12192",
+      "description": "Charged Attacks — Charged Attacks."
+    },
+    {
+      "id": "own12854",
+      "description": "Strength Before the Storm — Charged Attacks."
+    },
+    {
+      "id": "own12198",
+      "description": "Charged Attacks — Charged Attacks."
+    },
+    {
+      "id": "own12860",
+      "description": "Charged Attacks — Charged Attacks."
+    },
+    {
+      "id": "own12204",
+      "description": "Charged Attacks — Charged Attacks."
+    },
+    {
+      "id": "own12866",
+      "description": "Held Might — Charged Attacks."
+    },
+    {
+      "id": "own12216",
+      "description": "Decisive Swing — Charged Attacks."
+    }
+  ],
+  "asc": [
+    {
+      "id": "cls:asc-gatesguard:heart",
+      "description": "Gatesguard."
+    },
+    {
+      "id": "cls:asc-gatesguard:oracle-gates-small",
+      "description": "Maximum Rune Shield: 12.5% increased shield pct."
+    },
+    {
+      "id": "cls:asc-gatesguard:oracle-gates",
+      "description": "Between the Roots of Yggdrasil: +2 norn gates."
+    },
+    {
+      "id": "cls:asc-gatesguard:own3",
+      "description": "Block Power: 15% increased block power pct."
+    },
+    {
+      "id": "cls:asc-gatesguard:own4",
+      "description": "Shield in the Casting Hand: +1 staff shield; 50% reduced equipment affix effect pct."
+    },
+    {
+      "id": "cls:asc-gatesguard:own5",
+      "description": "Rune Shield Recharge: 12.5% increased shield regen pct."
+    },
+    {
+      "id": "cls:asc-gatesguard:own6",
+      "description": "Runes Rekindled: −1 shield delay flat; 35% increased shield pct."
+    },
+    {
+      "id": "cls:asc-gatesguard:own9",
+      "description": "Armour: 15% increased armor pct."
+    },
+    {
+      "id": "cls:asc-gatesguard:own10",
+      "description": "Runic Bulwark: +0.3 shield to stagger; +0.08 shield to armour."
+    }
+  ],
+  "steps": {
+    "passive": 0,
+    "asc": 0
+  },
+  "mode": "passive"
+}
