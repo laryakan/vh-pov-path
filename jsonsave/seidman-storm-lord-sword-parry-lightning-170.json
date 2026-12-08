@@ -1,0 +1,723 @@
+{
+  "format": "pov-path",
+  "version": 1,
+  "passive": [
+    {
+      "id": "g0",
+      "description": "Seidman / Eitr starting node."
+    },
+    {
+      "id": "g0_x0",
+      "description": "Runic Ward — Rune Shield; effects from tree data."
+    },
+    {
+      "id": "own9517",
+      "description": "Rune shield recharge — Rune Shield; effects from tree data."
+    },
+    {
+      "id": "own9529",
+      "description": "Rune shield recharge — Rune Shield; effects from tree data."
+    },
+    {
+      "id": "own9577",
+      "description": "Rune shield recharge — Rune Shield; effects from tree data."
+    },
+    {
+      "id": "own9463",
+      "description": "Galdr Ward — Rune Shield; effects from tree data."
+    },
+    {
+      "id": "sd5_a_1",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "sd5_a_2",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "sp5_2",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own13893",
+      "description": "Path node — Path (travel)."
+    },
+    {
+      "id": "own13887",
+      "description": "Jewel socket — Eitr branch; gem radius/effects not represented in the supplied 7.0.3 tree data."
+    },
+    {
+      "id": "sp5_3",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own9954",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "sp5_4",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own10208",
+      "description": "Lightning Damage — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10214",
+      "description": "Lightning Damage — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10226",
+      "description": "Thunder's Trail — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "c2_5_6",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "c2_5_7",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own9445",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own10854",
+      "description": "Shock — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10860",
+      "description": "Shock — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10866",
+      "description": "Shock — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10872",
+      "description": "Sky's Sting — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "c2_5_9",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own9433",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own10358",
+      "description": "Lightning Penetration — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10364",
+      "description": "Lightning Penetration — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10370",
+      "description": "Lightning Penetration — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10376",
+      "description": "Storm Spear — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10428",
+      "description": "Stamina Recovery — Stamina; effects from tree data."
+    },
+    {
+      "id": "own10422",
+      "description": "Quiet Breath — Stamina; effects from tree data."
+    },
+    {
+      "id": "own10416",
+      "description": "Stamina Recovery — Stamina; effects from tree data."
+    },
+    {
+      "id": "g0_r_3",
+      "description": "Path node — Attribute Junction (Attributes)."
+    },
+    {
+      "id": "g0_r_4",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own13182",
+      "description": "Ground Effects — Ground Effects; effects from tree data."
+    },
+    {
+      "id": "own13194",
+      "description": "Ground Effects — Ground Effects; effects from tree data."
+    },
+    {
+      "id": "own13206",
+      "description": "Unsettled Ground — Ground Effects; effects from tree data."
+    },
+    {
+      "id": "own13218",
+      "description": "Ground Effects — Ground Effects; effects from tree data."
+    },
+    {
+      "id": "own13230",
+      "description": "Ground Effects — Ground Effects; effects from tree data."
+    },
+    {
+      "id": "c3_0_2",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "c3_0_3",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own10713",
+      "description": "Shock — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10719",
+      "description": "Shock — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10725",
+      "description": "Shock — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10731",
+      "description": "Storm's Tremor — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10737",
+      "description": "Shock — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10743",
+      "description": "Lightning Loop — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "c3_0_4",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "c3_0_5",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "c3_0_6",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own13373",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own13385",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own13421",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own13415",
+      "description": "Jarl's Verdict — Swords; effects from tree data."
+    },
+    {
+      "id": "own13403",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own13427",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own13433",
+      "description": "Steel in a Half Turn — Swords; effects from tree data.",
+      "mastery": "Elemental Edge"
+    },
+    {
+      "id": "own11915",
+      "description": "Defensive Accessories — Equipment and Accessories; effects from tree data."
+    },
+    {
+      "id": "own11927",
+      "description": "Defensive Accessories — Equipment and Accessories; effects from tree data."
+    },
+    {
+      "id": "own11933",
+      "description": "Defensive Accessories — Equipment and Accessories; effects from tree data."
+    },
+    {
+      "id": "own11939",
+      "description": "Keeper's Ward — Equipment and Accessories; effects from tree data."
+    },
+    {
+      "id": "own12095",
+      "description": "Shared Health Regeneration — Ally Links; effects from tree data."
+    },
+    {
+      "id": "own12089",
+      "description": "Forging the Link — Ally Links; effects from tree data."
+    },
+    {
+      "id": "own12083",
+      "description": "Forging the Link — Ally Links; effects from tree data."
+    },
+    {
+      "id": "own12053",
+      "description": "Shared Health Regeneration — Ally Links; effects from tree data."
+    },
+    {
+      "id": "own12047",
+      "description": "Shared Health Regeneration — Ally Links; effects from tree data."
+    },
+    {
+      "id": "own12041",
+      "description": "Shared Health Regeneration — Ally Links; effects from tree data."
+    },
+    {
+      "id": "g1_r_4",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own12044",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own12050",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own12056",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own12086",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own12092",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own12098",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own12104",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own12110",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own12116",
+      "description": "Iron Song — Swords; effects from tree data.",
+      "mastery": "Рунная кромка"
+    },
+    {
+      "id": "own11942",
+      "description": "Caster's Weave — Rune Shield; effects from tree data."
+    },
+    {
+      "id": "own11936",
+      "description": "Rune Shield — Rune Shield; effects from tree data."
+    },
+    {
+      "id": "own11930",
+      "description": "Rune Shield — Rune Shield; effects from tree data."
+    },
+    {
+      "id": "own11918",
+      "description": "Rune Shield — Rune Shield; effects from tree data."
+    },
+    {
+      "id": "c3_1_4",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "c3_1_5",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "c3_1_6",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own10768",
+      "description": "Armour Break — Armour Break; effects from tree data."
+    },
+    {
+      "id": "own10774",
+      "description": "Armour Break — Armour Break; effects from tree data."
+    },
+    {
+      "id": "own10780",
+      "description": "Shattered Mail — Armour Break; effects from tree data."
+    },
+    {
+      "id": "own10810",
+      "description": "Armour Break — Armour Break; effects from tree data."
+    },
+    {
+      "id": "own10816",
+      "description": "Armour Break — Armour Break; effects from tree data."
+    },
+    {
+      "id": "c2_1_9",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own10426",
+      "description": "Stamina Recovery — Stamina; effects from tree data."
+    },
+    {
+      "id": "own10420",
+      "description": "Stone Breath — Stamina; effects from tree data."
+    },
+    {
+      "id": "own10414",
+      "description": "Stamina Recovery — Stamina; effects from tree data."
+    },
+    {
+      "id": "g2_r_3",
+      "description": "Path node — Attribute Junction (Attributes)."
+    },
+    {
+      "id": "own10411",
+      "description": "Puncture — Impale; effects from tree data."
+    },
+    {
+      "id": "own10417",
+      "description": "Thorn Under the Skin — Impale; effects from tree data."
+    },
+    {
+      "id": "own10423",
+      "description": "Puncture — Impale; effects from tree data."
+    },
+    {
+      "id": "c2_2_3",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own10257",
+      "description": "Rage Reserve — Rage; effects from tree data."
+    },
+    {
+      "id": "own10263",
+      "description": "Grudge of the Shield — Rage; effects from tree data."
+    },
+    {
+      "id": "own10251",
+      "description": "Rage Reserve — Rage; effects from tree data."
+    },
+    {
+      "id": "c2_2_5",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "c2_2_6",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own11770",
+      "description": "Parry and Buckler — Parrying; effects from tree data."
+    },
+    {
+      "id": "own11776",
+      "description": "Parry and Buckler — Parrying; effects from tree data."
+    },
+    {
+      "id": "own11788",
+      "description": "Gliding Riposte — Parrying; effects from tree data.",
+      "mastery": "Готовый ответ"
+    },
+    {
+      "id": "own11782",
+      "description": "Parry and Buckler — Parrying; effects from tree data."
+    },
+    {
+      "id": "own11794",
+      "description": "Rune of the Counterblow — Parrying; effects from tree data.",
+      "mastery": "Quick Riposte"
+    },
+    {
+      "id": "sp2_4",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own9951",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "sp2_3",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own13877",
+      "description": "Path node — Path (travel)."
+    },
+    {
+      "id": "own13885",
+      "description": "Path node — Path (travel)."
+    },
+    {
+      "id": "own13891",
+      "description": "Jewel socket — War branch; gem radius/effects not represented in the supplied 7.0.3 tree data."
+    },
+    {
+      "id": "own9373",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own9330",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own11470",
+      "description": "Charged Attacks — Charged Attacks; effects from tree data."
+    },
+    {
+      "id": "own11488",
+      "description": "Stored Fury — Charged Attacks; effects from tree data."
+    },
+    {
+      "id": "own11482",
+      "description": "Charged Attacks — Charged Attacks; effects from tree data."
+    },
+    {
+      "id": "g3_r_1",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own11455",
+      "description": "Parry and Buckler — Parrying; effects from tree data."
+    },
+    {
+      "id": "own11437",
+      "description": "Parry and Buckler — Parrying; effects from tree data."
+    },
+    {
+      "id": "own11449",
+      "description": "Duelist's Rim — Parrying; effects from tree data."
+    },
+    {
+      "id": "g3_r_2",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own11563",
+      "description": "Blunt Onslaught — Blunt Damage; effects from tree data."
+    },
+    {
+      "id": "own11569",
+      "description": "Blunt Onslaught — Blunt Damage; effects from tree data."
+    },
+    {
+      "id": "own11575",
+      "description": "Crushing Push — Blunt Damage; effects from tree data."
+    },
+    {
+      "id": "own11629",
+      "description": "Blunt Onslaught — Blunt Damage; effects from tree data."
+    },
+    {
+      "id": "own11623",
+      "description": "Blunt Onslaught — Blunt Damage; effects from tree data."
+    },
+    {
+      "id": "own11617",
+      "description": "Steel Stride — Blunt Damage; effects from tree data."
+    },
+    {
+      "id": "own11593",
+      "description": "Blunt Onslaught — Blunt Damage; effects from tree data."
+    },
+    {
+      "id": "own11587",
+      "description": "Blunt Onslaught — Blunt Damage; effects from tree data."
+    },
+    {
+      "id": "own11581",
+      "description": "Blunt Onslaught — Blunt Damage; effects from tree data."
+    },
+    {
+      "id": "c2_3_5",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "c2_3_6",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "sp3_5",
+      "description": "Path node — Path (Attributes)."
+    },
+    {
+      "id": "own12192",
+      "description": "Charged Attacks — Charged Attacks; effects from tree data."
+    },
+    {
+      "id": "own12198",
+      "description": "Charged Attacks — Charged Attacks; effects from tree data."
+    },
+    {
+      "id": "own12204",
+      "description": "Charged Attacks — Charged Attacks; effects from tree data."
+    },
+    {
+      "id": "own12216",
+      "description": "Decisive Swing — Charged Attacks; effects from tree data."
+    },
+    {
+      "id": "own9541",
+      "description": "Rune shield — Rune Shield; effects from tree data."
+    },
+    {
+      "id": "own11948",
+      "description": "Rune Shield — Rune Shield; effects from tree data."
+    },
+    {
+      "id": "own11954",
+      "description": "Rune Shield — Rune Shield; effects from tree data."
+    },
+    {
+      "id": "own11924",
+      "description": "Rune Shield — Rune Shield; effects from tree data."
+    },
+    {
+      "id": "own10761",
+      "description": "Thunder in the Reeds — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own12080",
+      "description": "Loyalty to the Sword — Swords; effects from tree data."
+    },
+    {
+      "id": "own12210",
+      "description": "Charged Attacks — Charged Attacks; effects from tree data."
+    },
+    {
+      "id": "own12222",
+      "description": "Weighty Anticipation — Charged Attacks; effects from tree data."
+    },
+    {
+      "id": "own11476",
+      "description": "Charged Attacks — Charged Attacks; effects from tree data."
+    },
+    {
+      "id": "own13397",
+      "description": "Retainer's Hand — Swords; effects from tree data."
+    },
+    {
+      "id": "own10220",
+      "description": "Lightning Damage — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10755",
+      "description": "Shock — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own10749",
+      "description": "Shock — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own12062",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own12068",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own12074",
+      "description": "Gap in the Mail — Swords; effects from tree data."
+    },
+    {
+      "id": "own13379",
+      "description": "Swords — Swords; effects from tree data."
+    },
+    {
+      "id": "own13409",
+      "description": "Jagged Wound — Swords; effects from tree data."
+    },
+    {
+      "id": "own11431",
+      "description": "Parry and Buckler — Parrying; effects from tree data."
+    },
+    {
+      "id": "own11362",
+      "description": "Lightning Damage — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own11364",
+      "description": "Lightning Damage — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own11365",
+      "description": "Lightning Damage — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own11366",
+      "description": "White Flash — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own11363",
+      "description": "Lightning Damage — Lightning and Shock; effects from tree data."
+    },
+    {
+      "id": "own11229",
+      "description": "Lightning Damage — Lightning and Shock; effects from tree data."
+    }
+  ],
+  "asc": [
+    {
+      "id": "cls:asc-storm-lord:heart",
+      "description": "Storm Lord — ascendancy start."
+    },
+    {
+      "id": "cls:asc-storm-lord:storm-ride-small",
+      "description": "Reduced stamina cost while gliding."
+    },
+    {
+      "id": "cls:asc-storm-lord:storm-ride",
+      "description": "Ride your own rain cloud; rain beneath it applies Wet to eligible targets."
+    },
+    {
+      "id": "cls:asc-storm-lord:storm-conductor-small",
+      "description": "Increased nearby presence radius."
+    },
+    {
+      "id": "cls:asc-storm-lord:storm-conductor",
+      "description": "Periodic lightning strike against a random nearby Wet enemy."
+    },
+    {
+      "id": "cls:asc-storm-lord:storm-wet-buildup-small",
+      "description": "Increased Shock buildup."
+    },
+    {
+      "id": "cls:asc-storm-lord:storm-wet-buildup",
+      "description": "Hits against Wet enemies build more Shock; first Shock on a Wet target triggers an extra Thunder Will check."
+    },
+    {
+      "id": "cls:asc-storm-lord:storm-wet-crit-small",
+      "description": "Increased critical strike chance."
+    },
+    {
+      "id": "cls:asc-storm-lord:storm-wet-crit",
+      "description": "Hits against Wet enemies gain critical chance; critical hits build more Shock."
+    }
+  ],
+  "steps": {
+    "passive": 0,
+    "asc": 0
+  },
+  "mode": "passive",
+  "guide": {
+    "title": "Seidman — Storm Lord | Épée, parade, attaques chargées et foudre (parcours optimisé)",
+    "description": "Départ : Seidman / Eitr (g0 — Brewing).\n\nBudget : 166 nœuds passifs (départ inclus) + 4 maîtrises = 170 points passifs ; 8 points d’ascendance séparés.\n\nOptimisation : les chemins vers les cibles sont mutualisés depuis les nœuds déjà alloués, avec un coût de trajet pénalisant les nœuds d’attribut et favorisant les petits passifs utiles. Le parcours conserve les quatre axes épée, parade, attaques chargées et foudre/ Shock. Il comprend 37 nœuds de trajet d’attribut sur 40 nœuds de trajet, contre 89 nœuds d’attribut dans le fichier précédent.\n\nSockets : deux sockets sont inclus — own13887 (Eitr, proche du cluster dégâts/pénétration foudre) et own13891 (War, proche du cluster parade/bouclier). Les rayons et effets des gemmes ne figurent pas dans le dump 7.0.3 : les sockets sont donc des emplacements prévus, pas une simulation de gemme ou une promesse d’interaction précise.\n\nLes nœuds de foudre et Shock incluent Thunder’s Trail, Storm Spear, Sky’s Sting, Storm’s Tremor et Lightning Loop pour exploiter la synergie Wet/Storm Lord. Les options de maîtrise choisies sont Runed Edge, Elemental Edge, Ready Answer et Quick Riposte.",
+    "equipment": "Épée avec bonne base de dégâts tranchants et un bouclier compatible parade. Priorité aux affixes d’attaque/épée, dégâts élémentaires/foudre, chance et effet de Shock, réduction du coût des attaques chargées, endurance et défenses. La conversion tranchant→foudre rend les bonus de dégâts élémentaires particulièrement pertinents.",
+    "ascendancy": "Storm Lord : Storm Ride pour appliquer Wet via la pluie, puis les nœuds orientés éclairs et Shock contre les cibles Wet. Le parcours passif renforce les dégâts foudre, la pénétration et l’application de Shock."
+  }
+}
