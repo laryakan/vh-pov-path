@@ -114,6 +114,9 @@ def node_html(node, legacy_names):
         result += '<div class="pov-tt-head">Mastery options</div>'
         for index, option in enumerate(options):
             name = old_names[index] if index < len(old_names) else option.get("name", "Mastery")
+            if re.fullmatch(r"◇\s*Свободный вариант\s*(\d+)", str(name)):
+                name = "Free choice " + re.fullmatch(
+                    r"◇\s*Свободный вариант\s*(\d+)", str(name)).group(1)
             result += f'<div class="pov-tt-opt"><b>{html.escape(str(name))}</b>'
             effects = [format_mod(mod) for mod in option.get("mods") or []]
             if option.get("extra"):
@@ -209,15 +212,28 @@ def class_nodes(classes):
         "asc-elementalist": "Element Weaver",
         "asc-seeress": "Seeress",
         "asc-soulkeeper": "Soulkeeper",
+        "asc_raven": "Raven's Shadow",
     }
     radius = 5300.0
+    # Place ascendancy rings in equal 360 / 16-degree slots. 22.5 degrees
+    # provides one uniform layout and prevents two classes from colliding.
     screen_angles = {
-        "jotun_heir": 135, "asc-berserker": 150, "asc-mead-reaver": 165,
-        "asc-gatesguard": 180, "asc-forge-master": 200, "asc-link-warden": 220,
-        "asc-storm-lord": 255, "asc-elementalist": 270, "asc-seeress": 285,
-        "asc-venom-keeper": 315, "asc-soulkeeper": 335, "asc-marksman-draft": 45,
-        "asc-gladiator-concept": 70, "asc-phantom": 90,
-        "asc-ballista-master": 110,
+        "jotun_heir": 135,
+        "asc-berserker": 157.5,
+        "asc-mead-reaver": 180,
+        "asc-link-warden": 202.5,
+        "asc-soulkeeper": 225,
+        "asc-forge-master": 247.5,
+        "asc-storm-lord": 270,
+        "asc-elementalist": 292.5,
+        "asc-seeress": 315,
+        "asc-venom-keeper": 337.5,
+        "asc_raven": 0,
+        "asc-marksman-draft": 22.5,
+        "asc-gladiator-concept": 45,
+        "asc-phantom": 67.5,
+        "asc-ballista-master": 90,
+        "asc-gatesguard": 112.5,
     }
     for class_index, item in enumerate(classes):
         art_reference = str(item.get("art", item["id"]))
@@ -246,8 +262,9 @@ def class_nodes(classes):
             "startId": next((node["id"] for node in item.get("nodes", [])
                              if node.get("role") == "start"), "heart"),
             "access": item.get("access", "common"),
-            "status": item.get("status", ""),
-            "x": cx, "y": cy, "r": 570.8,
+            "status": "maintenance" if item["id"] == "asc-soulkeeper"
+            else item.get("status", ""),
+            "x": cx, "y": cy, "r": 500.0,
             "art": f"../../assets/icons/v2.icon.classart.{art_reference}-512.png",
             "href": "",
         })

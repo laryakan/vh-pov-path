@@ -7,11 +7,14 @@ ni serveur local n'est nécessaire. Le lien vers le wiki ouvre un site externe.
 ## Copie locale du wiki
 
 `resources/tree-data-7.0.raw.json` et `resources/classes-7.0.raw.json`
-proviennent de l'assembly local `PathOfValheiman.dll` version 7.0.3 et ont été
-générés le 4 décembre 2026. `resources/tree-data.json` est leur normalisation
+proviennent de l'assembly local `PathOfValheiman.dll` version 7.5.7 et ont été
+extraits le 11 décembre 2026. Le dump de l'arbre est daté du 10 décembre 2026.
+`resources/tree-data.json` est leur normalisation
 pour le planificateur local ; `resources/tree-data.js` contient exactement la
 même représentation sous forme JavaScript pour fonctionner directement en
-`file://`. Cette mise à jour ne provient pas d'un nouveau dump wiki.
+`file://`. Le wiki officiel `https://valheiman.com/wiki/` confirme également
+la version 7.5.7 via son catalogue anglais. Cette mise à jour provient de
+l'assembly local et du catalogue officiel du wiki.
 Le dump brut de l'arbre craft 7.0 est conservé dans
 `resources/craft-tree-7.0.raw.json`. Le snapshot combat précédent fourni par
 la DLL n'est pas versionné : les données 6.x ne sont plus nécessaires au
@@ -45,8 +48,8 @@ l'arbre ni les images ; vérifier séparément les presets lors d'un changement
 des données de l'arbre.
 
 Ces copies sont figées et peuvent différer des données actuelles du wiki.
-Le nouveau dump normalisé indique les données Path of Valheiman 7.0.3 générées
-le 4 décembre 2026. Les données restent un instantané local et doivent être
+Le nouveau dump normalisé indique les données Path of Valheiman 7.5.7 générées
+le 10 décembre 2026. Les données restent un instantané local et doivent être
 vérifiées en jeu.
 Les ressources du wiki restent attribuées à leur source ; la licence du présent
 dépôt ne présume pas des droits attachés aux images.
@@ -54,13 +57,16 @@ dépôt ne présume pas des droits attachés aux images.
 Les onglets séparent les passifs et l'ascendance. Le curseur avance nœud par
 nœud, et le survol ou le toucher affiche les effets. Le sélecteur
 « Ascendancy tree » permet de choisir l'une des quinze ascendances sérialisées
-dans le dump 7.0.3 ; un import de preset sélectionne automatiquement la sienne.
+dans le dump 7.5.7 ; un import de preset sélectionne automatiquement la sienne.
 Elles sont placées par classe : Dreng au sud-ouest, Warden (Steelskaldr,
 Fatebinder) au nord-ouest, Gatesguard sur l'axe ouest, Seidman (Storm Lord,
-Element Weaver, Seeress) au nord, Trickster (Serpent Keeper, Soulkeeper) au
-nord-est, Dusk Marksman au sud-est et les Armsman au sud. Les positions internes viennent
+Element Weaver, Seeress) au nord, Trickster (Serpent Keeper, Raven's Shadow) au
+nord-est, Dusk Marksman au sud-est et les Armsman au sud. Soulkeeper est placé
+côté Warden et marqué `maintenance`. Les positions internes viennent
 du dump ; seul le centre global est adapté pour éviter les superpositions.
-Gatesguard est complète dans le dump 7.0.3. Les boutons de vue
+Les seize centres sont répartis sur 360° par incréments de 22,5° sur un rayon
+de 5300 unités ; les anneaux ont un rayon réduit à 500 unités.
+Gatesguard est complète dans le dump 7.5.7. Les boutons de vue
 recentrent sur le nœud actuel ou le parcours. La
 Les ascendances dont `access` vaut `subscription` portent le badge discret
 « EARLY ACCESS » : Steelskaldr, Storm Lord, Phantom, Siege Master, Gatesguard
@@ -100,8 +106,8 @@ node for your class » le départ correspondant à son personnage, puis cliquer
 sur un nœud : le trajet depuis les nœuds déjà prévus est ajouté automatiquement.
 Le sélecteur associe les six classes aux branches selon leurs attributs ; ce
 n'est pas une correspondance des départs vérifiée en jeu. Le sélecteur
-« Ascendancy tree » permet de choisir parmi les quinze ascendances extraites
-de 7.0.3 ; le point de départ propre à chaque arbre est créé automatiquement. Les
+« Ascendancy tree » permet de choisir parmi les seize ascendances extraites
+de 7.5.7 ; le point de départ propre à chaque arbre est créé automatiquement. Les
 nœuds masqués sont évités. Ceux marqués « Unimplemented » par le dump peuvent
 être traversés, comme demandé d'après une observation en jeu ; leur statut
 réel reste à vérifier.
@@ -161,10 +167,26 @@ ressources .NET. Les fichiers comprimés `PassiveTree.tree.json.gz`,
 `PassiveTree.crafttree.json.gz` et `PassiveTree.classes.json.gz` peuvent ensuite
 être décompressés. `python3 scripts/convert_pov70_data.py --tree TREE.json
 --classes CLASSES.json --resources DOSSIER --legacy RESOURCES/tree-data.json`
-normalise le combat et les 15 ascendances pour le planificateur, et copie les
+normalise le combat et les ascendances pour le planificateur, et copie les
 icônes réellement référencées. Passer uniquement des chemins génériques ou des
 arguments de ligne de commande : ne versionner aucun chemin machine, export
 privé ou identité du propriétaire.
+
+Pour mettre à jour depuis la DLL 7.5.7 fournie par le propriétaire :
+
+```sh
+python3 scripts/extract_dotnet_resources.py --output DOSSIER ASSEMBLY.dll
+python3 scripts/convert_pov70_data.py --tree DOSSIER/tree.json \
+  --classes DOSSIER/classes.json --resources DOSSIER \
+  --legacy resources/tree-data.json --output resources/tree-data.json \
+  --icons resources/assets/icons
+python3 scripts/inspect_preset.py PRESET_ID --details
+```
+
+Les noms anglais de l'assembly sont utilisés pour les nœuds, les ascendances
+et les options de maîtrise. `convert_pov70_data.py` remplace aussi les noms
+de choix génériques encore fournis en russe par leur libellé anglais, afin
+que l'interface locale ne présente pas de texte russe.
 
 Le format version 1 contient `format: "pov-path"`, `version: 1`, deux listes
 ordonnées `passive` et `asc` d'objets `{ "id": "...", "description": "..." }`,
@@ -200,7 +222,7 @@ Exemple de guide à intégrer dans un profil JSON :
 Les parcours sont indicatifs et non testés en jeu : contrôlez les prérequis,
 notamment le départ et les choix de maîtrise, qui ne sont pas alloués par
 l'outil. Les données du wiki ne relient pas Awakening au départ « Armour »,
-Le budget imposé pour la 7.0.3 est de 170 points passifs, maîtrises comprises,
+Le budget imposé pour la 7.5.7 est de 170 points passifs, maîtrises comprises,
 plus huit points d'ascendance séparés. L'import refuse un parcours passif qui
 dépasse cette limite. Les données du wiki ne relient pas Awakening au départ « Armour »,
 

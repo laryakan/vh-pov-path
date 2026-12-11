@@ -610,8 +610,8 @@ function draw() {
     ctx.textAlign = "center";
     ctx.font = `bold ${12 / camera.scale}px sans-serif`;
     ctx.fillText(ring.name, ring.x, -ring.y + ring.r + 45);
-    if (ring.access === "subscription") {
-      const badge = "EARLY ACCESS";
+    if (ring.status === "maintenance" || ring.access === "subscription") {
+      const badge = ring.status === "maintenance" ? "MAINTENANCE" : "EARLY ACCESS";
       ctx.font = `bold ${9 / camera.scale}px sans-serif`;
       const width = ctx.measureText(badge).width + 16 / camera.scale;
       const height = 20 / camera.scale;
