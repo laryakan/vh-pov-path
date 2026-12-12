@@ -2196,5 +2196,572 @@ const PRESETS = [
         }
       ]
     }
+  },
+  {
+    "id": "seidman-storm-blade",
+    "label": "Seidman: Storm Blade",
+    "description": "Seidman sword progression prioritising fast access to Iron Song and Steel in a Half Turn: Rune Edge and Elemental Edge turn sword damage into lightning-oriented melee damage, followed by charged attacks, parry, Shock and Wet/Storm Lord synergies. The route is indicative, not in-game-verified, and is capped at 170 passive points including masteries.",
+    "paths": {
+      "format": "pov-path",
+      "version": 1,
+      "passive": [
+        {
+          "id": "g0",
+          "description": "Brewing node."
+        },
+        {
+          "id": "g0_x1",
+          "description": "6% increased spell damage +4 max eitr flat"
+        },
+        {
+          "id": "br0_1",
+          "description": "Path node."
+        },
+        {
+          "id": "br0_2",
+          "description": "Path node."
+        },
+        {
+          "id": "sd0_b_1",
+          "description": "Path node."
+        },
+        {
+          "id": "sd0_b_2",
+          "description": "Path node."
+        },
+        {
+          "id": "sp0_2",
+          "description": "Path node."
+        },
+        {
+          "id": "sp0_3",
+          "description": "Path node."
+        },
+        {
+          "id": "own9371",
+          "description": "Path node."
+        },
+        {
+          "id": "own9334",
+          "description": "Path node."
+        },
+        {
+          "id": "own9359",
+          "description": "Path node."
+        },
+        {
+          "id": "g1_r_1",
+          "description": "Path node."
+        },
+        {
+          "id": "g1_r_2",
+          "description": "Path node."
+        },
+        {
+          "id": "own9422",
+          "description": "Path node."
+        },
+        {
+          "id": "g1_r_3",
+          "description": "Attribute Junction node."
+        },
+        {
+          "id": "g1_r_4",
+          "description": "Path node."
+        },
+        {
+          "id": "own12044",
+          "description": "8% increased swords damage"
+        },
+        {
+          "id": "own12050",
+          "description": "8% increased swords damage"
+        },
+        {
+          "id": "own12056",
+          "description": "8% increased swords damage 4% reduced swords cost"
+        },
+        {
+          "id": "own12086",
+          "description": "4% reduced swords cost"
+        },
+        {
+          "id": "own12092",
+          "description": "4% reduced swords cost"
+        },
+        {
+          "id": "own12098",
+          "description": "8% increased swords damage"
+        },
+        {
+          "id": "own12104",
+          "description": "8% increased swords damage"
+        },
+        {
+          "id": "own12110",
+          "description": "8% increased swords damage"
+        },
+        {
+          "id": "own12116",
+          "description": "20% increased swords damage 15% increased attack speed pct +20% swords crit damage pct",
+          "mastery": "Rune Edge"
+        },
+        {
+          "id": "g1_r_5",
+          "description": "Path node."
+        },
+        {
+          "id": "g1_r_6",
+          "description": "Attribute Junction node."
+        },
+        {
+          "id": "c3_0_9",
+          "description": "Path node."
+        },
+        {
+          "id": "c3_0_8",
+          "description": "Path node."
+        },
+        {
+          "id": "c3_0_7",
+          "description": "Path node."
+        },
+        {
+          "id": "c3_0_6",
+          "description": "Path node."
+        },
+        {
+          "id": "own13373",
+          "description": "2% increased attack speed pct +0.1 swords crit chance"
+        },
+        {
+          "id": "own13385",
+          "description": "2% increased attack speed pct +0.1 swords crit chance"
+        },
+        {
+          "id": "own13421",
+          "description": "+0.1 swords crit chance"
+        },
+        {
+          "id": "own13415",
+          "description": "+0.3 swords crit chance +20% swords crit damage pct"
+        },
+        {
+          "id": "own13403",
+          "description": "2% increased attack speed pct +0.1 swords crit chance"
+        },
+        {
+          "id": "own13427",
+          "description": "2% increased attack speed pct +0.1 swords crit chance"
+        },
+        {
+          "id": "own13433",
+          "description": "5% increased attack speed pct +0.3 swords crit chance",
+          "mastery": "Elemental Edge"
+        },
+        {
+          "id": "own12062",
+          "description": "+0.1 swords crit chance"
+        },
+        {
+          "id": "own12068",
+          "description": "+0.1 swords crit chance"
+        },
+        {
+          "id": "own12074",
+          "description": "+0.3 swords crit chance"
+        },
+        {
+          "id": "own12080",
+          "description": "20% increased swords damage 10% reduced swords cost"
+        },
+        {
+          "id": "c3_1_1",
+          "description": "Path node."
+        },
+        {
+          "id": "c3_1_2",
+          "description": "Path node."
+        },
+        {
+          "id": "c3_1_3",
+          "description": "Path node."
+        },
+        {
+          "id": "c3_1_4",
+          "description": "Path node."
+        },
+        {
+          "id": "own12230",
+          "description": "Path node."
+        },
+        {
+          "id": "own12236",
+          "description": "8% increased swords damage"
+        },
+        {
+          "id": "own12242",
+          "description": "8% increased swords damage"
+        },
+        {
+          "id": "own12248",
+          "description": "60% increased swords damage 10% increased ailment damage"
+        },
+        {
+          "id": "own9358",
+          "description": "Path node."
+        },
+        {
+          "id": "own9335",
+          "description": "Path node."
+        },
+        {
+          "id": "own9370",
+          "description": "Path node."
+        },
+        {
+          "id": "sp1_3",
+          "description": "Path node."
+        },
+        {
+          "id": "own9372",
+          "description": "Path node."
+        },
+        {
+          "id": "own9329",
+          "description": "Path node."
+        },
+        {
+          "id": "own9360",
+          "description": "Path node."
+        },
+        {
+          "id": "g2_r_1",
+          "description": "Path node."
+        },
+        {
+          "id": "own9353",
+          "description": "Path node."
+        },
+        {
+          "id": "own9336",
+          "description": "Path node."
+        },
+        {
+          "id": "own9365",
+          "description": "Path node."
+        },
+        {
+          "id": "sp2_3",
+          "description": "Path node."
+        },
+        {
+          "id": "own9373",
+          "description": "Path node."
+        },
+        {
+          "id": "own9330",
+          "description": "Path node."
+        },
+        {
+          "id": "own11470",
+          "description": "32% increased ailment build-up"
+        },
+        {
+          "id": "own11488",
+          "description": "80% increased ailment build-up 30% increased charged attack damage"
+        },
+        {
+          "id": "own9361",
+          "description": "Path node."
+        },
+        {
+          "id": "g3_r_1",
+          "description": "Path node."
+        },
+        {
+          "id": "own9354",
+          "description": "Path node."
+        },
+        {
+          "id": "own9337",
+          "description": "Path node."
+        },
+        {
+          "id": "own9366",
+          "description": "Path node."
+        },
+        {
+          "id": "sp3_3",
+          "description": "Path node."
+        },
+        {
+          "id": "own9952",
+          "description": "Path node."
+        },
+        {
+          "id": "sp3_4",
+          "description": "Path node."
+        },
+        {
+          "id": "c2_3_6",
+          "description": "Attribute Junction node."
+        },
+        {
+          "id": "sp3_5",
+          "description": "Path node."
+        },
+        {
+          "id": "own12192",
+          "description": "32% increased ailment build-up"
+        },
+        {
+          "id": "own12198",
+          "description": "32% increased ailment build-up"
+        },
+        {
+          "id": "own12204",
+          "description": "12% increased charged attack damage"
+        },
+        {
+          "id": "own12216",
+          "description": "30% increased charged attack damage +0.6 charged attack crit chance"
+        },
+        {
+          "id": "own9951",
+          "description": "Path node."
+        },
+        {
+          "id": "sp2_4",
+          "description": "Path node."
+        },
+        {
+          "id": "c2_2_6",
+          "description": "Attribute Junction node."
+        },
+        {
+          "id": "own11770",
+          "description": "+3 of health restore"
+        },
+        {
+          "id": "own11782",
+          "description": "+7.5 of eitr restore"
+        },
+        {
+          "id": "own11794",
+          "description": "+18.75 of eitr restore",
+          "mastery": "Quick Riposte"
+        },
+        {
+          "id": "g0_x0",
+          "description": "+6 rune shield"
+        },
+        {
+          "id": "br5_9",
+          "description": "Path node."
+        },
+        {
+          "id": "br5_8",
+          "description": "Path node."
+        },
+        {
+          "id": "sd5_a_1",
+          "description": "Path node."
+        },
+        {
+          "id": "sd5_a_2",
+          "description": "Path node."
+        },
+        {
+          "id": "sp5_2",
+          "description": "Path node."
+        },
+        {
+          "id": "sp5_3",
+          "description": "Path node."
+        },
+        {
+          "id": "own9954",
+          "description": "Path node."
+        },
+        {
+          "id": "sp5_4",
+          "description": "Path node."
+        },
+        {
+          "id": "own10208",
+          "description": "6% increased lightning damage 16% increased ailment build-up"
+        },
+        {
+          "id": "own10214",
+          "description": "6% increased lightning damage"
+        },
+        {
+          "id": "own10226",
+          "description": "15% increased lightning damage 40% increased ailment build-up"
+        },
+        {
+          "id": "c2_5_6",
+          "description": "Attribute Junction node."
+        },
+        {
+          "id": "c2_5_7",
+          "description": "Path node."
+        },
+        {
+          "id": "own9445",
+          "description": "Path node."
+        },
+        {
+          "id": "c2_5_9",
+          "description": "Path node."
+        },
+        {
+          "id": "own9433",
+          "description": "Path node."
+        },
+        {
+          "id": "own10358",
+          "description": "+4% lightning penetration pct"
+        },
+        {
+          "id": "own10364",
+          "description": "+4% lightning penetration pct"
+        },
+        {
+          "id": "own10370",
+          "description": "+4% lightning penetration pct"
+        },
+        {
+          "id": "own10376",
+          "description": "+12% lightning penetration pct"
+        },
+        {
+          "id": "c3_0_5",
+          "description": "Path node."
+        },
+        {
+          "id": "c3_0_4",
+          "description": "Path node."
+        },
+        {
+          "id": "c3_0_3",
+          "description": "Path node."
+        },
+        {
+          "id": "c3_0_2",
+          "description": "Path node."
+        },
+        {
+          "id": "own11362",
+          "description": "6% increased lightning damage"
+        },
+        {
+          "id": "own11223",
+          "description": "6% increased lightning damage"
+        },
+        {
+          "id": "own11363",
+          "description": "6% increased lightning damage"
+        },
+        {
+          "id": "own11366",
+          "description": "37.5% increased lightning damage"
+        },
+        {
+          "id": "own10713",
+          "description": "+0.02 shock stun chance 16% increased ailment build-up"
+        },
+        {
+          "id": "own10719",
+          "description": "16% increased ailment build-up"
+        },
+        {
+          "id": "own10725",
+          "description": "16% increased ailment build-up"
+        },
+        {
+          "id": "own10731",
+          "description": "40% increased ailment build-up"
+        },
+        {
+          "id": "own10737",
+          "description": "+0.02 shock stun chance 16% increased ailment build-up"
+        },
+        {
+          "id": "own10743",
+          "description": "40% increased ailment build-up 15% increased ailment duration pct"
+        },
+        {
+          "id": "own13893",
+          "description": "Path node."
+        },
+        {
+          "id": "own13887",
+          "description": "Jewel socket node."
+        },
+        {
+          "id": "sp2_2",
+          "description": "Path node."
+        },
+        {
+          "id": "own13897",
+          "description": "Path node."
+        },
+        {
+          "id": "own13891",
+          "description": "Jewel socket node."
+        }
+      ],
+      "asc": [
+        {
+          "id": "cls:asc-storm-lord:heart",
+          "description": "Storm Lord — ascendancy start."
+        },
+        {
+          "id": "cls:asc-storm-lord:storm-ride-small",
+          "description": "Reduced stamina cost while gliding."
+        },
+        {
+          "id": "cls:asc-storm-lord:storm-ride",
+          "description": "Ride your own rain cloud; rain beneath it applies Wet to eligible targets."
+        },
+        {
+          "id": "cls:asc-storm-lord:storm-conductor-small",
+          "description": "Increased nearby presence radius."
+        },
+        {
+          "id": "cls:asc-storm-lord:storm-conductor",
+          "description": "Periodic lightning strike against a random nearby Wet enemy."
+        },
+        {
+          "id": "cls:asc-storm-lord:storm-wet-buildup-small",
+          "description": "Increased Shock buildup."
+        },
+        {
+          "id": "cls:asc-storm-lord:storm-wet-buildup",
+          "description": "Hits against Wet enemies build more Shock; first Shock on a Wet target triggers an extra Thunder Will check."
+        },
+        {
+          "id": "cls:asc-storm-lord:storm-wet-crit-small",
+          "description": "Increased critical strike chance."
+        },
+        {
+          "id": "cls:asc-storm-lord:storm-wet-crit",
+          "description": "Hits against Wet enemies gain critical chance; critical hits build more Shock."
+        }
+      ],
+      "steps": {
+        "passive": 0,
+        "asc": 0
+      },
+      "mode": "passive",
+      "guide": {
+        "title": "Seidman: Storm Blade",
+        "description": "Starting point: Seidman / Eitr (g0). Goal: make a sword viable earlier through sword masteries and lightning/charged-attack synergy. Gameplay: parry, charge the next attack, then apply Shock and Wet interactions with Storm Lord. This is an indicative 7.5.7 route, not an in-game-verified optimum.",
+        "equipment": "Prioritise a sword that deals strong physical/slashing damage, plus a shield or parry-compatible setup. Sword damage, attack speed, charged-attack damage and cost, lightning damage, Shock build-up and stamina recovery are the main passives. Gem skills can change mechanics or convert damage; choose them separately using the local gem documentation and test in game. Jewels and their random modifiers are treated as end-game additions after level 140, not as guaranteed prerequisites.",
+        "ascendancy": "Storm Lord: Storm Ride, the Shock Build-up nodes and Wet critical/Thunder synergies support lightning sword hits. The build does not assume a gem skill or jewel effect is active."
+      }
+    }
   }
 ];

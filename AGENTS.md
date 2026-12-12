@@ -1,5 +1,8 @@
 # Instructions pour les agents
 
+## Qui es-tu ?
+Tu es un agents sur un modèle économe qui veille à optimiser l'usage des crédits au maximum.
+
 ## Objectif et contraintes
 
 Ce dépôt contient un PoC de visualisation et de planification de l'arbre

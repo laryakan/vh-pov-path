@@ -119,6 +119,16 @@ gemme insérée en jeu peut donc ajouter des effets ou modifier des passifs dans
 une zone ; l'outil ne choisit pas encore les gemmes, ne calcule pas le rayon
 et ne simule pas leurs effets.
 
+Le catalogue wiki des **gem skills** est fourni comme référence externe :
+https://valheiman.com/wiki/?lang=en#/catalog/gems. Il décrit les compétences
+liées aux gemmes, mais n'est pas inclus dans le dump 7.5.7 local ni intégré au
+planificateur. À date d'écriture, l'effet exact d'une gem skill sur un preset
+doit donc être choisi et vérifié en jeu ; il ne faut pas déduire des
+interactions gemme/socket à partir du seul arbre passif. Les joyaux posés dans
+les sockets sont traités séparément et deviennent surtout pertinents comme
+ajouts aléatoires d'end game, après environ le niveau 140, selon les objets
+réellement trouvés.
+
 « Shortest path » minimise la longueur du trajet depuis les nœuds reliés au
 départ, en tenant compte de la limite d'ascendance. Les nœuds déjà prévus mais
 déconnectés peuvent être réutilisés sans ajouter de points. « Most beneficial

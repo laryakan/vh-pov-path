@@ -548,8 +548,8 @@
     },
     {
       "id": "own12116",
-      "description": "Iron Song: sword damage, attack speed after parry and sword critical damage. Mastery: Runed Edge (50% slashing-to-lightning conversion for swords).",
-      "mastery": "Runed Edge"
+      "description": "Iron Song: sword damage, attack speed after parry and sword critical damage. Mastery: Rune Edge (50% slashing-to-lightning conversion for swords).",
+      "mastery": "Rune Edge"
     },
     {
       "id": "own10866",
@@ -673,18 +673,6 @@
     {
       "id": "own12860",
       "description": "Charged Attacks — Charged Attacks."
-    },
-    {
-      "id": "own12204",
-      "description": "Charged Attacks — Charged Attacks."
-    },
-    {
-      "id": "own12866",
-      "description": "Held Might — Charged Attacks."
-    },
-    {
-      "id": "own12216",
-      "description": "Decisive Swing — Charged Attacks."
     }
   ],
   "asc": [
