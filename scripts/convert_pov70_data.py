@@ -220,7 +220,7 @@ def class_nodes(classes):
     screen_angles = {
         "jotun_heir": 135,
         "asc-berserker": 157.5,
-        "asc-mead-reaver": 180,
+        "asc-mead-reaver": 112.5,
         "asc-link-warden": 202.5,
         "asc-soulkeeper": 225,
         "asc-forge-master": 247.5,
@@ -233,7 +233,7 @@ def class_nodes(classes):
         "asc-gladiator-concept": 45,
         "asc-phantom": 67.5,
         "asc-ballista-master": 90,
-        "asc-gatesguard": 112.5,
+        "asc-gatesguard": 180,
     }
     for class_index, item in enumerate(classes):
         art_reference = str(item.get("art", item["id"]))
